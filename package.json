@@ -8,6 +8,7 @@
     "serve": "node serve.js",
     "check": "node scripts/verify.js",
     "audit": "node scripts/audit_links_and_content.js",
+    "indexnow": "node scripts/indexnow.js",
     "push": "node scripts/publish.js"
   }
 }

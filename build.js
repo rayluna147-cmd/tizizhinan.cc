@@ -930,6 +930,13 @@ function build() {
     `User-agent: *\nAllow: /\nDisallow: /go/\nDisallow: /search/\n\nSitemap: ${SITE.domain}/sitemap.xml\n`
   );
 
+  // IndexNow verification key file at /<KEY>.txt
+  const indexNowKeyFile = path.join(ROOT, 'data/indexnow.key');
+  if (fs.existsSync(indexNowKeyFile)) {
+    const key = fs.readFileSync(indexNowKeyFile, 'utf8').trim();
+    if (key) writeOut(`${key}.txt`, key);
+  }
+
   const rssItems = loadedArticles
     .slice(0, 40)
     .map(
