@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>梯子流量掉得快怎么办？倍率、全局模式、后台同步和订阅泄露排查（2026） - 梯子指南</title>
+<meta name="description" content="2026 最新实战长文：围绕「梯子流量掉得快怎么办？倍率、全局模式、后台同步和订阅泄露排查（2026）」拆解核心原理、实操步骤与避坑细节，并结合光年梯、极连云、快狸、速界、边缘节点、可信云 6 家精选专线给出选型建议。">
+<meta name="keywords" content="traffic-drain,梯子流量掉得快怎么办,梯子指南,梯子推荐 2026,梯子推荐,翻墙梯子推荐 2026,便宜梯子,IEPL专线梯子,IPLC梯子,光年梯">
+<link rel="canonical" href="https://tizizhinan.cc/issues/traffic-drain/">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name="theme-color" content="#0f766e">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="梯子指南">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="梯子流量掉得快怎么办？倍率、全局模式、后台同步和订阅泄露排查（2026） - 梯子指南">
+<meta property="og:description" content="2026 最新实战长文：围绕「梯子流量掉得快怎么办？倍率、全局模式、后台同步和订阅泄露排查（2026）」拆解核心原理、实操步骤与避坑细节，并结合光年梯、极连云、快狸、速界、边缘节点、可信云 6 家精选专线给出选型建议。">
+<meta property="og:url" content="https://tizizhinan.cc/issues/traffic-drain/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="梯子流量掉得快怎么办？倍率、全局模式、后台同步和订阅泄露排查（2026） - 梯子指南">
+<meta name="twitter:description" content="2026 最新实战长文：围绕「梯子流量掉得快怎么办？倍率、全局模式、后台同步和订阅泄露排查（2026）」拆解核心原理、实操步骤与避坑细节，并结合光年梯、极连云、快狸、速界、边缘节点、可信云 6 家精选专线给出选型建议。">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="梯子指南" href="/rss.xml">
+<link rel="stylesheet" href="/assets/app.css?v=20261209">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://tizizhinan.cc/#org","name":"梯子指南","url":"https://tizizhinan.cc/"},{"@type":"WebSite","@id":"https://tizizhinan.cc/#site","url":"https://tizizhinan.cc/","name":"梯子指南","alternateName":"2026 精选专线梯子实测与网络配置手册","inLanguage":"zh-CN","publisher":{"@id":"https://tizizhinan.cc/#org"},"potentialAction":{"@type":"SearchAction","target":"https://tizizhinan.cc/search/?q={search_term_string}","query-input":"required name=search_term_string"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://tizizhinan.cc/"},{"@type":"ListItem","position":2,"name":"故障排查","item":"https://tizizhinan.cc/issues/"},{"@type":"ListItem","position":3,"name":"梯子流量掉得快怎么办：五个原因逐一排查","item":"https://tizizhinan.cc/issues/traffic-drain/"}]},{"@type":"Article","headline":"梯子流量掉得快怎么办：五个原因逐一排查","description":"2026 最新实战长文：围绕「梯子流量掉得快怎么办？倍率、全局模式、后台同步和订阅泄露排查（2026）」拆解核心原理、实操步骤与避坑细节，并结合光年梯、极连云、快狸、速界、边缘节点、可信云 6 家精选专线给出选型建议。","datePublished":"2026-11-01","dateModified":"2026-12-09","author":{"@type":"Organization","name":"梯子指南编辑部"},"publisher":{"@id":"https://tizizhinan.cc/#org"},"mainEntityOfPage":"https://tizizhinan.cc/issues/traffic-drain/"}]}</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand-link" href="/">
+      <span class="brand-mark">梯</span>
+      <span>梯子指南<span class="brand-sub">tizizhinan.cc</span></span>
+    </a>
+    <nav class="main-nav" id="mainNav" aria-label="主导航">
+      <a href="/">首页</a><a href="/ranking/">排行榜</a><a href="/reviews/">梯子测评</a><a href="/recommend/">分类推荐</a><a href="/compare/">对比</a><a href="/ai/">AI 指南</a><a href="/clients/">客户端</a><a href="/issues/">故障排查</a>
+      <details class="nav-dropdown">
+        <summary>更多 ▾</summary>
+        <div class="nav-dropdown-menu"><a href="/tier-list/">天梯榜</a><a href="/guides/">选购指南</a><a href="/wiki/">百科词典</a><a href="/network/">线路与地区</a><a href="/providers/">品牌与优惠码</a><a href="/database/">数据报告</a><a href="/articles/">全部文章</a><a href="/methodology/">测评标准</a></div>
+      </details>
+    </nav>
+    <div class="header-actions">
+      <a class="icon-btn" href="/search/" aria-label="站内搜索">🔍 搜索</a>
+      <button class="icon-btn" id="themeToggle" type="button" aria-label="切换深浅色">☾ 深色</button>
+      <button class="icon-btn mobile-toggle" id="mobileToggle" type="button" aria-label="菜单">☰</button>
+    </div>
+  </div>
+</header>
+
+<main>
+<nav class="breadcrumb container" aria-label="面包屑"><a href="/">首页</a><span>/</span><a href="/issues/">故障排查</a><span>/</span><span>梯子流量掉得快怎么办：五个原因逐一排查</span></nav>
+    <div class="container article-layout">
+      <article class="article-main">
+        <header class="article-header">
+          <div><span class="badge badge-accent">故障排查</span></div>
+          <h1>梯子流量掉得快怎么办：五个原因逐一排查</h1>
+          <div class="article-meta">
+            <span>作者：梯子指南编辑部</span>
+            <span>更新于：2026-12-09</span>
+            <span>字数：约 20,252 字</span>
+          </div>
+        </header>
+        <div class="inline-pick">
+    <div>
+      <div style="margin-bottom:4px"><span class="badge badge-top">2026 编辑部实测首推</span></div>
+      <strong>第 1 名 光年梯（¥89/年·50GB/月，码 <code>GNT80</code>）</strong> ·
+      <strong>第 2 名 极连云（¥96/年·60GB/月 + 不限时包，码 <code>JLY888</code>）</strong>
+      <div style="font-size:13.5px;color:var(--muted);margin-top:4px">均为 IEPL/IPLC 专线，支持主流客户端，新手闭眼选前两名基本不踩坑。</div>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <a class="btn btn-primary btn-sm" href="/go/guangnianti/" rel="nofollow sponsored noopener" target="_blank">直达光年梯 →</a>
+      <a class="btn btn-outline btn-sm" href="/go/jilianyun/" rel="nofollow sponsored noopener" target="_blank">直达极连云 →</a>
+    </div>
+  </div>
+        <div class="prose"><p>前些天一个做 UI 设计的朋友半夜给我发微信截图：他月初才续费的 120GB 月付套餐，这才第 6 天，梯子面板里的进度条已经红得只剩 11GB。他委屈得不行——自己平时也就白天查查 Figma 插件、用 ChatGPT 润色文案，晚上刷半小时 YouTube，连 4K 都没开过，“是不是梯子后台偷偷吃流量了？”</p>
+<p>我让他先别急着找客服吵架，把客户端截图和后台的「流量明细」发过来。两分钟不到，真相就出来了：倒不是商家黑心，而是他的电脑不知什么时候切到了「全局模式」，同时 Mac 上刚拍完的 28GB ProRAW 婚礼样片正在后台往 iCloud 和 Google Drive 双端同步，更要命的是他客户端的自动测速组正好跳到了一个 <code>2x</code> 倍率的节点上。28GB 的本地上行流量，硬生生在面板账单上扣出了 56GB。</p>
+<p>玩了七八年代理工具，每次有人问我“梯子流量掉得快怎么办”，十有八九最后查出来的都不是什么玄学盗刷，而是五个特别具体、但平时根本没人盯着的细节：<strong>高倍率节点、全局模式或规则漏网、后台静默同步与上传计费、视频自适应码率，以及订阅链接泄露。</strong></p>
+<p>如果你刚发现自己的流量像漏水一样往下掉，先别慌着加钱买大包，按下面这张诊断表花一分钟对个号，再顺着排查顺序往下动手，基本都能把漏点堵死。</p>
+<div class="table-wrap"><table><thead><tr><th>后台流量明细的掉量形态</th><th>最可能的头号嫌疑</th><th>优先动作</th></tr></thead><tbody><tr><td><strong>实际没怎么看剧，但扣量总是本地统计的 2 倍或 3 倍</strong></td><td>节点带了 <code>2x</code> / <code>3x</code> / <code>5x</code> 高倍率</td><td>检查当前连接节点名称里的倍率后缀，或自动测速组是否误选</td></tr><tr><td><strong>只要开着梯子，刷国内抖音、B站、下载国内网盘都在狂掉</strong></td><td>客户端开了<strong>全局（Global）模式</strong>，或分流规则失效/过旧</td><td>立刻切回<strong>规则（Rule）模式</strong>，并核对连接日志里国内域名是否走了代理</td></tr><tr><td><strong>人没在电脑前（比如半夜睡觉时），流量自己掉了十几 GB</strong></td><td><strong>后台静默更新/云端同步/P2P 做种</strong>，或<strong>订阅泄露</strong></td><td>先看分时段明细；若整夜匀速高耗，去梯子面板重置订阅链接</td></tr><tr><td><strong>一刷视频流量就以每小时 3GB–8GB 速度雪崩</strong></td><td>流媒体默认开启 <strong>Auto 4K/HDR 自适应码率</strong> + 多标签预加载</td><td>把 YouTube/Netflix 画质锁定在 1080p，关掉悬浮窗自动预览</td></tr><tr><td><strong>平时用得很少，突然某几个小时爆出几十 GB 上传+下载</strong></td><td>相册云备份、Git 大仓库推送、PT/BT 下载器挂进了 TUN 网卡</td><td>排查设备按应用流量统计，把网盘和下载器踢出代理或加上直连规则</td></tr></tbody></table></div>
+<hr>
+<h2 id="sec-1">动手改设置前先看流量明细：分清是哪一种“掉得快”</h2>
+<p>排查流量异常的第一步，永远不是去折腾客户端配置文件，而是<strong>先登录梯子官网，打开用户面板里的「流量明细」或「使用记录」</strong>。</p>
+<p>绝大多数现代梯子面板（V2Board、Xboard、SSPanel 等）都会保留按小时或按天汇总的扣费日志，里面通常会列出四列核心字段：<strong>时间、节点名称、实际传输量（上行 + 下行）、以及倍率折算后的扣除量</strong>。学会看懂这张表，能直接省掉你 80% 瞎猜的时间。</p>
+<h3 id="sec-2">四种典型曲线，对应四种完全不同的病根</h3>
+<ol><li><strong>尖峰突刺型（平时每天几百 MB，突然某 1–2 小时猛掉 20GB）</strong></li></ol>
+<p>这几乎一定是<strong>大文件传输或高清流媒体</strong>造成的。常见现场包括：Windows/macOS 后台自动拉取了几 GB 的系统升级包、Steam/Epic 趁你挂着代理跑游戏更新、或者你在电脑前顺手用 <code>2x</code> 节点下了个大镜像。</p>
+<ol><li><strong>倍差恒定型（每天用网习惯正常，但面板扣费始终比手机/电脑统计多一倍）</strong></li></ol>
+<p>这就是最典型的<strong>高倍率节点陷阱</strong>。节点本身没有偷跑，只是你连的那条精品线路（比如家宽、冷门解锁区或 IPLC 高价专线）写了 <code>2x</code> 甚至 <code>3x</code>，而你一直把它当主力挂着。</p>
+<ol><li><strong>白昼持续高耗型（只要电脑开机连着代理，不管访问国内国外都在按 GB 掉）</strong></li></ol>
+<p>问题出在<strong>分流失效</strong>。要么是你手滑切到了全局模式，要么是客户端的规则库太久没更新、或者开启 TUN 模式时 DNS 解析全走了远程，导致刷淘宝、看 B 站、听网易云音乐的流量全部绕了一圈海外专线再回来——不仅白花流量，网页打开速度还会变慢。</p>
+<ol><li><strong>离奇时段均匀流失型（凌晨 2 点到 6 点所有人都在睡觉，设备也关了，明细里还在每小时稳定掉 1GB–3GB）</strong></li></ol>
+<p>出现这种曲线先排查家里有没有软路由、NAS 或下载机半夜在挂着跑。如果确认所有自己的设备都在关机或断网状态，那就要高度警惕：<strong>你的订阅链接大概率已经泄露，有陌生人在白嫖你的节点</strong>。</p>
+<h3 id="sec-3">读流量明细时，最容易产生误解的四个地方</h3>
+<p>很多用户看完明细反而更懵，甚至误以为后台数据有假，其实往往是忽略了面板统计的几个技术特性：</p>
+<ul><li><strong>误解一：时区和结算延迟造成“时间对不上”</strong></li></ul>
+<p>部分面板采用 UTC+0 时间记录，或节点探针每 15 分钟整批汇总上报。晚上 11 点关掉视频，可能到凌晨 0 点才结算入账。先换算北京时间并对照睡前最后一次大流量操作再判断。</p>
+<ul><li><strong>误解二：拿本地网卡统计去和面板的“扣除量”硬核对账</strong></li></ul>
+<p>Windows、Mac 或手机系统里看到的永远是<strong>物理网卡跑过的字节数（1:1）</strong>，面板账单减去的则是 <strong>（上行 ＋ 下行）× 节点倍率</strong>，连过 <code>1.5x</code> 或 <code>2x</code> 节点两边就不可能相等。</p>
+<ul><li><strong>误解三：只算“下载”，以为“上传”不花流量</strong></li></ul>
+<p>99% 的代理计费模型都是<strong>双向计费</strong>。只要数据经过代理发出，无论是往 Google Drive 传视频还是开着 BT 做种，哪怕下载速度为 <code>0 KB/s</code>，上行照样乘以倍率扣费。</p>
+<ul><li><strong>误解四：分片重传和测速开销</strong></li></ul>
+<p>晚高峰丢包严重的公网中转线路，TCP 重传加上客户端频繁的并发测速（如 <code>url-test</code> 间隔设成 60 秒），一天就能多吃几百 MB 流量。改用 <strong>IEPL / IPLC 专线</strong>能直接省下不少无效重传。</p>
+<hr>
+<h2 id="sec-4">五个最常见元凶，按排查优先级逐个拆解</h2>
+<p>搞清楚明细长什么样之后，就可以顺着下面五个最常见的原因逐项抓虫。我把它们按“命中概率 × 单次掉量威力”排了个序，建议从一到五挨个核对。</p>
+<h3 id="sec-5">原因一：高倍率节点——流量凭空蒸发一半的头号刺客</h3>
+<p>在「梯子指南」后台收到的读者提问里，至少有三分之一的“流量莫名其妙少了一半”，最后都栽在流量倍率上。关于倍率的底层计费逻辑，站内有一篇专门拆解过公式与测速陷阱的科普 <a href="/wiki/traffic-multiplier/">梯子流量倍率是什么意思</a>，这里直接拎出最关键的实战结论：</p>
+<p><strong>梯子后台扣除流量 ＝（上传流量 ＋ 下载流量）× 当前节点倍率</strong></p>
+<p>也就是说，流量倍率既不是网速翻倍，也不是延迟减半，它纯粹是一个<strong>账单乘数</strong>。为什么梯子要设高倍率？原因很现实：不同区域的落地机和专线带宽成本差得很远。比如香港、新加坡普通机房带宽便宜，常见是 <code>1x</code> 甚至下载专用节点给到 <code>0.5x</code>；而某些原生住宅家宽 IP（用来保活 TikTok 店铺、过银行风控或解锁特定区流媒体）、或者稀缺区域的冷门落地机，上游采购价贵出两三倍，梯子为了不亏本，就会在节点名字后面加上 <code>[2x]</code>、<code>[3x]</code> 或 <code>[5x]</code>。</p>
+<p>如果你是手动选了一个香港 <code>1x</code> 节点，那用 1GB 就扣 1GB，账目清清楚楚。但绝大多数人喜欢用客户端里的 <strong>「自动选择（URL-Test / 最快节点）」</strong>。噩梦往往就是从这里开始的：</p>
+<ul><li>某天晚上 9 点晚高峰，原本 1x 的主力香港节点稍微波动了一下，延迟从 45ms 跳到了 120ms；</li><li>客户端内置的测速器按预设每 300 秒自动巡检一次，发现清单末尾有条平时没人敢连的“台湾原生家宽 <code>3x</code>”此时延迟只有 38ms；</li><li>内核悄无声息地把整组流量切换到了那条 <code>3x</code> 节点上；</li><li>你在电脑前安安心心看了两集 1080p 剧，本地统计跑了 6GB，梯子账单直接划走 18GB。</li></ul>
+<p>更隐蔽的一种情况是：<strong>部分梯子在节点命名上并不写 <code>[2x]</code>，而是写成 <code>x2</code>、<code>倍率2.0</code>、<code>【2倍】</code>，甚至干脆只在官网节点列表页面标出来，订阅节点名称里干干净净什么都不写</strong>。</p>
+<p><strong>自查方法：</strong></p>
+<ol><li>打开你的梯子官网「节点状态 / 节点列表」页面，挨个看一遍每条线路的倍率标记，别只看客户端里显示的名字。</li><li>进客户端的「代理（Proxies）」页面，看一眼你当前选中的是具体节点，还是 <code>自动选择 / 故障转移</code> 分组；如果是分组，点开看里面<strong>当前实际激活的子节点</strong>到底是谁。</li><li>如果你实在记不住哪条线是高倍率、或者懒得每次去客户端里盯着看，选型时可以直接挑<strong>全线明确 1 倍率</strong>的梯子，或者用下文给的 Clash 正则过滤表达式，直接从订阅层面把带倍率的节点踢出自动选择组。</li></ol>
+<h3 id="sec-6">原因二：开着全局模式，或者分流规则写漏了</h3>
+<p>如果说高倍率是“单价翻倍”，那<strong>全局模式（Global）</strong>和<strong>残缺的分流规则</strong>就是“把原本不该走梯子的流量全倒进了付费水表里”。关于这几个模式的区别，新手可以顺带看一眼 <a href="/wiki/proxy-modes/">代理模式（全局/规则/直连）详解</a>，这里讲清最容易踩坑的实操盲区。</p>
+<p>正常用代理，99% 的桌面与手梯子景都应该停在 <strong>规则模式（Rule）</strong>。规则模式的逻辑很简单：访问 Google、YouTube、GitHub、OpenAI 这些被墙或需海外 IP 的流量走代理节点；访问微信、百度、淘宝、B 站、网易云、国内银行 App 和公司内网的流量走 <code>DIRECT</code>（直连），不经过梯子服务器，一分流量都不扣。</p>
+<p>一旦你误开了 <strong>全局模式（Global）</strong>：</p>
+<ul><li>你在微信群里点开一段 200MB 的同事工作视频，流量先绕道香港/新加坡梯子节点走一圈再回你的电脑——白扣 200MB；</li><li>你在 B 站看个 4K 游戏录播、刷半小时抖音、或者在迅雷/百度网盘里拉几个 G 的素材，全部变成你的境外专线流量；</li><li>最惨的是有人装了个新客户端或者按网上的排错帖子“临时切一下全局试试能不能连上”，试完忘了切回规则模式，结果一个月不到 200GB 套餐直接干废。</li></ul>
+<p><strong>比手滑开全局更坑的，是“明明开着规则模式，国内流量还是漏进了代理”。</strong></p>
+<p>这种情况我在帮人排错时见过无数次，根源通常有四个：</p>
+<ol><li><strong>订阅自带的规则太老或太简陋</strong></li></ol>
+<p>有些老旧客户端（或者你自己手搓的极简配置）里只写了寥寥几十条常见海外域名和几段 <code>GEOIP,CN,DIRECT</code>。可国内现在很多大厂业务（例如阿里云 OSS 新域名、B 站/抖音新启用的 PCDN 调度域名、国内游戏的新 CDN 分发域名）根本不在旧列表里。一旦规则没命中，请求就会一路跌落到最底下的 <code>MATCH,PROXY</code>（兜底走代理），于是你明明看着 B 站，流量表却在哗哗掉。</p>
+<ol><li><strong>用错代理分流模式：把远程解析和本地判断搞反了</strong></li></ol>
+<p>在 Clash / sing-box 里如果开了 <code>Fake-IP</code> 或只配了远程 DoH 且没做好 <code>nameserver-policy</code> 分流，某些国内域名在客户端拿不到真实的国内 IP，导致 <code>GEOIP,CN</code> 规则直接失效，同样只能跌进兜底代理。</p>
+<ol><li><strong>浏览器开了“安全 DNS（DoH）”</strong></li></ol>
+<p>Chrome 和 Edge 默认可能会开启自家的安全 DNS，或者把某些请求封装成 DNS-over-HTTPS 直奔海外。结果代理客户端拦截不到明文域名，只能看到一个陌生的目标 IP，如果这个 IP 没命中国内 IP 段，就会直接顺着代理出去。</p>
+<ol><li><strong>客户端“绕过局域网及中国大陆地址”开关被关掉</strong></li></ol>
+<p>像 <a href="/clients/shadowrocket/">Shadowrocket</a> 或 <a href="/clients/v2rayn/">v2rayN</a> 这类非 Clash 规则语法的客户端，如果不勾选“绕过中国大陆/LAN”，或者配置切到了“代理（Proxy）”而非“配置（Config）”，等效于全走代理。</p>
+<h3 id="sec-7">原因三：后台同步、系统更新，以及最容易被忽视的“上传计费”</h3>
+<p>前面提到那位做设计的同学，一晚上丢掉 56GB，罪魁祸首就是 <strong>后台自动同步</strong> 叠加 <strong>上传同样计费</strong>。</p>
+<p>大多数人对“流量消耗”的心理预期只停留在“我下载了什么、我看了什么视频”。但从网络协议和梯子端统计的角度来说，<strong>只要数据穿过你的代理网卡到了梯子服务器，不管是下行（Download）还是上行（Upload），字节数是一视同仁算进总消耗里的</strong>。</p>
+<p>下面这五类后台大户，是日常偷跑流量最狠的“静默吞金兽”：</p>
+<ol><li><strong>云盘与手机相册自动备份</strong></li></ol>
+<ul><li><strong>iCloud 照片图库 / Google Photos</strong>：晚上插上充电器、连上 Wi-Fi，手机以为现在是“不限量闲时”，立刻把你白天拍的一堆 4K 60fps 视频和实况照片全量上传。如果你刚好在路由器上挂了透明代理，或者手机开了后台保活的 <a href="/clients/shadowrocket/">Shadowrocket</a> 且苹果/谷歌云盘域名走了代理节点，一觉醒来上传二三十 GB 太正常不过了。</li><li><strong>OneDrive / Dropbox / Google Drive 桌面端</strong>：平时把项目工程文件夹（动辄包含几万个 <code>node_modules</code> 小文件、或者剪辑工程的渲染缓存）放进同步盘，每改一次代码或导出一次视频都在静默双向同步。</li></ul>
+<ol><li><strong>操作系统与大型软件更新</strong></li></ol>
+<ul><li>Windows Update 累积更新、macOS 大版本升级包动辄 <strong>4GB 到 15GB</strong>。微软和苹果在中国大陆虽然都有 CDN，但部分更新校验服务器或海外区 Apple ID 下载点（比如你用美区账号下载 Xcode、大型 iOS 游戏或 macOS 应用），在规则模式下默认就是走代理的。</li><li>Docker Desktop 拉取海外镜像（一个带 CUDA 的 PyTorch 镜像轻松 8GB+）、Homebrew / npm / pip / uv 如果没配置国内源而直接走终端代理或 TUN 模式，装一次开发环境就能干掉十几个 GB。</li></ul>
+<ol><li><strong>游戏平台与主机后台下载</strong></li></ol>
+<ul><li><strong>Steam / Epic / Battle.net / Xbox / PS5</strong>：虽然 Steam 在规则模式下大部分国内下载节点走直连，但一旦你开了 <strong>TUN 模式</strong>（详见 <a href="/wiki/tun-mode/">TUN 模式原理解析</a>）或者因为加速商店把下载区切到了香港、日本、美国，一个《赛博朋克 2077》或 3A 大作的几十 GB 补丁包全都会从你的梯子流过去。</li></ul>
+<ol><li><strong>P2P 下载器与 BT 做种（最容易在 TUN 模式下爆表）</strong></li></ol>
+<ul><li>很多人电脑右下角挂着 qBittorrent、BitComet、迅雷甚至某些自带 P2P 加速的国产客户端。如果你因为写代码或玩游戏开了电脑全局 <strong>TUN 虚拟网卡模式</strong>，又不小心把 P2P 软件放进了全局路由里，下载器会同时向成百上千个海外 Peer 节点建立 UDP/TCP 连接上传做种——不仅一个晚上刷爆你几百 GB 流量，还极易触发梯子的 P2P 审计风控直接封号。</li></ul>
+<ol><li><strong>AI 编程工具的仓库索引上传</strong></li></ol>
+<ul><li>用 Cursor、Windsurf 或 Claude Code 写代码时，如果打开了一个塞满几十万行日志、数据集或构建产物（<code>dist/</code>、<code>build/</code>、<code>target/</code>）却没写 <code>.cursorignore</code> / <code>.gitignore</code> 的大目录，每次发起代码库全局索引，IDE 都会把大量切片文本和 embedding 上下文往海外服务器传，虽然单次不如视频大，但一天来回跑几十次也能悄悄吃掉好几个 GB。</li></ul>
+<h3 id="sec-8">原因四：视频自适应画质，正悄悄把你的 1080p 拉成 4K 60fps</h3>
+<p>很多人习惯说“我平时就随便看看 YouTube，画质也没调很高”，但点开他浏览器右上角齿轮一看，画质那一栏赫然写着 <strong><code>自动 (2160p60 HDR)</code></strong>。</p>
+<p>原因其实挺讽刺：<strong>梯子线路越好、专线速度越快，你掉的流量反而越快。</strong></p>
+<p>几年前大家用便宜公网中转节点时，晚高峰带宽也就十几 Mbps，YouTube 和 Netflix 的自适应码率算法（ABR）检测到网速一般，会自动把画质稳在 720p 或 1080p，看一小时也就掉 1GB 左右。可换上现在跑得飞快的 <strong>IEPL / IPLC 专线</strong>之后，测速动辄两三百 Mbps，视频播放器一测宽带这么充裕，毫不客气地在三秒内直接把分辨率拉满到 <strong>4K 60fps 甚至 8K</strong>。</p>
+<p>不同画质到底差多少？我直接用实测过的常见码率算一笔硬账：</p>
+<div class="table-wrap"><table><thead><tr><th>平台与画质档位</th><th>常见实际码率区间</th><th>连续观看 1 小时真实消耗</th><th>若不幸连在 <code>2x</code> 节点上的扣费</th></tr></thead><tbody><tr><td><strong>YouTube 720p 30fps</strong></td><td>2.5 – 4 Mbps</td><td>约 <strong>1.1GB – 1.8GB</strong></td><td>2.2GB – 3.6GB</td></tr><tr><td><strong>YouTube 1080p 60fps（普通）</strong></td><td>5 – 8 Mbps</td><td>约 <strong>2.2GB – 3.6GB</strong></td><td>4.4GB – 7.2GB</td></tr><tr><td><strong>YouTube 1080p Premium 高码率</strong></td><td>8 – 12 Mbps</td><td>约 <strong>3.6GB – 5.4GB</strong></td><td>7.2GB – 10.8GB</td></tr><tr><td><strong>YouTube 4K (2160p60 HDR)</strong></td><td>20 – 45 Mbps</td><td>约 <strong>9GB – 20GB</strong></td><td>18GB – 40GB</td></tr><tr><td><strong>Netflix 1080p</strong></td><td>4 – 8 Mbps</td><td>约 <strong>1.8GB – 3.6GB</strong></td><td>3.6GB – 7.2GB</td></tr><tr><td><strong>Netflix 4K Dolby Vision / HDR</strong></td><td>15 – 25 Mbps</td><td>约 <strong>6.8GB – 11.2GB</strong></td><td>13.6GB – 22.4GB</td></tr><tr><td><strong>TikTok / Instagram Reels 连刷</strong></td><td>短视频预加载缓存</td><td>约 <strong>1.5GB – 3.5GB</strong></td><td>3GB – 7GB</td></tr></tbody></table></div>
+<p>看到最后一行别觉得奇怪——<strong>短视频比长视频更费流量</strong>。像 TikTok 和 Instagram Reels 为了让你手指一滑零卡顿，只要你在当前这条视频停顿两秒，客户端后台就已经把后面 <strong>3 到 5 条高清短视频</strong>提前全量下载进缓存了；你刷着嫌无聊划走，其实流量已经实打实扣完了。另外像网页版 YouTube 的“悬停预览播放”和播放列表自动连播（人睡着了视频还在客厅电脑上播一整夜），也是每个月偷吃几十 GB 的老熟人。</p>
+<h3 id="sec-9">原因五：订阅链接泄露，流量正在被陌生人白嫖</h3>
+<p>如果前面四条你一条一条核对完，确认自己没开全局、节点是 <code>1x</code>、后台没同步下载、人也完全没碰电脑，可梯子面板里还是每隔几个小时就多出几 GB 的未知记录——那你基本可以确定踩到了最糟心的一条：<strong>订阅链接泄露（Subscription Leak）</strong>。</p>
+<p>梯子的订阅链接（形如 <code>https://xxx.com/api/v1/client/subscribe?token=xxxxxx</code>）本质上是一把<strong>免密钥匙</strong>。谁拿到这串 URL，不需要知道你的邮箱和密码，直接贴进自己的 Clash 或 Shadowrocket 里，就能把你账下的所有专线节点拉下来随便用。关于订阅安全与防范，也可以顺手参考 <a href="/wiki/security/">梯子安全与防泄露指南</a> 和 <a href="/wiki/subscription/">订阅链接工作原理</a>。</p>
+<p>那你平时明明没把链接发给别人，它是怎么泄露的？实战中最常见的渠道有五个，前三个每天都在发生：</p>
+<ol><li><strong>随手发给网友或 AI 帮忙排错时没打码</strong></li></ol>
+<p>在群里求助“我的配置怎么连不上”，把整个 <code>.yaml</code> 配置文件或者客户端导出截图直接甩进群聊、GitHub Gist、Pastebin，甚至贴进网页版工具里排查——里面清清楚楚印着你的 <code>subscribe?token=...</code> 或者各个节点的真实密码 <code>uuid</code>。</p>
+<ol><li><strong>用了野鸡在线“订阅转换”网站</strong></li></ol>
+<p>你在百度或搜索引擎里随便搜了个别人搭的公开 Subconverter，把原始订阅链接贴进去转成 Clash 格式。虽然绝大多数正规工具不会记录，但遇到黑产搭的钓鱼转换站，后端直接把你的订阅 token 入库批量转卖给低价号贩子，防不胜防。</p>
+<ol><li><strong>分享“节点二维码”或客户端截图</strong></li></ol>
+<p>Shadowrocket、v2rayN 里生成的分享二维码里包含了完整的协议密码或服务器密钥；发朋友圈、发小红书炫耀测速结果时不小心把二维码边缘漏进去了，被人扫一下就拿走了一条节点。</p>
+<ol><li><strong>Clash 外部控制端口（External Controller）暴露在公网或公共 Wi-Fi</strong></li></ol>
+<p>不少人为了方便局域网手机管理，把配置文件里的 <code>external-controller</code> 改成了 <code>0.0.0.0:9090</code>，且 <code>secret</code> 密码留空，或者在咖啡厅、学校校园网同一内网下直接开放端口。同一个 Wi-Fi 下的其他人只要扫一下 9090 端口，打开面板就能把你所有的节点配置和密码看个底朝天。</p>
+<ol><li><strong>给过前同事、前舍友或卖闲置二手设备没清理</strong></li></ol>
+<p>以前好心借过别人一台旧手机或帮室友临时扫过一次码，过了半年你自己换新设备忘了这事，对方一直没删配置，每天和你在用同一个账号。</p>
+<p><strong>判断是不是被盗用的两个铁证：</strong></p>
+<ul><li>梯子官网如果有<strong>「在线设备数 / 活跃 IP 数」</strong>显示，明明你只开了一台手机，面板却提示在线 3 台以上，或者直接弹出“超出设备限制”；</li><li>在流量明细里出现了你<strong>从未手动连过的冷门节点</strong>（比如你常年只用香港，明细里却突然出现大量德国、美国或巴西节点扣费）。</li></ul>
+<p><strong>一旦怀疑泄露，三分钟内必须做完的止损操作：</strong></p>
+<ol><li>立刻登录梯子官网用户中心，找到 <strong>「重置订阅地址 / 重置 UUID」</strong> 按钮点下去（这一步会让旧链接和旧密码瞬间全部失效，把蹭网的人一脚踢出去）；</li><li>顺手修改梯子登录密码，并检查是否有不明绑定设备；</li><li>回到你自己所有的手机和电脑客户端，删除旧配置，重新复制新生成的订阅链接导入更新。</li></ol>
+<hr>
+<h2 id="sec-10">在不同设备上抓出“偷跑流量”的罪魁祸首</h2>
+<p>知道五个大方向还不够，有时候你看面板知道“昨天下午 3 点我的 Windows 电脑跑掉了 12GB”，但你死活想不起来下午 3 点自己干了什么。这时候就需要回到具体的设备操作系统和代理客户端里，<strong>按进程、按域名把那个偷吃流量的程序直接揪出来</strong>。</p>
+<h3 id="sec-11">Windows 10 / 11：用系统记录配合客户端日志精准抓包</h3>
+<p>Windows 自带两把非常好用的放大镜，不用装任何第三方监控软件：</p>
+<ol><li><strong>看过去 30 天是谁用得最多（历史账本）</strong></li></ol>
+<p>按 <code>Win + I</code> 打开「设置 -&gt; 网络和 Internet -&gt; 高级网络设置 -&gt; 数据使用量」（Win10 在「状态 -&gt; 数据使用量」）。点进去能按每个具体 <code>.exe</code> 进程看到过去 30 天吃了多少 GB。如果排第一的是 <code>OneDrive.exe</code>、<code>svchost.exe</code>（通常是 Windows Update）或者某个下载器，元凶直接当场抓获。</p>
+<ol><li><strong>看此时此刻谁正在偷跑（实时抓现行）</strong></li></ol>
+<p>如果你看着客户端托盘上的网速一直在几 MB/s 飙升，按 <code>Ctrl + Shift + Esc</code> 打开任务管理器，切到「性能 -&gt; 打开资源监视器 -&gt; 网络」标签。把「网络活动的进程」和「TCP 连接」展开，按「总计（B/秒）」倒序排列，1 秒钟就能看到是哪个进程在疯狂收发包。</p>
+<ol><li><strong>最准的一步：直接看代理客户端的「连接（Connections）」面板</strong></li></ol>
+<p>不管是 <a href="/clients/clash-verge-rev/">Clash Verge Rev</a> 还是 <a href="/clients/v2rayn/">v2rayN</a>，里面都有实时的连接监控。在 Clash Verge Rev 左侧点进「连接（Connections）」，把右上角排序改成 <strong>按下载量或上传量（Download / Upload）倒序</strong>，或者直接点「规则 / 代理」过滤只看走 <code>PROXY</code> 的连接。你能直接看到<strong>具体哪一个进程、连了哪一个域名、命中了哪一条规则、此刻已经累计消耗了多少 MB</strong>——这种精确到进程的透视能力，比系统统计还要靠谱十倍，因为走 <code>DIRECT</code> 的国内流量不会被误算进来。</p>
+<h3 id="sec-12">macOS：活动监视器 + <code>nettop</code> 命令行一把梭</h3>
+<p>Mac 用户同样建议先从终端和客户端两侧夹击，具体客户端搭配也可参考 <a href="/clients/macos/">macOS 客户端指南</a>：</p>
+<ol><li><strong>图形界面看累计</strong>：打开「活动监视器（Activity Monitor）」，切到顶部最右边的 <strong>「网络（Network）」</strong> 标签，直接点击「已发送字节」和「已接收字节」表头做倒序排序。重点盯着 <code>nsurlsessiond</code>（苹果系统的后台下载守护进程，iCloud 和系统更新全靠它）和 <code>cloudd</code>（iCloud 云盘同步）这两个进程——Mac 上半夜偷跑流量的案子，十起里有八起是它俩干的。</li><li><strong>终端命令看实时流量排行</strong>：如果图形界面跳得太快，打开终端直接敲一行系统自带命令：</li></ol>
+<pre><code class="lang-bash">   nettop -m tcp -P -d</code></pre>
+<p>这个交互式面板会实时刷新每个进程的字节增量，看清楚谁在猛吃带宽后按 <code>q</code> 退出即可。</p>
+<ol><li><strong>客户端日志</strong>：如果你用的是 Clash Verge Rev 或 <a href="/clients/stash/">Stash</a>，同样去「连接」页面，按流量倒序看走代理节点的连接，重点核对有没有国内应用的进程名混进了代理通道。</li></ol>
+<h3 id="sec-13">iPhone / iPad（iOS）：别光看蜂窝，Wi-Fi 偷跑才是重灾区</h3>
+<p>iOS 由于系统沙盒限制，在系统自带的「设置 -&gt; 蜂窝网络」里只能看到走 4G/5G 蜂窝时的每个 App 用量，<strong>看不到连接 Wi-Fi 时各 App 吃了多少流量</strong>。所以很多人在家里连着 Wi-Fi 开小火箭，一样把梯子月流量刷干，系统统计里却风平浪静。</p>
+<p>在 <a href="/clients/iphone/">iPhone 客户端指南</a> 和 <a href="/clients/shadowrocket/">Shadowrocket</a> 里抓偷跑流量，按这三步最有效：</p>
+<ol><li><strong>看小火箭内置的「数据统计」与「日志」</strong></li></ol>
+<p>打开 Shadowrocket -&gt; 底部「配置/数据」里的流量统计，或者先去「设置 -&gt; 统计」确保开启了流量记录。遇到正在猛掉流量时，点开首页底部的「日志 -&gt; 连接日志」，能实时刷出当前手机后台正在请求哪些域名（比如一排 <code>icloud-content.com</code>、<code>googlevideo.com</code> 或 <code>pcdn</code> 域名）以及分别走的是 <code>DIRECT</code> 还是 <code>PROXY</code>。</p>
+<ol><li><strong>关掉几个 iOS 默认“好心办坏事”的开关</strong></li></ol>
+<ul><li>「设置 -&gt; App Store」：关闭 <strong>App 更新</strong> 的自动下载（或者只在用国内直连网络时手动更新）；</li><li>「设置 -&gt; 通用 -&gt; 后台 App 刷新」：把不需要后台保活的视频类、网盘类 App 关掉；</li><li>「设置 -&gt; 你的名字 -&gt; iCloud -&gt; 照片」：如果手机和梯子流量都吃紧，不要全天候挂着大流量海外节点做全量原图同步。</li></ul>
+<ol><li><strong>别让老外区 App Store 下载走默认代理</strong></li></ol>
+<p>如果只是普通用美区账号下个几百 MB 的小工具无所谓，但如果要下几个 GB 的原神国际服或大型游戏安装包，注意提前看看流量余额和节点倍率，别顺手连在 <code>2x</code> 线路上挂着下载。</p>
+<h3 id="sec-14">Android 与家用软路由：防住“全家桶”和局域网幽灵设备</h3>
+<ul><li><strong>Android（Clash Meta / v2rayNG）</strong>：</li></ul>
+<p>去系统「设置 -&gt; 移动网络 / 流量管理」里可以同时看到每个应用在 <strong>WLAN 和移动数据</strong> 下的完整消耗，这是安卓比 iOS 排查更方便的地方。同时强烈建议在 <a href="/clients/clash-meta-android/">Clash Meta for Android</a> 或 <a href="/clients/v2rayng/">v2rayNG</a> 里善用 <strong>「分应用代理（Access Control）」</strong>：如果你嫌麻烦不想折腾复杂规则，直接开启“黑名单模式（绕过列表中的应用）”，把国产网盘、迅雷、国内视频、银行 App 和系统更新全勾选上，物理级禁止它们碰代理通道。</p>
+<ul><li><strong>OpenWrt / 家用软路由</strong>：</li></ul>
+<p>如果流量是全屋路由器在掉，登录软路由管理后台，在代理插件（如 Mihomo / PassWall / OpenClash）的「连接监控」里，直接按 <strong>源 IP（内网设备 IP）</strong> 和流量大小排序。很多时候查到最后发现根本不是你电脑的问题，而是客厅电视盒子里装的某个影视 App 在后台做 P2P 缓存分享，或者家人的平板连着 Wi-Fi 在自动同步相册。</p>
+<hr>
+<h2 id="sec-15">直接能抄的防偷跑配置与规则覆写</h2>
+<p>如果你平时用的是 <a href="/clients/clash-verge-rev/">Clash Verge Rev</a>（mihomo 内核）或 <a href="/clients/sing-box/">Sing-box</a>，与其每天靠肉眼盯着节点名字和连接列表提心吊胆，不如直接把防呆机制写进配置覆写里。下面这两段代码直接复制改一下就能用。</p>
+<h3 id="sec-16">1. Clash Verge Rev 全局扩展脚本：自动踢掉高倍率节点 + 拦截 P2P 与国产网盘</h3>
+<p>在 Clash Verge Rev 左侧点进「订阅」，右键你的梯子订阅选「扩展脚本（Script）」，或者新建一个全局扩展覆写，把下面这段逻辑加进去：</p>
+<pre><code class="lang-javascript">function main(config) {
+  // 1. 过滤掉节点名里带 2x / 3x / 5x / 倍率 字样的高倍率节点，防止自动测速组误切
+  const highRateRegex = /([2-9]|[1-9]\d)(\.\d+)?\s*[xX倍]|倍率|高倍/;
+  const safeProxies = (config.proxies || [])
+    .map(p =&gt; p.name)
+    .filter(name =&gt; !highRateRegex.test(name));
+
+  // 把过滤后的 1x 安全节点塞进自动选择组（若你的分组名不叫 自动选择，按实际名称修改）
+  if (Array.isArray(config[&quot;proxy-groups&quot;]) &amp;&amp; safeProxies.length &gt; 0) {
+    config[&quot;proxy-groups&quot;].forEach(group =&gt; {
+      if (group.type === &quot;url-test&quot; || group.type === &quot;fallback&quot;) {
+        const filtered = (group.proxies || []).filter(n =&gt; !highRateRegex.test(n));
+        if (filtered.length &gt; 0) group.proxies = filtered;
+      }
+    });
+  }
+
+  // 2. 在最顶部插入防偷跑直连/拦截规则，优先级高于订阅自带规则
+  const guardRules = [
+    // 禁止 BT / PT 常见端口走代理，防止开 TUN 模式时一夜跑爆流量还触发审计
+    &quot;DST-PORT,6881-6889,REJECT&quot;,
+    // 国内网盘、下载器、国产聊天软件强制直连，不吃一点专线流量
+    &quot;PROCESS-NAME,qBittorrent.exe,DIRECT&quot;,
+    &quot;PROCESS-NAME,qbittorrent,DIRECT&quot;,
+    &quot;PROCESS-NAME,Aria2.exe,DIRECT&quot;,
+    &quot;PROCESS-NAME,Thunder.exe,DIRECT&quot;,
+    &quot;PROCESS-NAME,BaiduNetdisk.exe,DIRECT&quot;,
+    &quot;PROCESS-NAME,aDrive.exe,DIRECT&quot;,
+    &quot;PROCESS-NAME,WeChat.exe,DIRECT&quot;,
+    &quot;PROCESS-NAME,WeChat,DIRECT&quot;,
+    // Steam 内容分发与游戏下载域走直连（保留商店社区网页正常访问）
+    &quot;DOMAIN-SUFFIX,steamcontent.com,DIRECT&quot;,
+    &quot;DOMAIN-SUFFIX,dl.steam.clngaa.com,DIRECT&quot;,
+    // 兜底补全国内常见域名与 IP 直连
+    &quot;GEOSITE,cn,DIRECT&quot;,
+    &quot;GEOIP,CN,DIRECT,no-resolve&quot;
+  ];
+
+  config.rules = [...guardRules, ...(config.rules || [])];
+  return config;
+}</code></pre>
+<p>保存并重新应用配置后，你会发现两个立竿见影的变化：哪怕开着 <a href="/wiki/tun-mode/">TUN 模式</a> 写代码，后台挂着的 qBittorrent、百度网盘和 Steam 游戏大补丁也绝对不会钻进代理通道；同时自动测速组永远只在 <code>1x</code> 节点之间切换。</p>
+<h3 id="sec-17">2. Sing-box 关键分流段：避免 <code>DNS</code> 解析失误把国内站送进代理</h3>
+<p>用原生 Sing-box 配置文件时，最常见导致国内流量漏进代理的原因是“没把国内域名提前交给直连 DNS”。确保 <code>route.rules</code> 顶部有下面几条核心规则：</p>
+<pre><code class="lang-json">{
+  &quot;route&quot;: {
+    &quot;rules&quot;: [
+      { &quot;protocol&quot;: &quot;dns&quot;, &quot;outbound&quot;: &quot;dns-out&quot; },
+      { &quot;ip_is_private&quot;: true, &quot;outbound&quot;: &quot;direct&quot; },
+      { &quot;port_range&quot;: [&quot;6881:6889&quot;], &quot;outbound&quot;: &quot;block&quot; },
+      { &quot;process_name&quot;: [&quot;qbittorrent&quot;, &quot;BaiduNetdisk.exe&quot;, &quot;WeChat.exe&quot;], &quot;outbound&quot;: &quot;direct&quot; },
+      { &quot;rule_set&quot;: [&quot;geosite-cn&quot;, &quot;geoip-cn&quot;], &quot;outbound&quot;: &quot;direct&quot; }
+    ]
+  }
+}</code></pre>
+<blockquote><p>实操提醒：只要规则里用到了 <code>geosite-cn</code> 和 <code>geoip-cn</code>，记得在客户端设置里把 GeoData 数据库自动更新打开（每周一次即可），否则半年不更新规则库，新出来的国内 CDN 域名照样会漏进代理。</p></blockquote>
+<hr>
+<h2 id="sec-18">长期防偷跑的五个日常习惯</h2>
+<p>排错只能救一时，下面这五个习惯一旦养成，我身边原本每月都要追加流量包的同事，基本都能把月消耗压回 50GB–120GB 的正常水位：</p>
+<ol><li><strong>只用规则模式，把“全局”当临时诊断按钮</strong></li></ol>
+<p>切全局只用来在 30 秒内确认是不是冷门网站漏规则，排查完加好自定义规则立刻切回 <code>Rule</code>。</p>
+<ol><li><strong>默认锁定 1 倍率手动节点，慎用无过滤的自动测速</strong></li></ol>
+<p>专线稳定度足够，日常固定选一条 <code>1x</code> 香港、新加坡或日本节点即可，比频繁测速误切高倍率稳妥得多。</p>
+<ol><li><strong>重度下载和代理上网做物理隔离</strong></li></ol>
+<p>拉几十 GB 镜像、下大型游戏、开 BT 做种或做手机相册全库备份时，先退出代理再走直连跑完。</p>
+<ol><li><strong>流媒体账号把画质锁成“固定 1080p”</strong></li></ol>
+<p>笔记本和手机屏幕上 1080p 与 4K 肉眼区别极小，但每小时流量差 <strong>4 倍以上</strong>，锁死 1080p 一个月轻松省下上百 GB。</p>
+<ol><li><strong>管好订阅链接，定期核对面板设备数</strong></li></ol>
+<p>截屏先打码、别碰野鸡在线订阅转换、公用 Wi-Fi 别开无密码 <code>9090</code> 端口；每月扫一眼明细和在线设备，异常就点「重置订阅」。</p>
+<hr>
+<h2 id="sec-19">结合 6 家精选专线做选型与算账：流量总不够用到底该买哪家</h2>
+<p>排查完自己的客户端习惯，还有一种情况也确实存在：你已经很克制了，没有偷跑、也没泄露，就是每天实打实要看高清视频、拉大模型/代码仓库，或者家里四五台设备全天候挂着。这时候问题就不在“漏水”，而是<strong>你原来的套餐单价太贵、给的流量太小，或者梯子节点倍率设得太鸡贼</strong>。</p>
+<p>下面直接结合「梯子指南」长期实测筛选出的 <strong>精选专线梯子</strong>（严格按综合排名 1 → 6），把每家的线路底细、倍率与流量计费账目、以及各自真正的短板拆开算给你看。</p>
+<h3 id="sec-20">1. 第 1 名：光年梯（GuangNianTi）—— 性价比与客户端体验最均衡的主力</h3>
+<ul><li><strong>直达通道</strong>：<a href="/go/guangnianti/" rel="nofollow sponsored noopener" target="_blank">前往光年梯官网</a> ｜ <a href="/reviews/guangnianti/">光年梯深度测评</a></li><li><strong>专属优惠码</strong>：<code>GNT80</code>（8 折档优惠码）</li><li><strong>核心架构</strong>：IEPL 专线 · VLESS 协议 · 自研一键客户端 + Clash / Shadowrocket / v2rayN / Sing-box 通用订阅</li><li><strong>原价套餐档位</strong>（叠 <code>GNT80</code> 8 折后实际到手更低）：</li><li><strong>限时年付小包（首推轻度用户）</strong>：¥89/年，每月 50GB 流量（折合 ¥7.4/月）</li><li><strong>基础套餐</strong>：¥18/月，120GB/月（原价约 ¥0.15/GB，8 折后约 ¥14.4/月、仅 ¥0.12/GB）</li><li><strong>晋级版</strong>：¥34/月，220GB/月</li><li><strong>专业版</strong>：¥68/月，450GB/月</li><li><strong>至尊版</strong>：¥130/月（超大流量档，具体额度以官网结算页实时标注为准）</li><li><strong>为什么排第 1 与真实短板</strong>：</li></ul>
+<p>光年梯排榜首不是靠单一噱头，而是它把<strong>低门槛年付（¥89/年·50GB/月）</strong>和<strong>主力月付（¥18/月·120GB）</strong>同时做到了全站最高性价比——同样花 18 块钱，它比排第 2 的极连云多出整整 20GB；加上它既给新手准备了自研一键客户端，又开放标准的 Clash/小火箭/v2rayN/Sing-box 订阅，上面那些防偷跑 JS 覆写脚本和分流规则你能原封不动套上去用。叠加 <code>GNT80</code> 后，从轻度 AI 到中重度看剧几乎找不到明显短板。 <strong>必须点破的缺点</strong>：它<strong>没有“不限时按量包”</strong>。如果你一年才出差用一两次、几个月才用掉 20GB，买月付或固定月重置的年付依然会有过期清零的浪费。</p>
+<h3 id="sec-21">2. 第 2 名：极连云（Hyper Link）—— 大流量单价最低、唯一带不限时包的 IPLC 专线</h3>
+<ul><li><strong>直达通道</strong>：<a href="/go/jilianyun/" rel="nofollow sponsored noopener" target="_blank">前往极连云官网</a> ｜ <a href="/reviews/jilianyun/">极连云深度测评</a></li><li><strong>专属优惠码</strong>：<code>JLY888</code></li><li><strong>核心架构</strong>：IPLC 专线 · 不限在线设备数 · 支持 Clash / Shadowrocket / v2rayN 等主流通用客户端</li><li><strong>原价套餐档位</strong>：</li><li><strong>限时年付套餐（首推）</strong>：¥96/年，每月 60GB 流量（折合 ¥8/月）</li><li><strong>基础套餐</strong>：¥18/月，100GB/月</li><li><strong>进阶套餐</strong>：¥32/月，200GB/月</li><li><strong>旗舰套餐</strong>：¥60/月，500GB/月（单价仅 <strong>¥0.12/GB</strong>）</li><li><strong>尊享套餐</strong>：¥122/月，1TB/月（同样低至 <strong>¥0.12/GB</strong>）</li><li><strong>不限时套餐</strong>：¥399 一次性，<strong>600GB 用完为止</strong>（6 家精选里<strong>唯一</strong>提供不限时按量包的梯子）</li><li><strong>为什么排第 2 与真实短板</strong>：</li></ul>
+<p>极连云是流量大户和家庭多设备共享的福音：<strong>不限在线设备数</strong>意味着你不用担心手机、平板、笔记本、客厅软路由同时挂着被误判超限，而且从 500GB 旗舰档往上，单价直接压到了 <strong>¥0.12/GB</strong>，对经常同步大工程、刷高码率流媒体的用户极其友好；如果你平时流量起伏很大（这个月用 5GB、下个月拉镜像爆掉 150GB），它家 <strong>¥399/600GB 不限时套餐</strong>是目前 当前收录中唯一能彻底解决“月底清零焦虑”的选择。 <strong>为什么屈居第 2</strong>：一是 ¥18 入门月付给的是 100GB，比光年梯少了 20GB；二是<strong>没有自研傻瓜客户端</strong>，彻底纯新手第一次导入 Clash 或小火箭需要稍微看两分钟教程。</p>
+<h3 id="sec-22">3. 第 3 名：快狸（KuaiLi）—— 试水门槛低、250GB 甜点档真香</h3>
+<ul><li><strong>直达通道</strong>：<a href="/go/kuaili/" rel="nofollow sponsored noopener" target="_blank">前往快狸官网</a> ｜ <a href="/reviews/kuaili/">快狸深度测评</a></li><li><strong>专属优惠码</strong>：<code>kl888</code></li><li><strong>核心架构</strong>：IEPL 专线 · VLESS 协议 · 自研客户端 + Clash / Shadowrocket 通用订阅 · 2024 年开业</li><li><strong>原价套餐档位</strong>：</li><li><strong>基础套餐</strong>：¥15/月，50GB/月</li><li><strong>小狸</strong>：¥22/月，100GB/月</li><li><strong>灵狸（核心甜点档）</strong>：¥35/月，250GB/月（单价约 <strong>¥0.14/GB</strong>）</li><li><strong>夜狸</strong>：¥95/月，500GB/月</li><li><strong>天狸</strong>：¥180/月，1TB/月</li><li><strong>为什么排第 3 与真实短板</strong>：</li></ul>
+<p>如果你只是想花十几块钱拿个备胎测测速、或者刚好每天下班要刷 1080p/2K 剧集嫌 120GB 不太够用，快狸的 <strong>¥15/50GB</strong> 入门门槛和 <strong>灵狸 ¥35/250GB</strong> 甜点档卡得非常准，流媒体与日常网页均衡，同时照顾了自研端和通用订阅用户。 <strong>排第 3 的原因很明确</strong>：第一，它缺少像前两名那样的“百元内年付小包”，也不提供不限时套餐；第二，到了 500GB（¥95）和 1TB（¥180）高流量段时，单价显著贵过极连云（500GB 仅 ¥60、1TB 仅 ¥122），买大流量包不划算。</p>
+<h3 id="sec-23">4. 第 4 名：速界（SpeedWorld）—— AI 生产力专精，不适合当刷剧流量桶</h3>
+<ul><li><strong>直达通道</strong>：<a href="/go/sujie/" rel="nofollow sponsored noopener" target="_blank">前往速界官网</a> ｜ <a href="/reviews/sujie/">速界深度测评</a></li><li><strong>专属优惠码</strong>：<code>sujie888</code></li><li><strong>核心架构</strong>：IEPL 专线 · VLESS 协议 · 自研客户端 + Clash / Shadowrocket 通用订阅 · 2024 年开业 · 侧重 ChatGPT / Claude / Gemini / Cursor 等 AI 生产力场景</li><li><strong>原价套餐档位</strong>：</li><li><strong>基础套餐</strong>：¥15/月，50GB/月</li><li><strong>极速版</strong>：¥25/月，130GB/月</li><li><strong>超速版</strong>：¥50/月，260GB/月</li><li><strong>光速版</strong>：¥99/月，550GB/月</li><li><strong>跃迁版</strong>：¥200/月，1TB/月</li><li><strong>为什么排第 4 与真实短板</strong>：</li></ul>
+<p>速界是一款方向感极强的梯子——如果你日常几乎不看油管 4K，主要诉求是白天下班写代码时 Cursor、Claude、ChatGPT 和 Gemini 别老断连弹风控，它的 <strong>¥15/50GB</strong> 入门档完全够用。 <strong>排第 4 的硬伤</strong>：同流量段单价偏贵。比如 260GB 超速版要 <strong>¥50/月</strong>，而快狸的灵狸 250GB 才 ¥35；1TB 跃迁版卖到 <strong>¥200/月</strong>，几乎比极连云尊享版贵出近八成，而且流媒体解锁并不是它的重心，拿它当高频刷剧主力会明显觉得流量贵。</p>
+<h3 id="sec-24">5. 第 5 名：边缘节点（EdgeNova）—— 全线 1 倍率硬底子，但价格与客户端太挑人</h3>
+<ul><li><strong>直达通道</strong>：<a href="/go/edgenova/" rel="nofollow sponsored noopener" target="_blank">前往边缘节点官网</a> ｜ <a href="/reviews/edgenova/">边缘节点深度测评</a></li><li><strong>专属优惠码</strong>：<code>xk808</code></li><li><strong>核心架构</strong>：全线 IEPL 专线（<strong>1 倍率</strong>）· VLESS 协议 · 60+ 节点覆盖港/台/新/日/美/马来西亚 · 不限设备 · <strong>仅支持官方客户端（不支持 Clash / 小火箭导入）</strong></li><li><strong>原价套餐档位</strong>：</li><li><strong>基础套餐</strong>：¥25/月，100GB/月（约 ¥0.25/GB）</li><li><strong>为什么排第 5 与两大硬伤</strong>：</li></ul>
+<p>边缘节点有一个直击本文痛点的巨大亮点：<strong>全线 1 倍率 IEPL 专线</strong>，而且还自带很多梯子罕见的马来西亚节点、不限在线设备数量，装上官方客户端不用研究任何规则和正则，开箱即用，天然免疫“自动测速跳进 3 倍率节点”的惨案。 <strong>为什么只能排第 5</strong>：两条硬伤太扎眼——第一，入门 <strong>¥25/月 仅 100GB</strong>（¥0.25/GB），在 6 家里面流量单价最高；第二，<strong>彻底不支持 Clash、Shadowrocket、v2rayN 和软路由导入</strong>，习惯了用自定义扩展脚本、规则覆写或家用透明代理的老手基本直接劝退。</p>
+<h3 id="sec-25">6. 第 6 名：可信云（KeXinYun）—— 梯队工整的纯订阅备选，但只适合老手</h3>
+<ul><li><strong>直达通道</strong>：<a href="/go/kexinyun/" rel="nofollow sponsored noopener" target="_blank">前往可信云官网</a> ｜ <a href="/reviews/kexinyun/">可信云深度测评</a></li><li><strong>专属优惠码</strong>：<code>kxy80</code>（8 折档优惠码）</li><li><strong>核心架构</strong>：IEPL 专线 · VLESS 协议 · <strong>仅支持第三方客户端订阅导入（Clash / Shadowrocket 等）</strong> · 2024 年开业</li><li><strong>原价套餐档位</strong>：</li><li><strong>月付小包</strong>：¥15/月，60GB/月</li><li><strong>基础版</strong>：¥25/月，150GB/月</li><li><strong>标准版</strong>：¥50/月，300GB/月</li><li><strong>专业版</strong>：¥100/月，600GB/月</li><li><strong>旗舰版</strong>：¥200/月，1.2TB/月</li><li><strong>为什么排第 6 与真实短板</strong>：</li></ul>
+<p>可信云全系基于 IEPL + VLESS，套餐档位从 60GB 到 <strong>1.2TB</strong> 拉得非常规整，如果叠加 <code>kxy80</code> 8 折码，算下来标准版和旗舰版的每 GB 成本相当能打，适合对 Clash / Sing-box 规则玩得很溜、需要多留一家稳定备用线的老玩家。 <strong>排第 6 的原因也很实在</strong>：官方策略偏保守克制——既没有自研新手客户端，官方也不对各类 AI 工具和流媒体解锁做统一打包保证，甚至连同时在线设备数上限也没有在明面写死，新手贸然当唯一主力容易一头雾水。</p>
+<h3 id="sec-26">一张表看懂：不同流量焦虑场景该怎么选</h3>
+<div class="table-wrap"><table><thead><tr><th>你的实际情况</th><th>推荐选择的梯子与套餐</th><th>实算性价比与核心理由</th></tr></thead><tbody><tr><td><strong>折腾完规则后每月实际只用 30–50GB，想极简省钱</strong></td><td><strong>光年梯</strong> 限时年付 ¥89/年（50GB/月）</td><td>折合仅 ¥7.4/月（叠 <code>GNT80</code> 更低），IEPL 专线且支持全端客户端，性价比无敌</td></tr><tr><td><strong>日常混合办公 + 1080p 刷剧，需要 100–250GB</strong></td><td><strong>光年梯</strong> ¥18/月（120GB）或 <strong>快狸</strong> 灵狸 ¥35/月（250GB）</td><td>光年梯基础版比同价极连云多 20GB；追剧党选快狸 250GB 叠 <code>kl888</code> 单价低于 ¥0.14/GB</td></tr><tr><td><strong>经常同步大文件/看 4K，或者多台设备+软路由全屋共用</strong></td><td><strong>极连云</strong> 旗舰 ¥60/月（500GB）或 尊享 ¥122/月（1TB）</td><td>6 家中大流量单价最低（¥0.12/GB），且<strong>不限在线设备数</strong>，不怕超限报错</td></tr><tr><td><strong>用量极度不稳定，怕买了月付月底清零血亏</strong></td><td><strong>极连云</strong> 不限时套餐 ¥399（600GB 用完为止）</td><td>6 家精选<strong>唯一</strong>不限时按量包，放着吃灰也不掉额度，配合规则用能扛一两年</td></tr><tr><td><strong>完全不想懂倍率、规则和 Clash，只想装个软件直接用</strong></td><td><strong>边缘节点</strong> ¥25/月（100GB）或 <strong>光年梯</strong> 自研端</td><td>边缘节点全线 1 倍率且零配置（仅用官端）；要高性价比+自研端则选光年梯</td></tr><tr><td><strong>纯写代码 + AI 文字对话，几乎不看视频</strong></td><td><strong>光年梯</strong> 年付小包 或 <strong>速界</strong> 基础 ¥15/月（50GB）</td><td>纯文本每月 10–30GB 绰绰有余，速界专项针对 AI 工具，光年梯年均成本更低</td></tr><tr><td><strong>有现成 Clash/Sing-box 配置，想找一家带大流量备选</strong></td><td><strong>可信云</strong> 基础版 ¥25/150GB ～ 旗舰 ¥200/1.2TB</td><td>配合 <code>kxy80</code> 8 折优惠码切进去非常划算，适合熟悉自写分流规则的老手</td></tr></tbody></table></div>
+<hr>
+<h2 id="sec-27">实战高频 8 问（排错兜底 Q&amp;A）</h2>
+<h3 id="sec-28">1. 为什么我手机和电脑一天加起来只用了 2GB，梯子后台却扣了 8GB？</h3>
+<p>按概率从高到低查三件事：第一，确认你当前连的节点是不是带了 <code>[2x]</code>、<code>[3x]</code> 甚至更高倍率（2GB × 3 倍率瞬间变 6GB）；第二，检查电脑是不是在挂着代理的情况下跑了大文件<strong>上传</strong>（很多只看手机统计的人会忘了电脑里的 OneDrive 或 Git Push）；第三，看看 iPhone 或软路由有没有开 Wi-Fi 自动同步 iCloud 照片。</p>
+<h3 id="sec-29">2. 我把客户端的“系统代理”关了，为什么流量还在掉？</h3>
+<p>十有八九是你同时开启了 <strong>TUN（虚拟网卡）模式</strong>，或者客户端后台服务还在接管路由，又或者家里路由器里还挂着一份相同的订阅。在 Clash Verge Rev 或 v2rayN 里，不仅要取消勾选“系统代理”，如果要彻底停用，必须把 <strong>TUN 模式</strong> 一并关掉，或者干脆直接退出客户端。</p>
+<h3 id="sec-30">3. 规则模式下，为什么用 Steam 下个国产游戏更新，梯子流量也会掉？</h3>
+<p>虽然绝大多数 <code>steamcontent.com</code> 节点在中国大陆直连，但 Steam 客户端自己有一套动态下载节点调度机制。如果你当时开着 <strong>TUN 模式</strong>，加上规则库不够新、或者 Steam 下载区不小心切到了香港/新加坡/日本，下载流量就会顺着 TUN 网卡钻进海外专线。下大游戏之前直接把代理完全退出最保险。</p>
+<h3 id="sec-31">4. 在微信里看朋友发的小视频、刷淘宝图片，开着规则模式会扣梯子流量吗？</h3>
+<p>正常情况下<strong>不会</strong>，微信、淘宝、B 站、百度网盘在标准规则集里全都是 <code>DIRECT</code> 直连。但如果你发现刷国内 App 流量也在跟着掉，请立刻按“原因二”排查：是不是误点成了 <strong>全局模式（Global）</strong>，或者浏览器里开了自带的海外安全 DNS（DoH）绕过了本地域名分流。</p>
+<h3 id="sec-32">5. 我怀疑订阅链接泄露了，点击“重置订阅”后原来的手机电脑会断网吗？</h3>
+<p><strong>会的，而且必须断网才代表重置成功。</strong> 重置订阅的本质就是把旧 token 和旧节点密码作废、生成一套全新的地址和密钥。如果重置后旧手机还能连上，说明你没重置彻底（或者节点用的固定密码没刷新）。重置完后，立刻去自己每一台设备上删掉旧配置文件，重新粘贴新的订阅链接拉取一遍即可，前后也就一分钟的事。</p>
+<h3 id="sec-33">6. 把节点切换成 <code>0.5x</code> 低倍率节点，是不是看 4K 视频能省一半流量？</h3>
+<p>账面上确实如此——用 <code>0.5x</code> 节点看 10GB 视频，后台只扣 5GB。但实际使用中有个大前提：<strong><code>0.5x</code> 节点往往是梯子为了分流下载压力放出的普通中转或冷门线路</strong>，晚高峰看 4K 极易转圈卡顿、丢包重传。正确的用法是：平时看剧依然用稳定不卡的 <code>1x</code> IEPL/IPLC 专线并把画质锁在 1080p；只有真需要拉几个 GB 的大模型权重、开源代码包或安装包时，再切到 <code>0.5x</code> 节点专门跑下载。</p>
+<h3 id="sec-34">7. 开着梯子自研客户端，还会遇到“高倍率误选”和“规则漏网”的问题吗？</h3>
+<p>会少很多，但并非绝对免疫。自研客户端（比如光年梯、快狸、速界或仅限官端的边缘节点）一般由梯子维护好默认的智能分流规则，能避开新手手搓配置写漏 <code>geosite:cn</code> 的坑；边缘节点更是干脆全线统一 <code>1x</code> 倍率。但如果你在自研客户端里手动把“智能分流”切成了“全局模式”，或者一边挂着官端一边挂着后台云盘同步和高清 4K 自动连播，物理流量照样哗哗掉——该锁定画质和管住后台同步的习惯一样不能省。</p>
+<h3 id="sec-35">8. 流量月月不够用，是直接升级大流量月付，还是买极连云的不限时套餐更划算？</h3>
+<p>算一笔简单的账就能定夺：如果你每个月都稳定消耗 250GB 以上（比如天天全家看剧或重度开发），升级大流量月付绝对更便宜——极连云旗舰 500GB 才 ¥60/月（¥0.12/GB），光年梯晋级 220GB 也才 ¥34/月（叠 <code>GNT80</code> 更低），快狸灵狸 250GB 仅 ¥35/月；相反，如果你一年中有七八个月只用不到 10GB，只有偶尔集中下资料或出差那几天猛用上百 GB，买 <strong>极连云 ¥399/600GB 不限时套餐</strong> 才不会让每个月没用完的额度白白清零。</p></div>
+        <div class="inline-pick">
+    <div>
+      <div style="margin-bottom:4px"><span class="badge badge-top">2026 编辑部实测首推</span></div>
+      <strong>第 1 名 光年梯（¥89/年·50GB/月，码 <code>GNT80</code>）</strong> ·
+      <strong>第 2 名 极连云（¥96/年·60GB/月 + 不限时包，码 <code>JLY888</code>）</strong>
+      <div style="font-size:13.5px;color:var(--muted);margin-top:4px">均为 IEPL/IPLC 专线，支持主流客户端，新手闭眼选前两名基本不踩坑。</div>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <a class="btn btn-primary btn-sm" href="/go/guangnianti/" rel="nofollow sponsored noopener" target="_blank">直达光年梯 →</a>
+      <a class="btn btn-outline btn-sm" href="/go/jilianyun/" rel="nofollow sponsored noopener" target="_blank">直达极连云 →</a>
+    </div>
+  </div>
+        <section style="margin-top:32px;padding-top:20px;border-top:1px solid var(--border)">
+          <h3 style="margin:0 0 12px">延伸阅读</h3>
+          <div class="card-grid-3"><a class="card" href="/issues/cannot-connect/" style="padding:14px;display:block;text-decoration:none">
+            <strong style="color:var(--ink);font-size:14.5px;display:block;margin-bottom:4px">梯子连不上怎么办：从账号到梯子侧，六层逐一排查</strong>
+            <span style="font-size:12.5px;color:var(--muted)">约 19,768 字 →</span>
+          </a><a class="card" href="/issues/subscription-update-failed/" style="padding:14px;display:block;text-decoration:none">
+            <strong style="color:var(--ink);font-size:14.5px;display:block;margin-bottom:4px">订阅更新失败怎么办：先看报错属于哪一类</strong>
+            <span style="font-size:12.5px;color:var(--muted)">约 21,537 字 →</span>
+          </a><a class="card" href="/issues/nodes-timeout/" style="padding:14px;display:block;text-decoration:none">
+            <strong style="color:var(--ink);font-size:14.5px;display:block;margin-bottom:4px">节点全部超时、延迟全是 -1 或 timeout 怎么办：六个常见原因逐一排查</strong>
+            <span style="font-size:12.5px;color:var(--muted)">约 20,225 字 →</span>
+          </a><a class="card" href="/issues/slow-speed/" style="padding:14px;display:block;text-decoration:none">
+            <strong style="color:var(--ink);font-size:14.5px;display:block;margin-bottom:4px">梯子速度慢、晚高峰卡顿怎么办：先定位慢在哪一段</strong>
+            <span style="font-size:12.5px;color:var(--muted)">约 19,621 字 →</span>
+          </a><a class="card" href="/issues/apps-bypass-proxy/" style="padding:14px;display:block;text-decoration:none">
+            <strong style="color:var(--ink);font-size:14.5px;display:block;margin-bottom:4px">浏览器能上、软件不走代理怎么办：终端、游戏、桌面软件逐个处理</strong>
+            <span style="font-size:12.5px;color:var(--muted)">约 28,566 字 →</span>
+          </a><a class="card" href="/issues/website-unreachable/" style="padding:14px;display:block;text-decoration:none">
+            <strong style="color:var(--ink);font-size:14.5px;display:block;margin-bottom:4px">梯子官网打不开怎么办：先别慌，节点多半还能用</strong>
+            <span style="font-size:12.5px;color:var(--muted)">约 17,468 字 →</span>
+          </a></div>
+        </section>
+      </article>
+      <aside class="article-sidebar">
+        <div class="toc-box"><h3>本页目录</h3><ul class="toc-list"><li class="toc-h2"><a href="#sec-1">动手改设置前先看流量明细：分清是哪一种“掉得快”</a></li><li class="toc-h3"><a href="#sec-2">四种典型曲线，对应四种完全不同的病根</a></li><li class="toc-h3"><a href="#sec-3">读流量明细时，最容易产生误解的四个地方</a></li><li class="toc-h2"><a href="#sec-4">五个最常见元凶，按排查优先级逐个拆解</a></li><li class="toc-h3"><a href="#sec-5">原因一：高倍率节点——流量凭空蒸发一半的头号刺客</a></li><li class="toc-h3"><a href="#sec-6">原因二：开着全局模式，或者分流规则写漏了</a></li><li class="toc-h3"><a href="#sec-7">原因三：后台同步、系统更新，以及最容易被忽视的“上传计费”</a></li><li class="toc-h3"><a href="#sec-8">原因四：视频自适应画质，正悄悄把你的 1080p 拉成 4K 60fps</a></li><li class="toc-h3"><a href="#sec-9">原因五：订阅链接泄露，流量正在被陌生人白嫖</a></li><li class="toc-h2"><a href="#sec-10">在不同设备上抓出“偷跑流量”的罪魁祸首</a></li><li class="toc-h3"><a href="#sec-11">Windows 10 / 11：用系统记录配合客户端日志精准抓包</a></li><li class="toc-h3"><a href="#sec-12">macOS：活动监视器 + nettop 命令行一把梭</a></li><li class="toc-h3"><a href="#sec-13">iPhone / iPad（iOS）：别光看蜂窝，Wi-Fi 偷跑才是重灾区</a></li><li class="toc-h3"><a href="#sec-14">Android 与家用软路由：防住“全家桶”和局域网幽灵设备</a></li><li class="toc-h2"><a href="#sec-15">直接能抄的防偷跑配置与规则覆写</a></li><li class="toc-h3"><a href="#sec-16">1. Clash Verge Rev 全局扩展脚本：自动踢掉高倍率节点 + 拦截 P2P 与国产网盘</a></li><li class="toc-h3"><a href="#sec-17">2. Sing-box 关键分流段：避免 DNS 解析失误把国内站送进代理</a></li><li class="toc-h2"><a href="#sec-18">长期防偷跑的五个日常习惯</a></li><li class="toc-h2"><a href="#sec-19">结合 6 家精选专线做选型与算账：流量总不够用到底该买哪家</a></li><li class="toc-h3"><a href="#sec-20">1. 第 1 名：光年梯（GuangNianTi）—— 性价比与客户端体验最均衡的主力</a></li><li class="toc-h3"><a href="#sec-21">2. 第 2 名：极连云（Hyper Link）—— 大流量单价最低、唯一带不限时包的 IPLC 专线</a></li><li class="toc-h3"><a href="#sec-22">3. 第 3 名：快狸（KuaiLi）—— 试水门槛低、250GB 甜点档真香</a></li><li class="toc-h3"><a href="#sec-23">4. 第 4 名：速界（SpeedWorld）—— AI 生产力专精，不适合当刷剧流量桶</a></li><li class="toc-h3"><a href="#sec-24">5. 第 5 名：边缘节点（EdgeNova）—— 全线 1 倍率硬底子，但价格与客户端太挑人</a></li><li class="toc-h3"><a href="#sec-25">6. 第 6 名：可信云（KeXinYun）—— 梯队工整的纯订阅备选，但只适合老手</a></li><li class="toc-h3"><a href="#sec-26">一张表看懂：不同流量焦虑场景该怎么选</a></li><li class="toc-h2"><a href="#sec-27">实战高频 8 问（排错兜底 Q&amp;A）</a></li><li class="toc-h3"><a href="#sec-28">1. 为什么我手机和电脑一天加起来只用了 2GB，梯子后台却扣了 8GB？</a></li><li class="toc-h3"><a href="#sec-29">2. 我把客户端的“系统代理”关了，为什么流量还在掉？</a></li><li class="toc-h3"><a href="#sec-30">3. 规则模式下，为什么用 Steam 下个国产游戏更新，梯子流量也会掉？</a></li><li class="toc-h3"><a href="#sec-31">4. 在微信里看朋友发的小视频、刷淘宝图片，开着规则模式会扣梯子流量吗？</a></li><li class="toc-h3"><a href="#sec-32">5. 我怀疑订阅链接泄露了，点击“重置订阅”后原来的手机电脑会断网吗？</a></li><li class="toc-h3"><a href="#sec-33">6. 把节点切换成 0.5x 低倍率节点，是不是看 4K 视频能省一半流量？</a></li><li class="toc-h3"><a href="#sec-34">7. 开着梯子自研客户端，还会遇到“高倍率误选”和“规则漏网”的问题吗？</a></li><li class="toc-h3"><a href="#sec-35">8. 流量月月不够用，是直接升级大流量月付，还是买极连云的不限时套餐更划算？</a></li></ul></div>
+        <div class="side-pick">
+      <h3>2026 前三名直达</h3>
+      <div style="display:grid;gap:10px;font-size:13.5px">
+        <div style="padding-bottom:10px;border-bottom:1px solid var(--border)">
+          <div><strong>#1 光年梯</strong> <span class="badge badge-accent">94分</span></div>
+          <div style="color:var(--muted);margin:3px 0">限时年付小包（首推） ¥89/年</div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px">
+            <a class="btn btn-primary btn-sm" href="/go/guangnianti/" rel="nofollow sponsored noopener" target="_blank">官网</a>
+            <button class="coupon-btn" type="button" data-copy="GNT80">GNT80</button>
+          </div>
+        </div><div style="padding-bottom:10px;border-bottom:1px solid var(--border)">
+          <div><strong>#2 极连云</strong> <span class="badge badge-accent">91分</span></div>
+          <div style="color:var(--muted);margin:3px 0">限时年付套餐（首推） ¥96/年</div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px">
+            <a class="btn btn-primary btn-sm" href="/go/jilianyun/" rel="nofollow sponsored noopener" target="_blank">官网</a>
+            <button class="coupon-btn" type="button" data-copy="JLY888">JLY888</button>
+          </div>
+        </div><div style="padding-bottom:10px;border-bottom:1px solid var(--border)">
+          <div><strong>#3 快狸</strong> <span class="badge badge-accent">87分</span></div>
+          <div style="color:var(--muted);margin:3px 0">灵狸套餐（甜点档） ¥35/月</div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px">
+            <a class="btn btn-primary btn-sm" href="/go/kuaili/" rel="nofollow sponsored noopener" target="_blank">官网</a>
+            <button class="coupon-btn" type="button" data-copy="kl888">kl888</button>
+          </div>
+        </div>
+      </div>
+    </div>
+      </aside>
+    </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h4>梯子指南 · 2026 精选专线梯子实测与网络配置手册</h4>
+        <p style="margin:0 0 10px">本站持续实测并精选真实可用的专线梯子（当前收录 6 家代表品牌，后续按实测表现持续扩充），拒绝大水漫灌式榜单，所有套餐价格与优惠码定期核对。</p>
+        <p style="margin:0;font-size:13px">最近更新：2026-12-09 · <a href="/rss.xml">RSS 订阅</a> · <a href="/sitemap.xml">网站地图</a></p>
+      </div>
+      <div>
+        <h4>精选榜单</h4>
+        <ul>
+          <li><a href="/ranking/">2026 梯子排行榜</a></li>
+          <li><a href="/tier-list/">梯子天梯榜</a></li>
+          <li><a href="/reviews/">精选深度测评</a></li>
+          <li><a href="/compare/">一对一深度对比</a></li>
+          <li><a href="/providers/">优惠码汇总</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>知识与教程</h4>
+        <ul>
+          <li><a href="/recommend/">18 类场景推荐</a></li>
+          <li><a href="/guides/">新手选购指南</a></li>
+          <li><a href="/clients/">客户端配置教程</a></li>
+          <li><a href="/ai/">AI 工具网络设置</a></li>
+          <li><a href="/issues/">故障排查大全</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>关于本站</h4>
+        <ul>
+          <li><a href="/methodology/">评分与排名方法</a></li>
+          <li><a href="/database/">2026 数据报告</a></li>
+          <li><a href="/changelog/">更新日志</a></li>
+          <li><a href="/about/">关于梯子指南</a></li>
+          <li><a href="/disclaimer/">免责声明</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 梯子指南 (tizizhinan.cc). 保留所有权利。</span>
+      <span>本站含推广返利链接，但不影响真实排名与优缺点披露。</span>
+    </div>
+  </div>
+</footer>
+<script src="/assets/app.js?v=20261209" defer></script>
+</body>
+</html>

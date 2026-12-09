@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DNS 泄漏是什么？代理的 fake-ip 和 redir-host 怎么选（2026） - 梯子指南</title>
+<meta name="description" content="2026 最新实战长文：围绕「DNS 泄漏是什么？代理的 fake-ip 和 redir-host 怎么选（2026）」拆解核心原理、实操步骤与避坑细节，并结合光年梯、极连云、快狸、速界、边缘节点、可信云 6 家精选专线给出选型建议。">
+<meta name="keywords" content="dns-leak,DNS 泄漏是什么,梯子指南,梯子推荐 2026,梯子推荐,翻墙梯子推荐 2026,便宜梯子,IEPL专线梯子,IPLC梯子,光年梯">
+<link rel="canonical" href="https://tizizhinan.cc/wiki/dns-leak/">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name="theme-color" content="#0f766e">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="梯子指南">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="DNS 泄漏是什么？代理的 fake-ip 和 redir-host 怎么选（2026） - 梯子指南">
+<meta property="og:description" content="2026 最新实战长文：围绕「DNS 泄漏是什么？代理的 fake-ip 和 redir-host 怎么选（2026）」拆解核心原理、实操步骤与避坑细节，并结合光年梯、极连云、快狸、速界、边缘节点、可信云 6 家精选专线给出选型建议。">
+<meta property="og:url" content="https://tizizhinan.cc/wiki/dns-leak/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="DNS 泄漏是什么？代理的 fake-ip 和 redir-host 怎么选（2026） - 梯子指南">
+<meta name="twitter:description" content="2026 最新实战长文：围绕「DNS 泄漏是什么？代理的 fake-ip 和 redir-host 怎么选（2026）」拆解核心原理、实操步骤与避坑细节，并结合光年梯、极连云、快狸、速界、边缘节点、可信云 6 家精选专线给出选型建议。">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="梯子指南" href="/rss.xml">
+<link rel="stylesheet" href="/assets/app.css?v=20261209">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://tizizhinan.cc/#org","name":"梯子指南","url":"https://tizizhinan.cc/"},{"@type":"WebSite","@id":"https://tizizhinan.cc/#site","url":"https://tizizhinan.cc/","name":"梯子指南","alternateName":"2026 精选专线梯子实测与网络配置手册","inLanguage":"zh-CN","publisher":{"@id":"https://tizizhinan.cc/#org"},"potentialAction":{"@type":"SearchAction","target":"https://tizizhinan.cc/search/?q={search_term_string}","query-input":"required name=search_term_string"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://tizizhinan.cc/"},{"@type":"ListItem","position":2,"name":"百科词典","item":"https://tizizhinan.cc/wiki/"},{"@type":"ListItem","position":3,"name":"DNS 泄漏是什么：代理场景下域名解析是怎么走的","item":"https://tizizhinan.cc/wiki/dns-leak/"}]},{"@type":"Article","headline":"DNS 泄漏是什么：代理场景下域名解析是怎么走的","description":"2026 最新实战长文：围绕「DNS 泄漏是什么？代理的 fake-ip 和 redir-host 怎么选（2026）」拆解核心原理、实操步骤与避坑细节，并结合光年梯、极连云、快狸、速界、边缘节点、可信云 6 家精选专线给出选型建议。","datePublished":"2026-11-01","dateModified":"2026-12-09","author":{"@type":"Organization","name":"梯子指南编辑部"},"publisher":{"@id":"https://tizizhinan.cc/#org"},"mainEntityOfPage":"https://tizizhinan.cc/wiki/dns-leak/"}]}</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand-link" href="/">
+      <span class="brand-mark">梯</span>
+      <span>梯子指南<span class="brand-sub">tizizhinan.cc</span></span>
+    </a>
+    <nav class="main-nav" id="mainNav" aria-label="主导航">
+      <a href="/">首页</a><a href="/ranking/">排行榜</a><a href="/reviews/">梯子测评</a><a href="/recommend/">分类推荐</a><a href="/compare/">对比</a><a href="/ai/">AI 指南</a><a href="/clients/">客户端</a><a href="/issues/">故障排查</a>
+      <details class="nav-dropdown">
+        <summary>更多 ▾</summary>
+        <div class="nav-dropdown-menu"><a href="/tier-list/">天梯榜</a><a href="/guides/">选购指南</a><a href="/wiki/">百科词典</a><a href="/network/">线路与地区</a><a href="/providers/">品牌与优惠码</a><a href="/database/">数据报告</a><a href="/articles/">全部文章</a><a href="/methodology/">测评标准</a></div>
+      </details>
+    </nav>
+    <div class="header-actions">
+      <a class="icon-btn" href="/search/" aria-label="站内搜索">🔍 搜索</a>
+      <button class="icon-btn" id="themeToggle" type="button" aria-label="切换深浅色">☾ 深色</button>
+      <button class="icon-btn mobile-toggle" id="mobileToggle" type="button" aria-label="菜单">☰</button>
+    </div>
+  </div>
+</header>
+
+<main>
+<nav class="breadcrumb container" aria-label="面包屑"><a href="/">首页</a><span>/</span><a href="/wiki/">百科词典</a><span>/</span><span>DNS 泄漏是什么：代理场景下域名解析是怎么走的</span></nav>
+    <div class="container article-layout">
+      <article class="article-main">
+        <header class="article-header">
+          <div><span class="badge badge-accent">百科词典</span></div>
+          <h1>DNS 泄漏是什么：代理场景下域名解析是怎么走的</h1>
+          <div class="article-meta">
+            <span>作者：梯子指南编辑部</span>
+            <span>更新于：2026-12-09</span>
+            <span>字数：约 23,071 字</span>
+          </div>
+        </header>
+        <div class="inline-pick">
+    <div>
+      <div style="margin-bottom:4px"><span class="badge badge-top">2026 编辑部实测首推</span></div>
+      <strong>第 1 名 光年梯（¥89/年·50GB/月，码 <code>GNT80</code>）</strong> ·
+      <strong>第 2 名 极连云（¥96/年·60GB/月 + 不限时包，码 <code>JLY888</code>）</strong>
+      <div style="font-size:13.5px;color:var(--muted);margin-top:4px">均为 IEPL/IPLC 专线，支持主流客户端，新手闭眼选前两名基本不踩坑。</div>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <a class="btn btn-primary btn-sm" href="/go/guangnianti/" rel="nofollow sponsored noopener" target="_blank">直达光年梯 →</a>
+      <a class="btn btn-outline btn-sm" href="/go/jilianyun/" rel="nofollow sponsored noopener" target="_blank">直达极连云 →</a>
+    </div>
+  </div>
+        <div class="prose"><p>帮朋友或者同事远程排查梯子故障时，最常见的一幕是这样：对方发来一张 <code>dnsleaktest.com</code> 的截图，上面赫然躺着“China Telecom”或者“Alibaba Cloud”，语气慌得一批：“完了，我是不是 DNS 泄漏了？运营商是不是把我浏览记录全看光了？我明明买了专线梯子啊！”</p>
+<p>还有另一种截然相反的翻车现场：有位做后端开发的朋友，为了追求所谓的“零泄漏纯净体验”，自己在 Windows 网卡里手动把 DNS 写死成 <code>8.8.8.8</code>，又在 Chrome 里开了安全 DNS，再跑到 Clash 配置里把 <code>fake-ip</code> 改成 <code>redir-host</code>、把 <code>nameserver</code> 全删了换成海外 DoH。折腾完的结果是——淘宝图片加载十秒才出，公司内网 Git 仓库拉不下来，微信传文件卡死，最后还得求着我帮他恢复默认配置。</p>
+<p>把最关键的结论直接摆在前面：<strong>对于 95% 的普通用户来说，把 DNS 交给代理客户端自动托管，别在系统网卡或手机设置里乱填公共 DNS，更别手贱在订阅里乱改模式；在 Clash Verge Rev、Sing-box、Stash、Shadowrocket 这类现代客户端上，优先使用默认的 <code>fake-ip</code> 模式并保持客户端自带的分流配置，就已经足够防泄漏又兼顾速度。</strong></p>
+<p>这篇文章不念教科书，按“原理拆解 -&gt; 接管路径 -&gt; fake-ip 与 redir-host 对比 -&gt; 分流解析机制 -&gt; 泄漏判断与实操配置 -&gt; 6 家专线梯子选型”的顺序，把代理环境下的 DNS 链路彻底讲透。</p>
+<hr>
+<h2 id="sec-1">一、先把基础理顺：DNS 是什么，代理环境下它管着两件事</h2>
+<p>你可以把 DNS（Domain Name System，域名系统）理解成互联网的<strong>电话簿查询台</strong>。</p>
+<p>人在浏览器里敲 <code>www.youtube.com</code> 或 <code>chatgpt.com</code> 时，计算机底层的网卡并不认识字母，它只认得像 <code>142.250.191.46</code> 这样的 IPv4 地址或者一长串 IPv6 地址。系统必须先发个请求去问 DNS 服务器：“<code>chatgpt.com</code> 的门牌号是多少？”拿到 IP 之后，浏览器才会真正建立 TCP/TLS 连接把网页拉回来。</p>
+<p>平时不上梯子、只访问国内网站时，DNS 只有这一个任务——翻译门牌号。可一旦你挂上了代理软件，DNS 在整个网络链路里就立刻身兼两职，而且<strong>第二件事比第一件事更容易出问题</strong>：</p>
+<ol><li><strong>第一件事：拿到准确、不被污染、离出口节点够近的真实 IP。</strong>  </li></ol>
+<p>直连国内网站（比如淘宝、B 站、微信）时，需要拿到国内电信/联通/移动的就近 CDN IP，不能让国内域名解析到海外去；访问海外站点时，如果拿到的 IP 是国内运营商抢答的假地址（DNS 污染），或者拿到了离你的香港/日本落地节点十万八千里的欧洲 IP，后续连接要么直接超时失败，要么绕地球半圈慢到怀疑人生。</p>
+<ol><li><strong>第二件事：帮代理软件的“分流规则引擎”做判断。</strong>  </li></ol>
+<p>绝大多数人开梯子用的是“规则模式（Rule）”，而不是所有流量一股脑全走节点的“全局模式”。当程序发起访问请求时，客户端必须先看规则表——到底是 <code>DIRECT</code>（直连）还是 <code>PROXY</code>（走梯子节点）？ 问题在于，有些程序（或者基于 IP 层的 TUN 模式）在发起连接时手里可能只拿着一个目标 IP，或者规则表里写着 <code>GEOIP,CN,DIRECT</code>、<code>IP-CIDR,192.168.0.0/16,DIRECT</code>。如果前面的 DNS 解析就走偏了，客户端拿到的域名或 IP 映射是错的，后面的分流规则就会跟着满盘皆输——要么把国内网站送进梯子白白烧流量，要么把该翻出去的域名放进本地宽带直连然后撞墙。</p>
+<p>理解了“DNS 同时决定连接地址和分流判断”，再看后面的接管模式与泄漏问题，思路就会非常清楚。</p>
+<hr>
+<h2 id="sec-2">二、不同接管方式下，DNS 请求到底是怎么走的</h2>
+<p>很多教程把 DNS 讲成玄学，其实核心差别只在于：<strong>你的代理客户端究竟在哪一层接管流量？</strong> 在日常桌面端与移动端上，流量进代理主要分两种接管机制（关于这两者的详细区别，也可以参考站内的<a href="/wiki/tun-mode/">TUN 模式和系统代理详解</a>）：</p>
+<div class="table-wrap"><table><thead><tr><th>接管方式</th><th>常见应用层代表</th><th>域名在什么时候发出</th><th>DNS 查询由谁实际完成</th><th>最容易发生的 DNS 绕过风险</th></tr></thead><tbody><tr><td><strong>系统代理（HTTP / SOCKS5 远程解析）</strong></td><td>Chrome、Edge、Telegram、部分桌面软件</td><td>浏览器直接把<strong>域名字符串</strong>塞进 <code>CONNECT example.com:443</code> 或 SOCKS5 握手包</td><td>本地客户端拿到域名后按规则分流；走代理时通常直接把<strong>域名</strong>交给梯子节点去远端解析</td><td>软件不听系统代理的话（如终端命令行、部分游戏、开了浏览器独立 DoH），直接用系统自带 DNS 偷跑出去</td></tr><tr><td><strong>TUN 虚拟网卡 / 透明代理</strong></td><td>Clash Verge Rev 开 TUN、Shadowrocket、Stash、Android 客户端、软路由</td><td>应用程序先向本地系统发出标准 DNS 请求，<strong>还没有拿到 IP 就走不动</strong></td><td>虚拟网卡用 <code>dns-hijack</code> 拦截 53 端口的 UDP/TCP 查询，强行送进客户端内置 DNS 模块处理</td><td>没开 <code>dns-hijack</code>、存在 IPv6 逃逸通道、或者手机端开了系统的“私人 DNS（DoT）”提前抢走请求</td></tr></tbody></table></div>
+<p>这里面有一个非常反直觉但极其重要的事实：<strong>在纯“系统代理 + 浏览器”的组合下，很多时候浏览器压根就没有在本地发起传统意义上的 DNS 查询。</strong></p>
+<p>当你在 Chrome 里访问 <code>github.com</code>，并且系统挂着 Clash 的混合端口 <code>127.0.0.1:7897</code> 时，Chrome 看到要走 HTTP 代理，就会直接发一条 <code>CONNECT github.com:443 HTTP/1.1</code> 给 Clash。注意，里面装的是域名，不是 IP。如果 Clash 规则判定 <code>github.com</code> 走节点，Clash 根本不需要在本地向 <code>8.8.8.8</code> 查一遍它的 IP，而是直接通过专线把 <code>github.com:443</code> 这个目标域名发给光年梯或极连云的海外落地机，由落地机在当地解析并建立连接。</p>
+<p>真正让本地 DNS 忙得焦头烂额的，主要是两类情况：</p>
+<ul><li>一类是规则里写着 <code>GEOIP,CN</code> 或 <code>IP-CIDR</code> 这种基于 IP 判断的条目，客户端<strong>被迫先在本地查出 IP</strong>，才能判断这个域名属不属于国内；</li><li>另一类就是开了 <strong>TUN 模式</strong> 或者手机端（iOS/Android 底层全部强制跑在虚拟网卡接口上）。因为底层网卡只认识 IP 包，任何软件要上网，必须先在操作系统里向系统配置的 DNS 发出查询拿到 IP，然后 TUN 网卡才能抓到发往这个 IP 的数据包。</li></ul>
+<p>于是，客户端怎么回答操作系统发来的这通 DNS 问询，就引出了代理圈争论最多的一组核心配置：<strong><code>fake-ip</code> 和 <code>redir-host</code></strong>。</p>
+<hr>
+<h2 id="sec-3">三、核心对决：<code>fake-ip</code> 与 <code>redir-host</code> 两种回答方式怎么选</h2>
+<p>在 Clash、Mihomo（原 Clash.Meta）、Stash 等常见客户端配置文件的 <code>dns:</code> 区块里，有个开关叫 <code>enhanced-mode</code>。它只有两个选项：<code>fake-ip</code> 和 <code>redir-host</code>。这两个词看着高深，说白了就是<strong>客户端回答应用程序“某域名 IP 是多少”的两种不同套路</strong>。</p>
+<h3 id="sec-4">1. <code>redir-host</code>：先真查一遍，再照实汇报</h3>
+<p><code>redir-host</code> 的思路非常老实、循规蹈矩。</p>
+<p>当电脑里的某个软件问：“<code>www.google.com</code> 的 IP 是多少？”客户端不会糊弄它，而是老老实实拿着这个问题，去你配置好的上游 DNS 服务器（比如海外 DoH 或者阿里 DNS）走一趟，拿到真实的 IP（比如 <code>142.250.72.196</code>），同时在自己的内存小本本里记一笔：“<code>142.250.72.196</code> 刚才对应的是 <code>www.google.com</code>”，然后再把这个真实 IP 告诉软件。</p>
+<p>软件拿到真实 IP 后，立刻往 <code>142.250.72.196</code> 发数据包。数据包进到客户端后，客户端掏出小本本一查：“哦，发往这个 IP 的包其实是去 <code>www.google.com</code> 的！”然后再去匹配分流规则，决定直连还是送进梯子节点。</p>
+<p><strong>这个老实套路有三个避不开的麻烦：</strong></p>
+<ul><li><strong>第一，响应慢半拍。</strong> 哪怕某个网站接下来要走梯子节点（远端节点其实完全可以自己解析），本地软件也必须干等着客户端先跑完一趟真实的海外/加密 DNS 查询，首屏加载延迟白白多出几十到几百毫秒。</li><li><strong>第二，容易撞上“多域名共居一室”的串味坑。</strong> 现在全网大量网站都套着 Cloudflare 或 AWS 的同一批 CDN IP。可能 <code>a.com</code>（直连）和 <code>b.com</code>（需要代理）在某次解析时刚好拿到了同一个 Cloudflare IP。小本本上一条记录把上一条覆盖了，分流规则瞬间判断错乱。</li><li><strong>第三，极易暴露和被污染。</strong> 一旦 <code>redir-host</code> 配的上游 DNS 没走加密代理，你每次访问海外域名都在本地真枪实弹发了一次查询，直接产生 DNS 泄漏；如果被本地运营商抢答了一个假 IP，整个请求直接卡死。</li></ul>
+<h3 id="sec-5">2. <code>fake-ip</code>：先给个假门牌号让软件动起来，后面的事内核自己兜底</h3>
+<p><code>fake-ip</code> 走的是“先上车后补票”的聪明路子，也是现代代理内核（Mihomo / Sing-box）的默认首选方案。</p>
+<p>还是软件来问：“<code>www.google.com</code> 的 IP 是多少？”客户端根本不去外网查，直接从自己划定的一块保留私网地址池（通常是 <code>198.18.0.0/16</code>，共 6 万多个绝不会跟正常公网和常见 <code>192.168.x.x</code> 局域网撞车的保留 IP）里，随手抓一个空闲假地址比如 <code>198.18.0.45</code>，<strong>零延迟秒回给软件</strong>。同时在内存里精准绑死一对一映射：<code>198.18.0.45 &lt;-&gt; www.google.com</code>。</p>
+<p>软件拿到这个假 IP 乐颠颠地发数据包，数据包掉进 TUN 虚拟网卡。客户端一看目的地址是 <code>198.18.0.45</code>，毫秒级反查出真实域名 <code>www.google.com</code>：</p>
+<ul><li><strong>如果命中代理规则（<code>PROXY</code>）</strong>：客户端直接把域名 <code>www.google.com</code> 打包扔进梯子专线，让香港、日本或美国节点在远端直接解析出离它最近、最纯净的真实 IP！本地自始至终<strong>零海外 DNS 请求</strong>，从根源上掐断了这部分流量的泄漏可能。</li><li><strong>如果命中直连规则（<code>DIRECT</code>）</strong>：客户端这时候才悄悄用国内 DNS（比如 <code>223.5.5.5</code>）查出真 IP，直接从你的本地宽带发出去。</li></ul>
+<p>把这两种模式的账拉一张表对比，优劣一目了然：</p>
+<div class="table-wrap"><table><thead><tr><th>对比维度</th><th><code>fake-ip</code>（假 IP 模式）</th><th><code>redir-host</code>（真 IP 映射模式）</th></tr></thead><tbody><tr><td><strong>首包 DNS 延迟</strong></td><td>几乎为 <strong>0ms</strong>（本地内存直接发假 IP）</td><td>需要等待真实上游 DNS 返回（通常 20ms~300ms）</td></tr><tr><td><strong>防 DNS 泄漏能力</strong></td><td><strong>极强</strong>（走代理的域名根本不在本地做解析）</td><td>依赖上游配置，稍有写错就可能把海外域名问到国内去</td></tr><tr><td><strong>CDN 就近调度</strong></td><td><strong>极佳</strong>（由远端落地节点就近解析，跑满专线带宽）</td><td>本地解析出来的 IP 未必适合海外落地机，容易绕路</td></tr><tr><td><strong>多域名同 IP 冲突</strong></td><td><strong>不会冲突</strong>（每个域名分配独立假 IP）</td><td>遇到 Cloudflare 等共用 CDN IP 偶尔会分流错乱</td></tr><tr><td><strong>局域网/特殊软件兼容</strong></td><td>少数认死真实 IP 的软件（内网验证、个别游戏、NTP 对时、P2P）会水土不服</td><td><strong>兼容性最好</strong>，软件拿到的本来就是真实公网/内网 IP</td></tr><tr><td><strong>抓包与排错直观度</strong></td><td>日志里经常看到 <code>198.18.x.x</code>，新手初次 <code>ping</code> 会误以为中毒</td><td><code>ping</code> 出来的都是真 IP，符合传统网络直觉</td></tr><tr><td><strong>适用人群与场景</strong></td><td><strong>95% 的日常用户、桌面端、手机端、重度 AI/流媒体用户</strong></td><td>旁路由挂 NAS/PT 下载、复杂企业内网 VPN 共存、特定联机游戏</td></tr></tbody></table></div>
+<h3 id="sec-6">3. 什么时候该选谁？别跟风乱切</h3>
+<p>我的建议非常明确：<strong>默认全部用 <code>fake-ip</code>，不要仅仅因为听某篇老文章说“<code>fake-ip</code> 有兼容性问题”就切回 <code>redir-host</code>。</strong></p>
+<p>十年前早期的 Fake-IP 实现确实坑多，但到 2026 年，Mihomo 和 Sing-box 早就通过完善的 <code>fake-ip-filter</code>（假 IP 白名单过滤清单）把 99% 的副作用消除了。只要你在配置文件里保留好默认的 <code>fake-ip-filter</code>（把 <code>*.lan</code>、<code>*.local</code>、NTP 时间服务器、游戏登录域名、STUN 打洞域名排在外面，让它们走真实 DNS 解析），日常刷网页、看 Netflix 4K、跑 Cursor 和 Claude、微信传文件几乎感觉不到任何障碍。</p>
+<p>真正需要你把 <code>enhanced-mode</code> 切回 <code>redir-host</code> 的场景，屈指可数：</p>
+<ol><li>你在家里 OpenWrt 软路由上跑透明代理，同时路由器上挂着需要对外暴露端口、做 DDNS 动态域名解析、或者跑着复杂内网穿透与 BT/PT 挂机的 NAS，且懒得一条条维护 <code>fake-ip-filter</code>；</li><li>某些非常顽固的公司远程办公 VPN 客户端，启动前会自己去校验某个内部域名解析出来的 IP 段是不是合法的公司私网 IP，拿了 <code>198.18.x.x</code> 就直接报错拒绝握手；</li><li>部分带有强校验的反作弊游戏启动器或特定金融网银安全控件。</li></ol>
+<p>就算遇到后两种情况，多数老手的做法也不是全局放弃 <code>fake-ip</code>，而是<strong>把那两三个特殊域名写进 <code>fake-ip-filter</code> 里</strong>，其余 99% 的流量继续享受 <code>fake-ip</code> 的零延迟和零泄漏红利。</p>
+<hr>
+<h2 id="sec-7">四、国内国外分开解析是怎么回事：别让微信走美国，别让谷歌问阿里</h2>
+<p>哪怕选定了 <code>fake-ip</code>，对于需要走 <code>DIRECT</code> 的域名、或者 <code>fake-ip-filter</code> 放行出来的域名，客户端依然得去查真实 DNS；如果你出于某些原因用了 <code>redir-host</code>，那所有域名都要查真实 DNS。这时候就绕不开一个核心机制：<strong>国内外域名分流解析（Split DNS）</strong>。</p>
+<p>很多人刚接触自定义配置时容易犯一个低级错误：既然国内 DNS 会污染海外域名，那我把客户端的 <code>nameserver</code> 全改成 <code>8.8.8.8</code> 或 <code>1.1.1.1</code> 不就一劳永逸了吗？</p>
+<p>真这么干，不出半天你就会痛不欲生。原因很现实：</p>
+<ul><li><strong>国内大厂的 CDN 是按你的 DNS 出口位置派发服务器的。</strong> 如果你用本地宽带去问 <code>8.8.8.8</code> 要 <code>www.taobao.com</code> 或 <code>upos-sz-mirrorali.bilivideo.com</code> 的地址，Google DNS 不知道你在北京还是广州，或者你用代理去问美国节点上的 <code>8.8.8.8</code>，结果就是它给你指了一个位于新加坡或者美国西海岸边缘节点的地址。你明明开着千兆电信宽带直连 B 站，流量却先去海外兜一圈再回来，4K 视频直接卡成 PPT；如果再触发规则误判进了代理，看一集国产剧就能把你梯子月流量烧掉几个 G。</li><li>反过来，如果全部交给国内 DNS（比如 <code>223.5.5.5</code>）去问 <code>twitter.com</code> 或 <code>openai.com</code>，要么直接收到一个被抢答污染的假 IP，要么根本连不上。</li></ul>
+<p>因此，一套健康的代理 DNS 配置，核心逻辑永远是<strong>“桥归桥，路归路”</strong>——国内域名乖乖去问国内纯净高速的公共 DNS（阿里、腾讯 DNSPod），拿到本地电信/联通/移动机房的 IP 直连；海外域名（以及那些不在国内白名单里的域名）则必须走<strong>加密通道或直接通过代理隧道</strong>去问海外公共 DNS。</p>
+<p>在目前的 Mihomo（Clash Meta）内核以及衍生客户端（如 <a href="/clients/clash-verge-rev/">Clash Verge Rev</a>）里，这套分流解析主要由四组字段协作完成：</p>
+<ol><li><strong><code>default-nameserver</code>（引导 DNS / 底座）</strong>：  </li></ol>
+<p>用来解析你后面写的 DoH/DoT 地址本身的域名。比如你写了 <code>https://dns.alidns.com/dns-query</code>，总得先有人知道 <code>dns.alidns.com</code> 的 IP 是多少才能连上去吧？所以这里必须填<strong>纯 IP 地址</strong>（如 <code>223.5.5.5</code>、<code>119.29.29.29</code>），千万别填域名，否则鸡生蛋蛋生鸡直接死锁。</p>
+<ol><li><strong><code>proxy-server-nameserver</code>（梯子节点域名专用解析器）</strong>：  </li></ol>
+<p><strong>极其容易漏配的救命字段！</strong> 你的梯子订阅里那些节点地址（比如 <code>hk-iepl-01.example.com</code>）绝大多数是域名而不是纯 IP。在连上梯子之前，客户端总得先解析出节点服务器的 IP 才能握手吧？如果不单独指定它走国内快速纯直连 DNS，万一主 <code>nameserver</code> 配了走代理的海外 DNS，就会出现“先有鸡还是先有蛋”的死循环——连不上节点所以查不了海外 DNS，查不了海外 DNS 所以解析不出节点 IP，整张节点列表瞬间全灭超时。</p>
+<ol><li><strong><code>nameserver</code> 与 <code>nameserver-policy</code>（按域名归属精准点名）</strong>：  </li></ol>
+<p>以前老版 Clash 靠 <code>nameserver</code> + <code>fallback</code> 并发竞速再用 <code>fallback-filter</code> 过滤，虽然能用但经常多发一份多余请求。现在的 Mihomo 主流做法是直接用 <code>nameserver-policy</code> 配合 <code>geosite</code> 数据库做精准分流：</p>
+<ul><li>凡是匹配 <code>geosite:cn</code> 的国内域名，直接指定走阿里/腾讯 DoH（<code>https://dns.alidns.com/dns-query</code>、<code>https://doh.pub/dns-query</code>）；</li><li>凡是匹配 <code>geosite:geolocation-!cn</code> 的明确非国内域名，直接丢给带代理标记的海外加密 DNS（如 <code>https://dns.google/dns-query#PROXY</code>），强迫这个 DNS 查询本身就钻进你的梯子隧道里发往海外！</li></ul>
+<ol><li><strong><code>fallback</code> 与 <code>fallback-filter</code>（兜底防污染校验机制）</strong>：  </li></ol>
+<p>万一遇到一个冷门域名，既不在 <code>geosite:cn</code> 里也不在已知列表里怎么办？就靠 <code>fallback</code> 组兜底，并用 <code>geoip: true</code> 判断：如果 <code>nameserver</code> 返回的 IP 属于中国大陆（CN），就采信它；如果返回了一个非大陆 IP（或者命中了已知的污染 IP 黑名单 <code>ipcidr</code>），就立刻丢弃，改采信走安全加密通道查回来的 <code>fallback</code> 结果。</p>
+<hr>
+<h2 id="sec-8">五、DNS 查询的几种传输方式与常见公共 DNS 对照</h2>
+<p>看懂了上面的分工，你会发现配置里到处出现 <code>tls://</code>、<code>https://</code>、<code>quic://</code> 这些前缀。很多新手照着网上抄配置，连自己到底在用哪种加密方式都分不清。</p>
+<h3 id="sec-9">1. 四种 DNS 传输协议怎么选</h3>
+<div class="table-wrap"><table><thead><tr><th>协议类型</th><th>端口与底层传输</th><th>Clash 配置前缀示例</th><th>核心特点与避坑提醒</th></tr></thead><tbody><tr><td><strong>传统明文 DNS</strong></td><td>UDP / TCP 53</td><td><code>223.5.5.5</code>、<code>119.29.29.29</code></td><td>速度最快、几乎零握手开销，适合作为 <code>default-nameserver</code> 和国内直连备选；<strong>缺点是完全明文</strong>，遇到海外域名必被本地污染，本地 ISP 也能看到你查了什么</td></tr><tr><td><strong>DoT (DNS over TLS)</strong></td><td>TCP 853</td><td><code>tls://dns.alidns.com</code>、<code>tls://1.1.1.1</code></td><td>把 DNS 查询包塞进标准 TLS 加密隧道里，防篡改防窃听；但因为 853 端口特征明显，部分学校内网、企业防火墙或公共 Wi-Fi 会直接封掉 853</td></tr><tr><td><strong>DoH (DNS over HTTPS)</strong></td><td>TCP 443（HTTPS）</td><td><code>https://dns.alidns.com/dns-query</code></td><td><strong>目前综合最稳的选择</strong>。混在普通 HTTPS 网页流量里走 443 端口，极难被局域网误杀；首次握手略有一点 TLS 开销，连接复用后极快，还能加 <code>#节点组</code> 走代理</td></tr><tr><td><strong>DoQ (DNS over QUIC)</strong></td><td>UDP 853 / 784</td><td><code>quic://dns.adguard-dns.com</code></td><td>兼顾加密与 QUIC 0-RTT 低延迟，抗弱网丢包不错；但国内不少宽带和公司网对大流量/特定端口 UDP 有 QoS 限速或阻断，稳定性不如 DoH</td></tr></tbody></table></div>
+<h3 id="sec-10">2. 常见公共 DNS 实测参考清单</h3>
+<p>千万别把下面表里的“海外组”当成明文 UDP 直接往系统网卡里填——在没有加密隧道保护的情况下，<code>8.8.8.8</code> 和 <code>1.1.1.1</code> 的明文 UDP 53 查询在国内网络环境下照样会被劫持抢答，该污染还是污染，甚至比不填更卡。</p>
+<div class="table-wrap"><table><thead><tr><th>归属定位</th><th>名称</th><th>明文 IP（引导/内网用）</th><th>DoH 地址（主力推荐）</th><th>实战特点与适用场景</th></tr></thead><tbody><tr><td><strong>国内主力</strong></td><td><strong>阿里公共 DNS</strong></td><td><code>223.5.5.5</code> / <code>223.6.6.6</code></td><td><code>https://dns.alidns.com/dns-query</code></td><td>国内覆盖最广、响应最快之一，支持 EDNS（ECS）精准调度国内 CDN，适合放 <code>default-nameserver</code> 与国内分流首选</td></tr><tr><td><strong>国内主力</strong></td><td><strong>腾讯 DNSPod</strong></td><td><code>119.29.29.29</code></td><td><code>https://doh.pub/dns-query</code></td><td>对腾讯系、游戏平台以及南方宽带解析调度友好，适合与阿里 DNS 搭配做双保险</td></tr><tr><td><strong>国内补充</strong></td><td><strong>114DNS</strong></td><td><code>114.114.114.114</code></td><td>无主流加密公开端点</td><td>老牌明文备选，无加密协议，如今基本只在极其老旧的设备或需要纯明文临时排错时使用</td></tr><tr><td><strong>海外主力</strong></td><td><strong>Cloudflare DNS</strong></td><td><code>1.1.1.1</code> / <code>1.0.0.1</code></td><td><code>https://cloudflare-dns.com/dns-query</code></td><td>全球 Anycast 响应速度天花板、隐私策略口碑极好；<strong>注意它默认不支持向权威服务器透传 ECS</strong>，部分依赖本地精细调度的流媒体或 CDN 偶尔不如 Google 精准</td></tr><tr><td><strong>海外主力</strong></td><td><strong>Google DNS</strong></td><td><code>8.8.8.8</code> / <code>8.8.4.4</code></td><td><code>https://dns.google/dns-query</code></td><td>节点多、兼容性极佳、支持 ECS，配合梯子落地走 <code>#PROXY</code> 查询 YouTube、Netflix、AI 服务最稳当</td></tr><tr><td><strong>海外安全</strong></td><td><strong>Quad9</strong></td><td><code>9.9.9.9</code></td><td><code>https://dns.quad9.net/dns-query</code></td><td>主打恶意钓鱼域名拦截，偏重安全性，纯速度略逊于 <code>1.1.1.1</code> 和 <code>8.8.8.8</code></td></tr><tr><td><strong>海外去广告</strong></td><td><strong>AdGuard DNS</strong></td><td><code>94.140.14.14</code></td><td><code>https://dns.adguard-dns.com/dns-query</code></td><td>自带 DNS 级广告和追踪器屏蔽；缺点是偶尔会误杀部分正常推广跳转链接，且国内直连延迟偏高</td></tr></tbody></table></div>
+<hr>
+<h2 id="sec-11">六、DNS 泄漏是什么，到底有什么真实影响</h2>
+<p>前面铺垫了这么多传输路径，现在给 <strong>DNS 泄漏（DNS Leak）</strong> 下一个最直白的定义：<strong>当你挂着代理访问海外服务，本该走代理隧道或在远端节点完成的域名查询，却阴差阳错溜出了隧道，直接向你本地宽带运营商或系统默认 DNS 发了查询请求，这就叫 DNS 泄漏。</strong></p>
+<p>网上有些文章喜欢把 DNS 泄漏渲染成“明天警察就上门”的恐怖故事，其实没必要自己吓自己，但它的实际杀伤力主要落在下面这四件事上，哪一件撞上了都非常影响日常使用：</p>
+<ol><li><strong>访问意图的明文暴露：</strong>  </li></ol>
+<p>虽然 HTTPS 加密了网页内容，但只要海外域名的 DNS 请求走了本地明文 UDP 53 端口，宽带运营商就能看见你在几点几分查过 <code>openai.com</code> 或敏感域名。用加密 DoH 或 <code>fake-ip</code> 收入隧道后，本地网关连域名都看不到。</p>
+<ol><li><strong>AI 工具与流媒体风控杀手：</strong>  </li></ol>
+<p>这是目前最多人踩坑的真实痛点。假设你买了一条干净的日本或新加坡 IEPL 专线，准备用 ChatGPT、Claude 或看 Netflix 非自制剧。结果你的代理客户端 DNS 配置没关好本地逃逸，导致你访问 <code>claude.ai</code> 时，DNS 出口落在香港甚至国内，或者和代理出口 IP 的归属地对不上号——风控系统立刻判定账号异常，轻则弹“Service unavailable in your region”和无休止的 Cloudflare 人机验证，重则直接封号。</p>
+<ol><li><strong>CDN 调度彻底歪到姥姥家：</strong>  </li></ol>
+<p>大厂的全球加速全靠 DNS 指路。如果你人在国内，代理节点连的是美国洛杉矶，结果本地 DNS 给你解析出了一个日本或香港的边缘服务器 IP，最终你的流量就变成“本地 -&gt; 美国洛杉矶专线 -&gt; 跨太平洋回日本拉数据 -&gt; 再回美国 -&gt; 回本地”，延迟直接翻倍，看 4K 视频缓冲半天，跑 <code>docker pull</code> 或下 GitHub Release 慢如蜗牛。</p>
+<ol><li><strong>被抢答污染直接打不开网站：</strong>  </li></ol>
+<p>如果泄漏出去的海外域名查询撞上了本地运营商的 DNS 抢答黑名单，拿回来一个 <code>127.0.0.1</code>、<code>0.0.0.0</code> 或者莫名其妙的无效海外 IP，浏览器就会直接报错 <code>ERR_CONNECTION_TIMED_OUT</code> 或 <code>ERR_CONNECTION_RESET</code>，让你误以为是梯子节点挂了。</p>
+<hr>
+<h2 id="sec-12">七、怎么判断有没有泄漏：先看症状，再用正确方法测试</h2>
+<p>先别一上来就跑去测速站盲测，日常使用中有四个非常明显的信号，基本一抓一个准：</p>
+<ul><li><strong>症状一：</strong> 客户端节点测速延迟只有 30ms，但打开海外网页总要“卡白屏两三秒”才突然刷出来（常见于 <code>redir-host</code> 本地查海外 DNS 绕远路，或者先撞了一次失败的 IPv6/本地 DNS 才回落）；</li><li><strong>症状二：</strong> 用着支持解锁的美国/日本节点，但看 Netflix 却只能看到自制剧、打开 YouTube 自动跳到奇怪地区、或者 Gemini/Claude 频繁报地区不可用；</li><li><strong>症状三：</strong> Clash 连接日志里明明看到规则命中了 <code>PROXY</code>，目标地址却显示成了一个被污染的奇怪 IP，甚至客户端弹出大量直连报错；</li><li><strong>症状四：</strong> 自己手动在 Windows 网卡或手机“私人 DNS”里改过 <code>8.8.8.8</code> / <code>dns.adguard.com</code> 后，国内网站变慢、海外网站时灵时不灵。</li></ul>
+<h3 id="sec-13">正确的泄漏检测方法（避开 90% 新手的误判陷阱）</h3>
+<p>想用专业工具验证到底有没有泄漏，常用三个网站：<code>dnsleaktest.com</code>、<code>ipleak.net</code> 和 <code>browserleaks.com/dns</code>。</p>
+<p>但这里面<strong>藏着一个让无数小白虚惊一场的大坑</strong>： 很多朋友开着<strong>规则模式（Rule）</strong>，直接打开 <code>dnsleaktest.com</code> 点“Extended Test”，然后看到结果列表里同时出现了“Japan - Cloudflare”和“China - China Telecom”，吓得赶紧截图问人是不是漏了。</p>
+<p><strong>先别慌，搞清楚一件事：这未必是泄漏！</strong> <code>dnsleaktest.com</code> 会生成几十个随机子域名并发查询，如果规则表把部分探测域名放行直连，或者你的配置本来就是“国内直连问电信、海外代理问节点”，规则模式下出现本地 DNS 属于正常的分流行为。<strong>真正测“代理隧道有没有漏”，正确姿势只有三步：</strong></p>
+<ol><li><strong>先临时关闭浏览器的“安全 DNS（DoH）”功能。</strong> 不然 Chrome 会绕开系统代理和 Clash，自己拿内置的 DoH 服务器去解析，你测出来的结果永远是浏览器自己配的 DNS，完全测不到电脑真实的底层代理链路；</li><li><strong>把客户端从「规则模式（Rule）」临时切到「全局模式（Global）」</strong>（记得把全局下的节点选成你的海外代理节点，别选成 <code>DIRECT</code>），或者确认你使用的测漏网站域名在规则里明确走了 <code>PROXY</code>；</li><li>打开 <code>dnsleaktest.com</code>，点击 <strong>Extended Test</strong>（比 Standard Test 准得多，能测多轮并发查询）。</li></ol>
+<p><strong>怎么看测试结果才算过关？</strong> 在「全局走海外节点」的前提下，结果列表里出现的 DNS 服务器国家/地区、运营商名称，应该<strong>全部属于海外</strong>（通常是你当前节点所在地的机房 DNS、Cloudflare、Google 等）。只要里面蹦出一个 <strong>China Telecom / China Unicom / China Mobile / Alibaba / Tencent</strong>，哪怕只有一条，那就说明你的客户端没有完全兜住底层 DNS 请求——要么是 TUN 没接管住、要么是 IPv6 溜出去了、要么是某个 <code>nameserver</code> 写错了出口。测完记得把模式切回「规则模式（Rule）」。</p>
+<hr>
+<h2 id="sec-14">八、普通用户的推荐设置：各平台直接照抄</h2>
+<p>如果你不想研究配置文件里一行行的 YAML 参数，按自己手头的设备直接照下面这套“不出错清单”核对一遍，能解决 99% 的泄漏与冲突。</p>
+<h3 id="sec-15">1. Windows 与 macOS（Clash Verge Rev / Mihomo / v2rayN / Sing-box）</h3>
+<ul><li><strong>系统网卡 DNS 恢复自动：</strong> 打开 Windows 网络适配器设置或 macOS 系统网络设置，把之前乱填的 <code>8.8.8.8</code>、<code>1.1.1.1</code> 全删掉，改回<strong>自动获取（DHCP）</strong>；或者只填一个国内运营商/阿里 <code>223.5.5.5</code>。让客户端来统一接管，别跟客户端抢管理权。</li><li><strong>关闭浏览器自带安全 DNS：</strong> 在 Chrome / Edge 设置里搜索“安全 DNS”或“使用安全 DNS”，<strong>直接关掉</strong>（选择关闭，而不是“使用当前服务提供商”或自定义）。手机端浏览器同理。让域名老老实实交给代理客户端解析，分流规则才能生效。</li><li><strong>日常模式选择：</strong> 刷网页、看视频开系统代理 + 梯子默认配置；如果还要让终端命令行、Cursor、桌面版 Claude、游戏走代理，直接打开 <a href="/clients/clash-verge-rev/">Clash Verge Rev</a> 的 <strong>TUN 模式</strong>并确保内置 DNS 与 <code>fake-ip</code> 处于开启状态。</li><li><strong>IPv6 防逃逸：</strong> 绝大多数梯子的专线节点只支持 IPv4 转发，如果你的家庭宽带或校园网开启了 IPv6，请务必在客户端的 DNS 设置和 TUN 设置里把 <code>ipv6</code> 关掉（设为 <code>false</code>），或者干脆在系统网卡上先取消勾选 IPv6 协议，免得双栈网站从本地 IPv6 通道偷偷溜走。</li></ul>
+<h3 id="sec-16">2. iOS（Shadowrocket / Stash）</h3>
+<ul><li><strong>小火箭（<a href="/clients/shadowrocket/">Shadowrocket</a>）用户：</strong> 默认配置已经非常成熟。点进底部“设置 -&gt; DNS”，保持默认系统自动或自带分流即可，<strong>千万别在 iPhone 的「设置 -&gt; 通用 -&gt; VPN 与设备管理」里同时挂着另一款第三方加密 DNS 描述文件</strong>，两个描述文件打架必断网或泄漏。</li><li><strong>Stash 用户：</strong> Stash 底层兼容 Clash 规范，直接导入支持 <code>fake-ip</code> 的梯子订阅，并在“网络 -&gt; 覆写”里确认 <code>Fake-IP</code> 已启用即可。</li></ul>
+<h3 id="sec-17">3. Android（Clash Meta for Android / Sing-box / v2rayNG）</h3>
+<ul><li><strong>必须关闭系统「私人 DNS」：</strong> 很多安卓机用户喜欢在系统网络设置里把“私人 DNS（Private DNS）”手动填成 <code>dns.google</code> 或 <code>dns.adguard-dns.com</code>。一旦开了代理软件再挂着私人 DNS，系统会绕过本地 VPN 虚拟网卡的 53 端口劫持，直接往外发 853 端口加密请求，轻则断网转圈，重则全量泄漏。请务必把它改成<strong>“关闭”</strong>。</li></ul>
+<h3 id="sec-18">4. 纯小白的终极省心解法：直接用自研官方客户端</h3>
+<p>如果上面这几条还是觉得头大，不想管系统代理、TUN 和 YAML，最稳妥的办法是<strong>选一家自带成熟官端的专线梯子</strong>（如<strong>光年梯</strong>、<strong>快狸</strong>、<strong>速界</strong>或<strong>边缘节点</strong>）。正规自研端在底层已经封装好了路由接管、<code>fake-ip</code> 防泄漏和分流策略，登录点连接就能直接用，省心少出错。</p>
+<hr>
+<h2 id="sec-19">九、Clash (Mihomo) 配置里 DNS 各项实战拆解</h2>
+<p>对于习惯用 <a href="/clients/clash-verge-rev/">Clash Verge Rev</a>、Mihomo 内核或者软路由自己维护规则的老手，下面贴出一份经过实战验证、精简无废话的 <code>dns:</code> 核心配置模板（适用于 Mihomo / Clash Meta 内核，配合梯子订阅的覆写功能即可直接用）：</p>
+<pre><code class="lang-yaml">dns:
+  enable: true
+  listen: 0.0.0.0:1053            # 本地 DNS 监听端口，TUN 模式下用来接管劫持流量
+  ipv6: false                     # 若梯子节点不支持 IPv6，强烈建议关闭防逃逸
+  respect-rules: true             # 关键开关：让 DNS 查询本身也遵守下面的 rules 分流规则
+  enhanced-mode: fake-ip          # 首选 fake-ip，零延迟且彻底防海外查询泄漏
+  fake-ip-range: 198.18.0.1/16    # 假 IP 地址池，不要改成 192.168 或 10 段以免冲突
+
+  # 哪些域名不要发假 IP，必须返回真实 IP（局域网、对时、部分验证服务）
+  fake-ip-filter:
+    - &quot;*.lan&quot;
+    - &quot;*.local&quot;
+    - &quot;time.*.com&quot;
+    - &quot;ntp.*.com&quot;
+    - &quot;+.stun.*.*&quot;
+    - &quot;localhost.ptlogin2.qq.com&quot;
+    - &quot;+.msftconnecttest.com&quot;
+    - &quot;+.msftncsi.com&quot;
+    - &quot;+.srv.nintendo.net&quot;
+    - &quot;+.playstation.net&quot;
+    - &quot;+.xboxlive.com&quot;
+
+  # 1. 引导 DNS（只能写纯 IP），用来解析下面 DoH 服务器的域名本身
+  default-nameserver:
+    - 223.5.5.5
+    - 119.29.29.29
+
+  # 2. 梯子节点域名专用解析（极关键！防止先有鸡先有蛋死循环）
+  proxy-server-nameserver:
+    - https://dns.alidns.com/dns-query
+    - https://doh.pub/dns-query
+
+  # 3. 精准域名策略：国内问国内加密 DNS，非国内强制走代理隧道问海外 DoH
+  nameserver-policy:
+    &quot;geosite:cn,private&quot;:
+      - https://dns.alidns.com/dns-query
+      - https://doh.pub/dns-query
+    &quot;geosite:geolocation-!cn&quot;:
+      - &quot;https://dns.google/dns-query#PROXY&quot;
+      - &quot;https://cloudflare-dns.com/dns-query#PROXY&quot;
+
+  # 4. 兜底主解析与防污染回落（未命中上面精确列表的冷门域名走这里）
+  nameserver:
+    - https://dns.alidns.com/dns-query
+    - https://doh.pub/dns-query
+  fallback:
+    - &quot;https://dns.google/dns-query#PROXY&quot;
+    - &quot;https://cloudflare-dns.com/dns-query#PROXY&quot;
+  fallback-filter:
+    geoip: true
+    geoip-code: CN
+    ipcidr:
+      - 240.0.0.0/4
+      - 0.0.0.0/32</code></pre>
+<p>重点盯住上面配置里的四个“最容易改崩”的细节：</p>
+<ul><li><strong><code>respect-rules: true</code> 与 <code>#PROXY</code> 后缀：</strong> 注意我在海外 DoH 地址后面加了 <code>#PROXY</code>（注意把 <code>PROXY</code> 替换成你订阅里实际的策略组名称，比如 <code>🚀 节点选择</code> 或 <code>Proxy</code>）。这样写能确保哪怕在 <code>fake-ip-filter</code> 放行出来或者 <code>redir-host</code> 模式下需要真实解析海外域名，这通加密 DNS 查询也会<strong>老老实实钻进梯子专线隧道</strong>去问 Google/Cloudflare，而不是从本地宽带裸连去问（很多国内宽带连 <code>dns.google</code> 本身就直接阻断超时）。</li><li><strong><code>proxy-server-nameserver</code> 千万别省：</strong> 当你开着 <code>respect-rules: true</code> 时，如果没单拎出梯子服务器域名的解析路径，客户端启动连接节点的瞬间可能会卡死在“等自己先连上节点才能解析节点域名”的死胡同里。</li><li><strong><code>fake-ip-filter</code> 别乱删：</strong> 像 <code>localhost.ptlogin2.qq.com</code> 是电脑端 QQ/微信快捷登录用的本地回环验证，<code>+.msftconnecttest.com</code> 是 Windows 判断“当前网络有没有连接 Internet”的探针。把它们放行返回真实 IP，就不会出现“明明能上 Google，右下角却一直显示无 Internet 连接小地球”或者桌面端扫码登录转圈的怪问题。</li><li><strong><code>ipv6: false</code> 保平安：</strong> 在国内很多双栈家庭宽带上，开着 <code>ipv6: true</code> 会让客户端在本地拿到一个 AAAA 记录，而大多数梯子节点并未打通 IPv6 出口，结果系统绕过代理直接用本地 IPv6 访问支持双栈的网站（比如 Google、Cloudflare），瞬间造成地址和 DNS 双重泄漏。除非你明确确认自己的梯子节点支持且需要 IPv6 转发，否则关掉最省心。</li></ul>
+<hr>
+<h2 id="sec-20">十、结合实战需求选专线：6 家精选梯子实测对比与真账分析</h2>
+<p>讲完本地客户端怎么堵住 DNS 泄漏，还得说一句实在话：<strong>本地防漏配得再滴水不漏，也只管住“前半段不从你家宽带漏出去”。</strong> 一旦数据包顺利钻进隧道、由梯子的远端节点去做 DNS 解析和出口访问，后半段的解析速度、IP 纯净度、是否支持多客户端精细调校 DNS 规则，完全取决于你选的梯子底子硬不硬。</p>
+<p>结合全站实测并严格筛选出以下 <strong>精选专线梯子</strong>（严选 IEPL/IPLC 专线，排名严格按综合实力与性价比从 1 到 6 排序），我直接按“DNS 调校自由度 + 客户端适配 + 真实单价账本”帮你对号入座：</p>
+<div class="table-wrap"><table><thead><tr><th>排名</th><th>梯子名称</th><th>线路协议</th><th>客户端形态与 DNS 可控度</th><th>最省钱门槛 / 主力甜点价（折前）</th><th>专属优惠码</th><th>一句话适合谁</th></tr></thead><tbody><tr><td><strong>1</strong></td><td><strong>光年梯</strong></td><td>IEPL 专线 · VLESS</td><td>自研端 + Clash/小火箭/v2rayN/Sing-box 全支持（<strong>全自由度</strong>）</td><td><strong>¥89/年</strong>（50GB/月）&lt;br&gt;主力 <strong>¥18/月</strong>（120GB/月）</td><td><code>GNT80</code>（8折）</td><td>新手懒人、老手写规则、追求极致性价比通吃</td></tr><tr><td><strong>2</strong></td><td><strong>极连云</strong></td><td>IPLC 专线 · 不限设备</td><td>Clash/小火箭/v2rayN 等主流通用客户端（<strong>全自由度</strong>）</td><td><strong>¥96/年</strong>（60GB/月）&lt;br&gt;主力 <strong>¥18/月</strong>（100GB/月）&lt;br&gt;不限时 <strong>¥399/600GB</strong></td><td><code>JLY888</code></td><td>多设备合租/全家/软路由大流量、或极低频备胎</td></tr><tr><td><strong>3</strong></td><td><strong>快狸</strong></td><td>IEPL 专线 · VLESS</td><td>自研端 + Clash/小火箭双支持（<strong>全自由度</strong>）</td><td><strong>¥15/月</strong>（50GB/月）&lt;br&gt;甜点 <strong>¥35/月</strong>（250GB/月）</td><td><code>kl888</code></td><td>15 元短月试水，或每月稳定跑 250GB 的流媒体党</td></tr><tr><td><strong>4</strong></td><td><strong>速界</strong></td><td>IEPL 专线 · VLESS</td><td>自研端 + Clash/小火箭双支持（<strong>全自由度</strong>）</td><td><strong>¥15/月</strong>（50GB/月）&lt;br&gt;极速 <strong>¥25/月</strong>（130GB/月）</td><td><code>sujie888</code></td><td>写代码、重度使用 ChatGPT/Claude/Cursor 的 AI 党</td></tr><tr><td><strong>5</strong></td><td><strong>边缘节点</strong></td><td>全线 1 倍率 IEPL · VLESS</td><td><strong>仅支持官方客户端</strong>（不支持导入 Clash/小火箭）</td><td><strong>¥25/月</strong>（100GB/月）</td><td><code>xk808</code></td><td>彻底拒绝学任何配置、或需要马来西亚节点且不限设备</td></tr><tr><td><strong>6</strong></td><td><strong>可信云</strong></td><td>IEPL 专线 · VLESS</td><td><strong>仅第三方客户端订阅</strong>（Clash/小火箭等，全自由度）</td><td><strong>¥15/月</strong>（60GB/月）&lt;br&gt;旗舰 <strong>¥200/月</strong>（1.2TB/月）</td><td><code>kxy80</code>（8折）</td><td>会自己写规则、需要大流量低价备用线的老玩家</td></tr></tbody></table></div>
+<h3 id="sec-21">1. 第 1 名：光年梯（GuangNianTi）—— 新手开箱防泄漏，老手调优性价比拉满</h3>
+<ul><li><strong>站内直达：</strong> <a href="/go/guangnianti/" rel="nofollow sponsored noopener" target="_blank">前往光年梯官网</a> ｜ <a href="/reviews/guangnianti/">光年梯深度测评</a></li><li><strong>专属优惠码：</strong> <code>GNT80</code>（8 折档优惠码）</li><li><strong>线路与客户端：</strong> IEPL 专线 · VLESS 协议 · 自研一键客户端 + Clash / Shadowrocket / v2rayN / Sing-box 全系通用订阅</li></ul>
+<p><a href="/reviews/guangnianti/">光年梯</a> 能排在全站第一，不是靠某一项指标偏科，而是把<strong>低门槛、单价、客户端兼容性和线路稳度</strong>四件事同时拉齐了。在 DNS 防护这件事上它对两类人都极其友好：不想折腾的新手直接装官方自研端，内部封装好了分流和防泄漏逻辑，登录就能稳稳用；会折腾的进阶玩家直接拿通用订阅导进 Clash Verge Rev 或 Sing-box，配合本文第九节那套 <code>fake-ip</code> + <code>nameserver-policy</code> 规则随便微调，远端 IEPL 专线落地解析非常干净。</p>
+<p><strong>把账算清楚（打折前原价，叠 <code>GNT80</code> 8 折后更划算）：</strong></p>
+<ul><li><strong>限时年付小包（首推入门）：</strong> <strong>¥89/年</strong>，每月 <strong>50GB</strong> 流量（折合 <strong>¥7.4/月</strong>，叠 8 折后一年也就七十出头，买来当手机常驻或轻度查资料备份毫无压力）。</li><li><strong>基础套餐：</strong> <strong>¥18/月</strong>，<strong>120GB/月</strong>（约 <strong>¥0.15/GB</strong>）——同为 18 元档，直接比第 2 名极连云多出 20GB 流量。</li><li><strong>中高流量档：</strong> 晋级版 <strong>¥34/月</strong>（220GB/月）、专业版 <strong>¥68/月</strong>（450GB/月）、至尊版 <strong>¥130/月</strong>（超大流量档，具体流量以官网结算页实时标注为准）。</li><li><strong>短板直说：</strong> 唯一明显短板是<strong>没有不限时按量流量包</strong>。如果你一年才用一两次梯子、几个月才跑 10GB，买月付或包年会觉得过期可惜，这种情况请直接看第 2 名极连云。</li></ul>
+<hr>
+<h3 id="sec-22">2. 第 2 名：极连云（Hyper Link）—— 多设备软路由/不限时备选之王，大流量单价低至 ¥0.12/GB</h3>
+<ul><li><strong>站内直达：</strong> <a href="/go/jilianyun/" rel="nofollow sponsored noopener" target="_blank">前往极连云官网</a> ｜ <a href="/reviews/jilianyun/">极连云深度测评</a></li><li><strong>专属优惠码：</strong> <code>JLY888</code></li><li><strong>线路与客户端：</strong> IPLC 专线 · <strong>不限在线设备数</strong> · 支持 Clash / Shadowrocket / v2rayN 等主流通用客户端</li></ul>
+<p><a href="/reviews/jilianyun/">极连云</a> 是那种特别讨老手和家庭软路由用户喜欢的梯子：它走的是高优先级 IPLC 专线，而且<strong>不限制同时在线设备数</strong>。这意味着如果你家里装了 OpenWrt 旁路由跑全屋 <code>fake-ip</code> 或 <code>redir-host</code> 透明代理，手机、平板、台式机、电视盒子十几台设备一起挂上去，完全不用担心超设备踢下线。同时它的节点落地解析和通用订阅模板也比较规范，导进 Clash Verge Rev 或 Shadowrocket 几乎不用大改。</p>
+<p><strong>把账算清楚（打折前原价，下单记得用 <code>JLY888</code>）：</strong></p>
+<ul><li><strong>限时年付套餐（首推）：</strong> <strong>¥96/年</strong>，每月 <strong>60GB</strong> 流量（折合 <strong>¥8/月</strong>），比光年梯年付贵 7 块钱但每月多 10GB。</li><li><strong>不限时按量套餐（6 家唯一）：</strong> <strong>¥399 一次性</strong>，<strong>600GB</strong> 用完为止（没有时间期限）。适合主用光年梯之余，塞在备用客户端或出差笔记本里做长年防断线备胎，几年用不完都行。</li><li><strong>常规月付梯度：</strong> 基础套餐 <strong>¥18/月</strong>（100GB/月）、进阶套餐 <strong>¥32/月</strong>（200GB/月）、旗舰套餐 <strong>¥60/月</strong>（500GB/月，单价压到 <strong>¥0.12/GB</strong>）、尊享套餐 <strong>¥122/月</strong>（1TB/月，同样 <strong>¥0.12/GB</strong>）。</li><li><strong>短板直说：</strong> 屈居第 2 主要是两个原因——18 元入门档比光年梯少 20GB，且<strong>没有自研傻瓜客户端</strong>，彻底零基础的纯小白得自己装 Clash 或小火箭再导入订阅。</li></ul>
+<hr>
+<h3 id="sec-23">3. 第 3 名：快狸（KuaiLi）—— 15 元短月试水友好，250GB「灵狸」中段甜点极香</h3>
+<ul><li><strong>站内直达：</strong> <a href="/go/kuaili/" rel="nofollow sponsored noopener" target="_blank">前往快狸官网</a> ｜ <a href="/reviews/kuaili/">快狸深度测评</a></li><li><strong>专属优惠码：</strong> <code>kl888</code></li><li><strong>线路与客户端：</strong> IEPL 专线 · VLESS · 2024 年开业 · 自研客户端 + Clash / Shadowrocket 通用订阅双支持</li></ul>
+<p><a href="/reviews/kuaili/">快狸</a> 是 2024 年开业后口碑爬升很快的一家新锐 IEPL 专线。如果你刚好被本文前面讲的“流媒体 DNS 地区乱跳、Netflix 只能看自制剧”折腾怕了，又不想一上来掏一年的钱，快狸的入门和腰部档位卡得非常准。自研客户端方便随时拿来即用，需要自己拿 Clash Verge Rev 或 <a href="/clients/shadowrocket/">Shadowrocket</a> 做精细 <code>nameserver-policy</code> 分流也完全开放通用订阅。</p>
+<p><strong>把账算清楚（打折前原价，可叠 <code>kl888</code>）：</strong></p>
+<ul><li><strong>试水入门档：</strong> 基础套餐 <strong>¥15/月</strong>（50GB/月），小狸 <strong>¥22/月</strong>（100GB/月）。</li><li><strong>核心甜点档「灵狸」：</strong> <strong>¥35/月</strong> 给 <strong>250GB/月</strong>，折合 <strong>¥0.14/GB</strong>。如果你平时看 4K YouTube、追剧加日常冲浪，每个月用量正好卡在 150GB~250GB 之间，这个档位比很多家卡在 200GB 左右的套餐划算一截。</li><li><strong>高流量档：</strong> 夜狸 <strong>¥95/月</strong>（500GB/月）、天狸 <strong>¥180/月</strong>（1TB/月）。</li><li><strong>短板直说：</strong> 缺百元内的年付小包，也没有不限时流量包；到了 500GB 和 1TB 这两档大流量时，夜狸（¥95）和天狸（¥180）明显贵过极连云的 ¥60 和 ¥122，买快狸盯紧 ¥15 和 ¥35 两档最划算。</li></ul>
+<hr>
+<h3 id="sec-24">4. 第 4 名：速界（SpeedWorld）—— 专攻 AI 生产力落地，Cursor / Claude 重度用户首选</h3>
+<ul><li><strong>站内直达：</strong> <a href="/go/sujie/" rel="nofollow sponsored noopener" target="_blank">前往速界官网</a> ｜ <a href="/reviews/sujie/">速界深度测评</a></li><li><strong>专属优惠码：</strong> <code>sujie888</code></li><li><strong>线路与客户端：</strong> IEPL 专线 · VLESS · 2024 年开业 · 自研客户端 + Clash / Shadowrocket 通用订阅</li></ul>
+<p>前文提到过，DNS 泄漏和远端落地脏，最伤的就是 AI 账号——写代码正顺手，Cursor 突然断连、Claude 直接给账号锁区、ChatGPT 弹验证。2024 年开业的 <a href="/reviews/sujie/">速界</a> 把主打方向精准切在了 <strong>ChatGPT / Claude / Gemini / Cursor</strong> 这套生产力场景上。在客户端配合本文的 <code>fake-ip</code> + 代理 DNS 配置之后，域名全部交给它家的洁净落地机去解析，AI 交互的稳定度和风控容错率比杂牌专线高出不少。</p>
+<p><strong>把账算清楚（打折前原价，可叠 <code>sujie888</code>）：</strong></p>
+<ul><li><strong>AI 生产力刚需档：</strong> 基础套餐 <strong>¥15/月</strong>（50GB/月），极速版 <strong>¥25/月</strong>（130GB/月）。别小看 50GB，如果你只拿它跑终端、API、写代码、聊对话而不挂着刷 4K 视频，50GB 一个月根本用不完，15 元叠优惠码几乎是成本最低的专业 AI 通道。</li><li><strong>大流量档：</strong> 超速版 <strong>¥50/月</strong>（260GB/月）、光速版 <strong>¥99/月</strong>（550GB/月）、跃迁版 <strong>¥200/月</strong>（1TB/月）。</li><li><strong>短板直说：</strong> 一算每 GB 单价，速界在中大流量段明显偏贵——260GB 要 ¥50（快狸 250GB 只要 ¥35），1TB 要 ¥200（极连云 1TB 仅 ¥122），而且流媒体解锁不是它主打的卖点。定位很清晰：买来干活，别买来狂刷剧。</li></ul>
+<hr>
+<h3 id="sec-25">5. 第 5 名：边缘节点（EdgeNova）—— 全线 1 倍率硬核 IEPL + 不限设备，但注意它不支持第三方端</h3>
+<ul><li><strong>站内直达：</strong> <a href="/go/edgenova/" rel="nofollow sponsored noopener" target="_blank">前往边缘节点官网</a> ｜ <a href="/reviews/edgenova/">边缘节点深度测评</a></li><li><strong>专属优惠码：</strong> <code>xk808</code></li><li><strong>线路与客户端：</strong> 全线 IEPL 专线（<strong>1 倍率</strong>）· VLESS · 60+ 节点覆盖港/台/新/日/美/少见的<strong>马来西亚</strong> · <strong>不限设备</strong> · <strong>仅支持官方客户端</strong></li></ul>
+<p>先把 <a href="/reviews/edgenova/">边缘节点</a> 的硬本事讲清楚：全线 IEPL 专线一律 <strong>1 倍率</strong>不玩虚标扣量，60 多个节点甚至专门覆盖了业务党很难找的<strong>马来西亚</strong>原生线路，而且不限在线设备数，下载官方客户端点登录直接连上就能防住常规 DNS 泄漏，不需要折腾一行配置。</p>
+<p><strong>但站在 DNS 调优和客户端自由度的视角，我必须把它的缺点直接摊在桌面上：</strong></p>
+<ul><li><strong>硬伤一：</strong> <strong>不支持 Clash、Shadowrocket、v2rayN、Sing-box 等任何第三方客户端导入！</strong> 这意味着你没法自己改 <code>fake-ip-filter</code>、没法手写 <code>nameserver-policy</code>、更没法塞进软路由里用。你只能相信并使用官方客户端自带的分流和解析策略。</li><li><strong>硬伤二：</strong> 入门价格只有 <strong>¥25/月</strong>（100GB/月，折合 <strong>¥0.25/GB</strong>，可用 <code>xk808</code> 优惠），在当前收录品牌中起步成本最高。</li><li><strong>结论：</strong> 只推荐给“完全不想碰 Clash/YAML 配置、需要马来西亚节点或多设备直接装官端省心连”的朋友；喜欢自己调教 DNS 的折腾党直接绕开。</li></ul>
+<hr>
+<h3 id="sec-26">6. 第 6 名：可信云（KeXinYun）—— 纯第三方订阅的克制老手备选，8 折大流量很实在</h3>
+<ul><li><strong>站内直达：</strong> <a href="/go/kexinyun/" rel="nofollow sponsored noopener" target="_blank">前往可信云官网</a> ｜ <a href="/reviews/kexinyun/">可信云深度测评</a></li><li><strong>专属优惠码：</strong> <code>kxy80</code>（8 折档优惠码）</li><li><strong>线路与客户端：</strong> IEPL 专线 · VLESS · 2024 年开业 · <strong>仅支持第三方客户端订阅导入</strong>（Clash / Shadowrocket 等）</li></ul>
+<p><a href="/reviews/kexinyun/">可信云</a> 是 6 家中风格最朴素克制的一家——不开发自研客户端，所有用户一律拿 VLESS + IEPL 订阅导入 Clash、Shadowrocket、v2rayN 或 Sing-box 使用。对于已经把本文前面那套 <code>fake-ip</code>、DoH、<code>nameserver-policy</code> 配得滚瓜烂熟的资深玩家来说，它就像一桶干干净净的原始流量管道，拿过来套上自己的覆写模板就能跑。</p>
+<p><strong>把账算清楚（打折前原价，叠 <code>kxy80</code> 8 折后性价比明显跳升）：</strong></p>
+<ul><li>套餐梯度非常规整：<strong>月付小包 ¥15/月</strong>（60GB/月，8 折后约 ¥12）、<strong>基础版 ¥25/月</strong>（150GB/月，8 折后 ¥20）、<strong>标准版 ¥50/月</strong>（300GB/月，8 折后 ¥40）、<strong>专业版 ¥100/月</strong>（600GB/月，8 折后 ¥80）、<strong>旗舰版 ¥200/月</strong>（<strong>1.2TB/月</strong>，8 折后 ¥160，折合仅约 <strong>¥0.13/GB</strong>）。</li><li><strong>短板直说：</strong> 排在第 6 是因为官方承诺极其保守——无自研端照顾新手、<strong>明确不对 AI 工具和流媒体解锁做统一保证</strong>、官网也没有把同时在线设备数上限白纸黑字写死。它适合做技术老手手里吃大流量拉源码、下载或作为主力线路之外的务实备用订阅，不太适合当小白的唯一主力梯子。</li></ul>
+<hr>
+<h2 id="sec-27">十一、常见 DNS 排错清单与 9 个实战高频 Q&amp;A</h2>
+<p>遇到奇奇怪怪的网络故障时，按这 9 个高频场景对照排查，基本五分钟内能定位病因：</p>
+<h3 id="sec-28">1. 我明明开了「全局模式（Global）」测 <code>dnsleaktest.com</code>，为什么还是出现中国电信/阿里 DNS？</h3>
+<p>按三个顺序排查：<strong>第一</strong>，检查浏览器是不是开着“安全 DNS”，关掉再测；<strong>第二</strong>，如果你在 Clash 电脑端只开了“系统代理”没开 TUN，部分内置组件或特定连接可能走了系统网卡，打开 TUN 并开启 <code>fake-ip</code> 再测；<strong>第三</strong>，检查系统网卡是否开着 IPv6，在客户端配置里加 <code>ipv6: false</code> 并禁用本地 IPv6 后重测。</p>
+<h3 id="sec-29">2. 开启 <code>fake-ip</code> 后，我在终端里 <code>ping google.com</code> 怎么返回 <code>198.18.0.x</code>？是不是中病毒了？</h3>
+<p>不是中毒，恰恰证明你的 <code>fake-ip</code> 正在正常工作！<code>198.18.0.0/16</code> 是 IANA 专门保留给基准测试的私网地址段，Clash/Sing-box 借用它来给域名发“临时假牌照”。记住一点：<strong>在 <code>fake-ip</code> 模式下，<code>ping</code> 域名根本不代表真实连通性</strong>，想测真实网页通不通，用 <code>curl -I https://www.google.com</code> 或者直接拿浏览器打开看，不要傻等 <code>ping</code> 延迟。</p>
+<h3 id="sec-30">3. 听说 <code>fake-ip</code> 是“假地址”，我切回 <code>redir-host</code> 怎么反而觉得网页打开变慢、甚至偶尔报错了？</h3>
+<p>因为 <code>redir-host</code> 必须在本地完整走完一次上游 DNS 往返才能把真 IP 给浏览器，而如果你配置里的海外 DoH 在国内直连不通、又没加 <code>#PROXY</code> 后缀，它每次查询都要超时卡几秒甚至失败。如果没有明确的内网 VPN 或特殊软路由刚需，老老实实用 <code>fake-ip</code> 体验好得多。</p>
+<h3 id="sec-31">4. Chrome / Edge 浏览器里的“使用安全 DNS”到底该开还是该关？</h3>
+<p><strong>开了代理工具就一定要关掉。</strong> 浏览器安全 DNS 本质上是把 DNS 解析权从操作系统和代理客户端手里抢走，直接走浏览器自己的 DoH 隧道。一旦开启，你在 Clash 或小火箭里辛辛苦苦配好的 <code>fake-ip</code>、国内直连调度以及防泄漏规则全会被浏览器架空。</p>
+<h3 id="sec-32">5. 手机安卓系统里的“私人 DNS”能和 Clash Meta / v2rayNG 同时开吗？</h3>
+<p><strong>不能，必须关掉系统私人 DNS。</strong> 私人 DNS 走的是 TCP 853 端口的 DoT 协议，安卓系统会在很多场景下优先用它发查询，直接绕过代理 App 的虚拟网卡 DNS 拦截。轻则导致国内网站分流失效变卡，重则一旦本地网络屏蔽 853 端口就直接全网失联。</p>
+<h3 id="sec-33">6. 开了 TUN + Fake-IP 后，微信/企业微信扫码登录、QQ 或者公司内网网站一直转圈怎么修？</h3>
+<p>这是典型的 <code>fake-ip-filter</code> 漏写了域名。像 QQ/微信桌面端登录器会用 <code>localhost.ptlogin2.qq.com</code> 回环校验，公司内网域名可能只在内网 DNS 有记录。把对应域名（比如 <code>*.corp.local</code>、<code>+.qq.com</code> 登录相关域名）加进客户端的 <code>fake-ip-filter</code> 列表，并给内网段加一条 <code>DIRECT</code> 规则，重载配置立刻恢复正常。</p>
+<h3 id="sec-34">7. 为什么我用公司电脑写代码，终端 <code>curl</code> 或者 <code>git</code> 一走代理就报 <code>Could not resolve host</code>？</h3>
+<p>十有八九是你只开了「系统代理」+ 环境变量配成了 <code>http_proxy=http://127.0.0.1:7897</code> 和 <code>socks5://127.0.0.1:7897</code>（注意没有 <code>h</code>）。普通的 <code>socks5://</code> 协议是<strong>在本地做 DNS 解析后再把 IP 发给代理</strong>，国内本地解析海外域名失败自然报错；把协议头改成 <strong><code>socks5h://127.0.0.1:7897</code></strong>（多一个 <code>h</code>，代表 Remote Hostname Resolution），或者直接开启客户端的 <strong>TUN 模式</strong>，问题迎刃而解。</p>
+<h3 id="sec-35">8. 刚从光年梯或极连云导进来的订阅，节点测速全显示 <code>-1 / Timeout</code>，日志报 DNS 解析节点域名失败怎么办？</h3>
+<p>这就是典型的“鸡生蛋死循环”：配置里没有写 <code>proxy-server-nameserver</code>，同时主 <code>nameserver</code> 又被设为必须走代理节点才能连上的海外 DoH。解决很简单：在配置文件 <code>dns:</code> 里补上 <code>proxy-server-nameserver: [223.5.5.5, 119.29.29.29]</code>，让客户端先用国内极速公共 DNS 把梯子节点服务器的 IP 解析出来，连上节点后一切恢复。</p>
+<h3 id="sec-36">9. 家里已经装了 OpenWrt 软路由开 <code>fake-ip</code> 全局接管，电脑和手机上还能同时开 Clash 吗？</h3>
+<p><strong>极不建议双层套娃开 <code>fake-ip</code>。</strong> 软路由发一次 <code>198.18.x.x</code> 的假 IP，电脑 Clash 如果也拦截 DNS 再发一次，映射表在两层之间彻底乱套，不仅必出怪病，出问题也没法排查。正确的双端分工是：<strong>家里软路由开着时，局域网设备直接关掉客户端</strong>（搭配极连云这种不限设备大流量梯子塞进软路由最省事）；只有电脑带出门连外面的咖啡馆或公司 Wi-Fi 时，再打开电脑上的 Clash Verge Rev 接管。</p></div>
+        <div class="inline-pick">
+    <div>
+      <div style="margin-bottom:4px"><span class="badge badge-top">2026 编辑部实测首推</span></div>
+      <strong>第 1 名 光年梯（¥89/年·50GB/月，码 <code>GNT80</code>）</strong> ·
+      <strong>第 2 名 极连云（¥96/年·60GB/月 + 不限时包，码 <code>JLY888</code>）</strong>
+      <div style="font-size:13.5px;color:var(--muted);margin-top:4px">均为 IEPL/IPLC 专线，支持主流客户端，新手闭眼选前两名基本不踩坑。</div>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <a class="btn btn-primary btn-sm" href="/go/guangnianti/" rel="nofollow sponsored noopener" target="_blank">直达光年梯 →</a>
+      <a class="btn btn-outline btn-sm" href="/go/jilianyun/" rel="nofollow sponsored noopener" target="_blank">直达极连云 →</a>
+    </div>
+  </div>
+        <section style="margin-top:32px;padding-top:20px;border-top:1px solid var(--border)">
+          <h3 style="margin:0 0 12px">延伸阅读</h3>
+          <div class="card-grid-3"><a class="card" href="/wiki/subscription/" style="padding:14px;display:block;text-decoration:none">
+            <strong style="color:var(--ink);font-size:14.5px;display:block;margin-bottom:4px">梯子订阅链接是什么：原理、格式与泄露后怎么办</strong>
+            <span style="font-size:12.5px;color:var(--muted)">约 12,578 字 →</span>
+          </a><a class="card" href="/wiki/nodes/" style="padding:14px;display:block;text-decoration:none">
+            <strong style="color:var(--ink);font-size:14.5px;display:block;margin-bottom:4px">梯子节点是什么：名称怎么读、延迟怎么看、该选哪个</strong>
+            <span style="font-size:12.5px;color:var(--muted)">约 20,249 字 →</span>
+          </a><a class="card" href="/wiki/traffic-multiplier/" style="padding:14px;display:block;text-decoration:none">
+            <strong style="color:var(--ink);font-size:14.5px;display:block;margin-bottom:4px">梯子流量倍率是什么意思：同样用 1GB，为什么有的节点扣 2GB</strong>
+            <span style="font-size:12.5px;color:var(--muted)">约 21,949 字 →</span>
+          </a><a class="card" href="/wiki/protocols/" style="padding:14px;display:block;text-decoration:none">
+            <strong style="color:var(--ink);font-size:14.5px;display:block;margin-bottom:4px">梯子协议对比：SS、VMess、Trojan、VLESS、Hysteria2、TUIC、AnyTLS</strong>
+            <span style="font-size:12.5px;color:var(--muted)">约 21,380 字 →</span>
+          </a><a class="card" href="/wiki/airport-vs-vpn/" style="padding:14px;display:block;text-decoration:none">
+            <strong style="color:var(--ink);font-size:14.5px;display:block;margin-bottom:4px">自建节点还是买梯子：三种方式怎么选</strong>
+            <span style="font-size:12.5px;color:var(--muted)">约 20,002 字 →</span>
+          </a><a class="card" href="/wiki/proxy-modes/" style="padding:14px;display:block;text-decoration:none">
+            <strong style="color:var(--ink);font-size:14.5px;display:block;margin-bottom:4px">规则模式、全局模式、直连模式有什么区别：流量是怎么被分到不同出口的</strong>
+            <span style="font-size:12.5px;color:var(--muted)">约 20,356 字 →</span>
+          </a></div>
+        </section>
+      </article>
+      <aside class="article-sidebar">
+        <div class="toc-box"><h3>本页目录</h3><ul class="toc-list"><li class="toc-h2"><a href="#sec-1">一、先把基础理顺：DNS 是什么，代理环境下它管着两件事</a></li><li class="toc-h2"><a href="#sec-2">二、不同接管方式下，DNS 请求到底是怎么走的</a></li><li class="toc-h2"><a href="#sec-3">三、核心对决：fake-ip 与 redir-host 两种回答方式怎么选</a></li><li class="toc-h3"><a href="#sec-4">1. redir-host：先真查一遍，再照实汇报</a></li><li class="toc-h3"><a href="#sec-5">2. fake-ip：先给个假门牌号让软件动起来，后面的事内核自己兜底</a></li><li class="toc-h3"><a href="#sec-6">3. 什么时候该选谁？别跟风乱切</a></li><li class="toc-h2"><a href="#sec-7">四、国内国外分开解析是怎么回事：别让微信走美国，别让谷歌问阿里</a></li><li class="toc-h2"><a href="#sec-8">五、DNS 查询的几种传输方式与常见公共 DNS 对照</a></li><li class="toc-h3"><a href="#sec-9">1. 四种 DNS 传输协议怎么选</a></li><li class="toc-h3"><a href="#sec-10">2. 常见公共 DNS 实测参考清单</a></li><li class="toc-h2"><a href="#sec-11">六、DNS 泄漏是什么，到底有什么真实影响</a></li><li class="toc-h2"><a href="#sec-12">七、怎么判断有没有泄漏：先看症状，再用正确方法测试</a></li><li class="toc-h3"><a href="#sec-13">正确的泄漏检测方法（避开 90% 新手的误判陷阱）</a></li><li class="toc-h2"><a href="#sec-14">八、普通用户的推荐设置：各平台直接照抄</a></li><li class="toc-h3"><a href="#sec-15">1. Windows 与 macOS（Clash Verge Rev / Mihomo / v2rayN / Sing-box）</a></li><li class="toc-h3"><a href="#sec-16">2. iOS（Shadowrocket / Stash）</a></li><li class="toc-h3"><a href="#sec-17">3. Android（Clash Meta for Android / Sing-box / v2rayNG）</a></li><li class="toc-h3"><a href="#sec-18">4. 纯小白的终极省心解法：直接用自研官方客户端</a></li><li class="toc-h2"><a href="#sec-19">九、Clash (Mihomo) 配置里 DNS 各项实战拆解</a></li><li class="toc-h2"><a href="#sec-20">十、结合实战需求选专线：6 家精选梯子实测对比与真账分析</a></li><li class="toc-h3"><a href="#sec-21">1. 第 1 名：光年梯（GuangNianTi）—— 新手开箱防泄漏，老手调优性价比拉满</a></li><li class="toc-h3"><a href="#sec-22">2. 第 2 名：极连云（Hyper Link）—— 多设备软路由/不限时备选之王，大流量单价低至 ¥0.12/GB</a></li><li class="toc-h3"><a href="#sec-23">3. 第 3 名：快狸（KuaiLi）—— 15 元短月试水友好，250GB「灵狸」中段甜点极香</a></li><li class="toc-h3"><a href="#sec-24">4. 第 4 名：速界（SpeedWorld）—— 专攻 AI 生产力落地，Cursor / Claude 重度用户首选</a></li><li class="toc-h3"><a href="#sec-25">5. 第 5 名：边缘节点（EdgeNova）—— 全线 1 倍率硬核 IEPL + 不限设备，但注意它不支持第三方端</a></li><li class="toc-h3"><a href="#sec-26">6. 第 6 名：可信云（KeXinYun）—— 纯第三方订阅的克制老手备选，8 折大流量很实在</a></li><li class="toc-h2"><a href="#sec-27">十一、常见 DNS 排错清单与 9 个实战高频 Q&amp;A</a></li><li class="toc-h3"><a href="#sec-28">1. 我明明开了「全局模式（Global）」测 dnsleaktest.com，为什么还是出现中国电信/阿里 DNS？</a></li><li class="toc-h3"><a href="#sec-29">2. 开启 fake-ip 后，我在终端里 ping google.com 怎么返回 198.18.0.x？是不是中病毒了？</a></li><li class="toc-h3"><a href="#sec-30">3. 听说 fake-ip 是“假地址”，我切回 redir-host 怎么反而觉得网页打开变慢、甚至偶尔报错了？</a></li><li class="toc-h3"><a href="#sec-31">4. Chrome / Edge 浏览器里的“使用安全 DNS”到底该开还是该关？</a></li><li class="toc-h3"><a href="#sec-32">5. 手机安卓系统里的“私人 DNS”能和 Clash Meta / v2rayNG 同时开吗？</a></li><li class="toc-h3"><a href="#sec-33">6. 开了 TUN + Fake-IP 后，微信/企业微信扫码登录、QQ 或者公司内网网站一直转圈怎么修？</a></li><li class="toc-h3"><a href="#sec-34">7. 为什么我用公司电脑写代码，终端 curl 或者 git 一走代理就报 Could not resolve host？</a></li><li class="toc-h3"><a href="#sec-35">8. 刚从光年梯或极连云导进来的订阅，节点测速全显示 -1 / Timeout，日志报 DNS 解析节点域名失败怎么办？</a></li><li class="toc-h3"><a href="#sec-36">9. 家里已经装了 OpenWrt 软路由开 fake-ip 全局接管，电脑和手机上还能同时开 Clash 吗？</a></li></ul></div>
+        <div class="side-pick">
+      <h3>2026 前三名直达</h3>
+      <div style="display:grid;gap:10px;font-size:13.5px">
+        <div style="padding-bottom:10px;border-bottom:1px solid var(--border)">
+          <div><strong>#1 光年梯</strong> <span class="badge badge-accent">94分</span></div>
+          <div style="color:var(--muted);margin:3px 0">限时年付小包（首推） ¥89/年</div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px">
+            <a class="btn btn-primary btn-sm" href="/go/guangnianti/" rel="nofollow sponsored noopener" target="_blank">官网</a>
+            <button class="coupon-btn" type="button" data-copy="GNT80">GNT80</button>
+          </div>
+        </div><div style="padding-bottom:10px;border-bottom:1px solid var(--border)">
+          <div><strong>#2 极连云</strong> <span class="badge badge-accent">91分</span></div>
+          <div style="color:var(--muted);margin:3px 0">限时年付套餐（首推） ¥96/年</div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px">
+            <a class="btn btn-primary btn-sm" href="/go/jilianyun/" rel="nofollow sponsored noopener" target="_blank">官网</a>
+            <button class="coupon-btn" type="button" data-copy="JLY888">JLY888</button>
+          </div>
+        </div><div style="padding-bottom:10px;border-bottom:1px solid var(--border)">
+          <div><strong>#3 快狸</strong> <span class="badge badge-accent">87分</span></div>
+          <div style="color:var(--muted);margin:3px 0">灵狸套餐（甜点档） ¥35/月</div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px">
+            <a class="btn btn-primary btn-sm" href="/go/kuaili/" rel="nofollow sponsored noopener" target="_blank">官网</a>
+            <button class="coupon-btn" type="button" data-copy="kl888">kl888</button>
+          </div>
+        </div>
+      </div>
+    </div>
+      </aside>
+    </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h4>梯子指南 · 2026 精选专线梯子实测与网络配置手册</h4>
+        <p style="margin:0 0 10px">本站持续实测并精选真实可用的专线梯子（当前收录 6 家代表品牌，后续按实测表现持续扩充），拒绝大水漫灌式榜单，所有套餐价格与优惠码定期核对。</p>
+        <p style="margin:0;font-size:13px">最近更新：2026-12-09 · <a href="/rss.xml">RSS 订阅</a> · <a href="/sitemap.xml">网站地图</a></p>
+      </div>
+      <div>
+        <h4>精选榜单</h4>
+        <ul>
+          <li><a href="/ranking/">2026 梯子排行榜</a></li>
+          <li><a href="/tier-list/">梯子天梯榜</a></li>
+          <li><a href="/reviews/">精选深度测评</a></li>
+          <li><a href="/compare/">一对一深度对比</a></li>
+          <li><a href="/providers/">优惠码汇总</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>知识与教程</h4>
+        <ul>
+          <li><a href="/recommend/">18 类场景推荐</a></li>
+          <li><a href="/guides/">新手选购指南</a></li>
+          <li><a href="/clients/">客户端配置教程</a></li>
+          <li><a href="/ai/">AI 工具网络设置</a></li>
+          <li><a href="/issues/">故障排查大全</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>关于本站</h4>
+        <ul>
+          <li><a href="/methodology/">评分与排名方法</a></li>
+          <li><a href="/database/">2026 数据报告</a></li>
+          <li><a href="/changelog/">更新日志</a></li>
+          <li><a href="/about/">关于梯子指南</a></li>
+          <li><a href="/disclaimer/">免责声明</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 梯子指南 (tizizhinan.cc). 保留所有权利。</span>
+      <span>本站含推广返利链接，但不影响真实排名与优缺点披露。</span>
+    </div>
+  </div>
+</footer>
+<script src="/assets/app.js?v=20261209" defer></script>
+</body>
+</html>

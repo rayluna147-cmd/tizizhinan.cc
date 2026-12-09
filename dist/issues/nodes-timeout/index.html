@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>节点全部超时、延迟全是 -1 或 timeout 怎么办？六个原因逐一验证（2026） - 梯子指南</title>
+<meta name="description" content="2026 最新实战长文：围绕「节点全部超时、延迟全是 -1 或 timeout 怎么办？六个原因逐一验证（2026）」拆解核心原理、实操步骤与避坑细节，并结合光年梯、极连云、快狸、速界、边缘节点、可信云 6 家精选专线给出选型建议。">
+<meta name="keywords" content="nodes-timeout,节点全部超时、延迟全是 -1 或 timeout 怎么办,梯子指南,梯子推荐 2026,梯子推荐,翻墙梯子推荐 2026,便宜梯子,IEPL专线梯子,IPLC梯子,光年梯">
+<link rel="canonical" href="https://tizizhinan.cc/issues/nodes-timeout/">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name="theme-color" content="#0f766e">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="梯子指南">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="节点全部超时、延迟全是 -1 或 timeout 怎么办？六个原因逐一验证（2026） - 梯子指南">
+<meta property="og:description" content="2026 最新实战长文：围绕「节点全部超时、延迟全是 -1 或 timeout 怎么办？六个原因逐一验证（2026）」拆解核心原理、实操步骤与避坑细节，并结合光年梯、极连云、快狸、速界、边缘节点、可信云 6 家精选专线给出选型建议。">
+<meta property="og:url" content="https://tizizhinan.cc/issues/nodes-timeout/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="节点全部超时、延迟全是 -1 或 timeout 怎么办？六个原因逐一验证（2026） - 梯子指南">
+<meta name="twitter:description" content="2026 最新实战长文：围绕「节点全部超时、延迟全是 -1 或 timeout 怎么办？六个原因逐一验证（2026）」拆解核心原理、实操步骤与避坑细节，并结合光年梯、极连云、快狸、速界、边缘节点、可信云 6 家精选专线给出选型建议。">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="梯子指南" href="/rss.xml">
+<link rel="stylesheet" href="/assets/app.css?v=20261209">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://tizizhinan.cc/#org","name":"梯子指南","url":"https://tizizhinan.cc/"},{"@type":"WebSite","@id":"https://tizizhinan.cc/#site","url":"https://tizizhinan.cc/","name":"梯子指南","alternateName":"2026 精选专线梯子实测与网络配置手册","inLanguage":"zh-CN","publisher":{"@id":"https://tizizhinan.cc/#org"},"potentialAction":{"@type":"SearchAction","target":"https://tizizhinan.cc/search/?q={search_term_string}","query-input":"required name=search_term_string"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://tizizhinan.cc/"},{"@type":"ListItem","position":2,"name":"故障排查","item":"https://tizizhinan.cc/issues/"},{"@type":"ListItem","position":3,"name":"节点全部超时、延迟全是 -1 或 timeout 怎么办：六个常见原因逐一排查","item":"https://tizizhinan.cc/issues/nodes-timeout/"}]},{"@type":"Article","headline":"节点全部超时、延迟全是 -1 或 timeout 怎么办：六个常见原因逐一排查","description":"2026 最新实战长文：围绕「节点全部超时、延迟全是 -1 或 timeout 怎么办？六个原因逐一验证（2026）」拆解核心原理、实操步骤与避坑细节，并结合光年梯、极连云、快狸、速界、边缘节点、可信云 6 家精选专线给出选型建议。","datePublished":"2026-11-01","dateModified":"2026-12-09","author":{"@type":"Organization","name":"梯子指南编辑部"},"publisher":{"@id":"https://tizizhinan.cc/#org"},"mainEntityOfPage":"https://tizizhinan.cc/issues/nodes-timeout/"}]}</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand-link" href="/">
+      <span class="brand-mark">梯</span>
+      <span>梯子指南<span class="brand-sub">tizizhinan.cc</span></span>
+    </a>
+    <nav class="main-nav" id="mainNav" aria-label="主导航">
+      <a href="/">首页</a><a href="/ranking/">排行榜</a><a href="/reviews/">梯子测评</a><a href="/recommend/">分类推荐</a><a href="/compare/">对比</a><a href="/ai/">AI 指南</a><a href="/clients/">客户端</a><a href="/issues/">故障排查</a>
+      <details class="nav-dropdown">
+        <summary>更多 ▾</summary>
+        <div class="nav-dropdown-menu"><a href="/tier-list/">天梯榜</a><a href="/guides/">选购指南</a><a href="/wiki/">百科词典</a><a href="/network/">线路与地区</a><a href="/providers/">品牌与优惠码</a><a href="/database/">数据报告</a><a href="/articles/">全部文章</a><a href="/methodology/">测评标准</a></div>
+      </details>
+    </nav>
+    <div class="header-actions">
+      <a class="icon-btn" href="/search/" aria-label="站内搜索">🔍 搜索</a>
+      <button class="icon-btn" id="themeToggle" type="button" aria-label="切换深浅色">☾ 深色</button>
+      <button class="icon-btn mobile-toggle" id="mobileToggle" type="button" aria-label="菜单">☰</button>
+    </div>
+  </div>
+</header>
+
+<main>
+<nav class="breadcrumb container" aria-label="面包屑"><a href="/">首页</a><span>/</span><a href="/issues/">故障排查</a><span>/</span><span>节点全部超时、延迟全是 -1 或 timeout 怎么办：六个常见原因逐一排查</span></nav>
+    <div class="container article-layout">
+      <article class="article-main">
+        <header class="article-header">
+          <div><span class="badge badge-accent">故障排查</span></div>
+          <h1>节点全部超时、延迟全是 -1 或 timeout 怎么办：六个常见原因逐一排查</h1>
+          <div class="article-meta">
+            <span>作者：梯子指南编辑部</span>
+            <span>更新于：2026-12-09</span>
+            <span>字数：约 20,225 字</span>
+          </div>
+        </header>
+        <div class="inline-pick">
+    <div>
+      <div style="margin-bottom:4px"><span class="badge badge-top">2026 编辑部实测首推</span></div>
+      <strong>第 1 名 光年梯（¥89/年·50GB/月，码 <code>GNT80</code>）</strong> ·
+      <strong>第 2 名 极连云（¥96/年·60GB/月 + 不限时包，码 <code>JLY888</code>）</strong>
+      <div style="font-size:13.5px;color:var(--muted);margin-top:4px">均为 IEPL/IPLC 专线，支持主流客户端，新手闭眼选前两名基本不踩坑。</div>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <a class="btn btn-primary btn-sm" href="/go/guangnianti/" rel="nofollow sponsored noopener" target="_blank">直达光年梯 →</a>
+      <a class="btn btn-outline btn-sm" href="/go/jilianyun/" rel="nofollow sponsored noopener" target="_blank">直达极连云 →</a>
+    </div>
+  </div>
+        <div class="prose"><p>凌晨赶着交代码，打开笔记本点一下 Clash 的延迟测试，结果满屏一排红字：<code>timeout</code>、<code>-1</code>、<code>超时</code>。很多人第一反应是“梯子跑路了”或者“节点全炸了”，紧接着开始删订阅、重启电脑、甚至直接卸载重装客户端，折腾半小时还是满屏 <code>-1</code>。</p>
+<p>我自己帮公司同事和朋友排查过上百次这种“全员超时”，真正在服务端全挂的案例其实不到两成。<strong>绝大多数满屏 <code>-1</code>，要么是套餐到期或流量耗尽后被后端踢了，要么是系统时间偏差、测速地址被本地网络拦住导致的“假超时”，再不然就是公司 VPN、安全软件或者电脑休眠唤醒后的残余路由把流量劫走了。</strong></p>
+<p>这篇文章不讲虚的，直接按真实排错顺序拆解：怎么在一分钟内分辨“真全挂”还是“假超时”，六个高频原因怎么逐一验证，怎么单独测试某一个节点，以及 <strong>五分钟排查清单</strong>。后半部分也会结合「梯子指南」实测精选的 <strong>6 家专线梯子（光年梯、极连云、快狸、速界、边缘节点、可信云）</strong>，讲清楚不同客户端体制下怎么配主备才不容易遇到全网失联。</p>
+<hr>
+<h2 id="sec-1">先分清：个别超时，还是全部节点变红 <code>-1</code>？</h2>
+<p>看到 <code>timeout</code> 先别急着动手改配置，花二十秒看一眼节点列表的“红灯分布”和爆发时间点，这一步能直接决定你往哪条路查。</p>
+<h3 id="sec-2">1. 四种症状对照：一眼定性故障范围</h3>
+<div class="table-wrap"><table><thead><tr><th>节点测速表现</th><th>实际网页/AI 能否打开</th><th>最可能的故障定位</th><th>优先验证方向</th></tr></thead><tbody><tr><td>只有一两个地区（如某几个香港节点）显示 <code>timeout</code></td><td>切到日本或新加坡立刻正常</td><td>单台落地机重启、上游限流或线路临时抖动</td><td>不用排查本地，直接换同组其他节点或切地区</td></tr><tr><td><strong>同一运营商入口</strong>（如全线“移动入口”）超时，其他入口正常</td><td>选特定节点能通，选另一批全挂</td><td>本地宽带到该国内中转入口路由阻断或 QoS</td><td>换其他城市/运营商标识入口，或切手机热点对比</td></tr><tr><td><strong>所有节点全是 <code>-1</code> / <code>timeout</code></strong>，但切到某个节点其实能打开 Google</td><td>测速全红，实际却能上网</td><td><strong>典型“假超时”</strong>：测速 URL 被污染、或测速走错了链路</td><td>更换客户端里的 URL Test 测速地址，单独验证单节点</td></tr><tr><td><strong>所有节点全是 <code>-1</code> / <code>timeout</code></strong>，网页与客户端也全部打不开</td><td>彻底断网或仅国内网站正常</td><td>账号过期/没流量、订阅太旧、时间错乱、本地封端口/UDP、TUN 冲突或梯子总故障</td><td>按下文六个原因从头到尾验证一遍</td></tr></tbody></table></div>
+<h3 id="sec-3">2. 看超时出现的时间规律，往往能直接锁定元凶</h3>
+<p>节点不会无缘无故同时报错，回想一下“上一次能用”到“现在全红”之间发生了什么：</p>
+<ul><li><strong>刚好卡在月底或续费周期前后突然全超时</strong>：八成是流量跑光了或者月付到期（很多梯子按 30 天 720 小时计费，遇到 31 天的月份会提前一天停服）。</li><li><strong>每天白天好好的，一到晚上 20:00–23:30 就大面积 <code>timeout</code></strong>：如果是廉价公网中转梯子，多半是晚高峰国际出口拥塞丢包；即便跑 IEPL 专线，如果自己宽带在晚高峰被运营商严重 QoS 限速，也会出现本地到中转入口的握手超时。</li><li><strong>平时正常，刚好换了公司 Wi-Fi、连上校园网或入住酒店后全红</strong>：几乎 100% 是新网络环境封锁了非常用端口、拦截了 UDP/QUIC 流量，或者门户认证还没弹出来。</li><li><strong>昨晚合上笔记本盖子，今天早上打开就全 <code>-1</code></strong>：典型的系统休眠唤醒后遗症——旧的 TCP 连接池没释放、虚拟网卡路由卡死，或者 Windows/macOS 系统时间在休眠时没同步成功。</li><li><strong>装完某个新软件（特别是企业 VPN、安全卫士、远程办公客户端）后立刻全红</strong>：多半是本地端口被占、TUN 虚拟网卡冲突或杀软劫持了 TLS 握手。</li></ul>
+<hr>
+<h2 id="sec-4">各客户端到底在测什么：别把“没测通测速地址”当成节点全挂</h2>
+<p>很多新手盯着 <code>-1</code> 发慌，其实压根不知道客户端那个“小闪电”或“延迟测试”按钮背后干了什么。如果连工具本身测的是什么都没搞清楚，排查很容易走偏。</p>
+<p>目前主流客户端的测速机制分三类：</p>
+<ol><li><strong>ICMP Ping（传统 Ping）</strong>：只发 ICMP 包看入口服务器回不回。问题是国内大量中转机和专线服务器为了防扫描，防火墙默认直接 <strong>禁 Ping（Drop ICMP）</strong>。用 ICMP 测出来的 <code>timeout</code> 几乎没有参考价值。</li><li><strong>TCP Ping（TCPing）</strong>：只测试你的设备能不能和节点入口 IP 的某个端口完成三次握手。它只能证明“门能敲开”，但门后面通往海外的专线断没断、落地机死没死、账号有没有被后端踢掉，TCP Ping 一概测不出来。常见于部分客户端的“真连接”以外的快捷测速项。</li><li><strong>URL Test（HTTP/HTTPS 连通性测试）</strong>：客户端真的会通过你选中的节点，向一个预设的测速网址（比如 <code>https://cp.cloudflare.com/generate_204</code> 或 <code>https://www.gstatic.com/generate_204</code>）发起请求，计算从发包到收到 <code>HTTP 204 No Content</code> 响应的毫秒数。</li></ol>
+<p><strong>排错只认 URL Test（真连接延迟）</strong>。只要 URL Test 返回的是几百毫秒（比如 <code>180ms</code>、<code>350ms</code>），哪怕不算低，也说明账号、时间、入口、落地全部是通的；只有当 URL Test 普遍返回 <code>-1</code>、<code>Timeout</code> 或 <code>0ms</code> 时，才算真正意义上的链路不通。</p>
+<p>下面把几个主力客户端的正确测速位置理清，别再点错了：</p>
+<ul><li><strong><a href="/clients/clash-verge-rev/">Clash Verge Rev</a>（Windows / macOS / Linux）</strong>：进左侧「代理（Proxies）」，在具体策略组右侧点闪电图标触发的是 <strong>URL Test</strong>（可在「设置 -&gt; 杂项/Clash 设置」里看默认测速链接与超时阈值，默认一般是 <code>5000ms</code>）。如果点单个节点右侧的小数字，只测那一个节点；点组头的闪电则是并发测整组。注意并发数过高时（比如一次测 80 个节点），低配路由器或弱网下容易把本地端口挤爆，造成后面的节点集体假超时。</li><li><strong><a href="/clients/shadowrocket/">Shadowrocket（小火箭，iOS / macOS）</a></strong>：首页点「连通性测试」是关键。去「设置 -&gt; 延迟测试方法」看一眼：如果选成了 <code>TCP</code>，很多时候不准；必须设为 <strong><code>CONNECT</code>（即 URL 测试）</strong>，测试网址建议检查是不是被改成了已经打不开的冷门地址。另外小火箭如果同时开了「配置 -&gt; 始终开启」但节点已失效，更新测试时有时会卡死在旧连接上。</li><li><strong><a href="/clients/v2rayn/">v2rayN</a>（Windows）</strong>：右键选中服务器列表时，注意菜单里有 <strong><code>Ctrl+P</code>（Ping，其实是 TCPing）</strong> 和 <strong><code>Ctrl+R</code>（测试真连接延迟 / Real Delay）</strong> 两个完全不同的功能。很多人按了 <code>Ctrl+P</code> 看到一堆 <code>-1</code> 以为全挂了，实际上得按 <code>Ctrl+R</code> 看“真连接”列的结果才算数。</li><li><strong><a href="/clients/sing-box/">sing-box</a> / <a href="/clients/stash/">Stash</a> / <a href="/clients/v2rayng/">v2rayNG</a></strong>：同样以 <code>urltest</code>（HTTP 204 测试）为准。v2rayNG 顶部菜单里的“测试全部配置真连接”才是真连接，“测试 Tcping”只是端口探测。</li><li><strong>梯子自研一键客户端</strong>：像 <strong>光年梯、快狸、速界、边缘节点</strong> 都提供了官方自研客户端，界面里通常直接标成“测速”或“延迟检测”。自研端的好处是测速网址和协议字段由官方打包固定，不容易因为用户手滑改坏参数而假超时；但也正因为封装得深，一旦遇到全红，自研端看不到底层详尽日志，排查本地冲突时反而不如 Clash Verge Rev 直观。</li></ul>
+<hr>
+<h2 id="sec-5">六个常见原因逐一验证（从最快定位到深层网络）</h2>
+<p>按下面这六步顺序查，不要跳步。前四步基本不动命令行、纯鼠标点几下就能验证完，能解决掉八成以上的全员超时。</p>
+<h3 id="sec-6">原因一：流量用完，或者套餐到期（最容易虚惊一场）</h3>
+<p>听起来像废话，但实测里每十个喊“全节点 <code>-1</code>”的人，至少有两个根本没看账户后台。</p>
+<p>现在的梯子面板（V2Board、Xboard、SSPanel 等）有个很反直觉的机制：<strong>为了防止用户反复拉取报错，当你的可用流量归零或者套餐过期时，订阅接口往往依然能返回 HTTP 200</strong>，甚至给你塞一两条叫 <code>剩余流量：0.00GB</code>、<code>距离到期：0天</code> 的伪节点。而原来保存的那几十个节点，因为你的 UUID 已经被后端脚本从节点端实时踢掉了，所以去测速时会直接被服务端断流或无响应，客户端显示就是清一色的 <code>-1</code> 或 <code>timeout</code>。</p>
+<p>更隐蔽的坑有三个：</p>
+<ol><li><strong>暗藏的高倍率节点把流量悄悄吃光</strong>：如果你平时挂着 <code>2x</code>、<code>3x</code> 倍率节点看 4K 视频或下载镜像（原理见 <a href="/wiki/traffic-multiplier/">流量倍率怎么算</a>），实际扣费是按三倍算的，50GB 小包一晚上就能见底。嫌算倍率烦的话，像 <strong><a href="/reviews/edgenova/">边缘节点（EdgeNova）</a></strong> 全线 IEPL 都是严格 <code>1</code> 倍率，用多少算多少。</li><li><strong>后台应用在直连漏网后偷跑流量</strong>：Windows 更新、OneDrive 同步、Steam 更新、macOS iCloud 备份如果没有写进分流直连规则，开了 <a href="/wiki/tun-mode/">TUN 模式</a> 后全走代理，一夜跑掉四五十 GB 很常见。</li><li><strong>在线设备数超限被踢下线</strong>：家里手机、平板、台式机、公司电脑全挂着同一条订阅，有些梯子限 2~3 台同时在线，超限后服务端会直接拒收新设备握手包，表现为“电脑全超时，手机却正常”。如果你设备多又不愿天天踢下线，选明确<strong>不限在线设备数</strong>的 <strong><a href="/reviews/jilianyun/">极连云（Hyper Link）</a></strong> 或 <strong><a href="/reviews/edgenova/">边缘节点（EdgeNova）</a></strong> 会省心很多。</li></ol>
+<p><strong>验证动作（30 秒）</strong>： 不要看客户端上面显示的剩余流量条（那个数字只有你上次成功更新订阅时才会刷新，平时是静态缓存）。直接打开浏览器登录梯子官网后台（主域名打不开就进备用发布页），核对三件事：<strong>套餐状态是否有效、剩余流量是否大于 0、当前在线设备数有没有超限</strong>。如果这里就已经到期或归零，后面五步全不用看，续费或重置流量后更新一次订阅立马恢复。</p>
+<hr>
+<h3 id="sec-7">原因二：订阅太旧，节点地址、端口或密钥已经换了</h3>
+<p>如果官网后台显示流量充足、到期还早，第二步立刻看你的<strong>订阅更新时间</strong>。</p>
+<p>很多人买完梯子导入一次订阅就再也不管了，三个月后突然发现全员 <code>timeout</code>。原因很简单：梯子为了应对特定时期的入口阻断、上游机房迁移或协议升级（比如 2026 年大批专线从老协议全面切到 VLESS + Reality / 新加密参数），服务端早就把旧的入口域名、端口甚至密码轮换掉了。你电脑里还拿着三个月前的老配置文件去敲已经注销的门，当然全军覆没。</p>
+<p><strong>验证动作与常见死锁陷阱</strong>：</p>
+<ol><li>打开 Clash Verge Rev 或 Shadowrocket 的订阅管理页，看最后更新时间是不是几周甚至几个月前。</li><li><strong>重点避坑：更新订阅时必须先关闭代理！</strong> 我见过太多人开着已经全红的代理去点“更新订阅”，结果客户端试图通过那个死掉的节点去请求订阅 API，导致订阅也超时更新失败，陷入“节点死 -&gt; 更不了新 -&gt; 节点一直死”的死循环。正确动作是：<strong>关掉系统代理和 TUN，让流量走本地直连更新一次</strong>。</li><li>如果直连更新依然报 <code>403</code>、<code>404</code> 或超时，看一眼这篇 <a href="/issues/subscription-update-failed/">订阅更新失败排查</a>：要么是你之前在后台点过“重置订阅链接”，旧 Token 已作废，需要重新复制链接；要么是当前宽带拦截了订阅域名，把手机开 5G 热点连上更新一下即可。</li><li>还要检查客户端是不是老古董：早年停更的 Clash for Windows、老版本 v2rayN 不认新的 VLESS 传输字段，即使订阅拉下来了，内核也解析报错或直接跳过，导致测速全 <code>-1</code>。换到最新版 <a href="/clients/clash-verge-rev/">Clash Verge Rev</a> 或 <a href="/clients/v2rayn/">v2rayN</a> 就能解决。</li></ol>
+<hr>
+<h3 id="sec-8">原因三：系统时间不准（相差超过 60 秒必超时）</h3>
+<p>这是最容易被忽略、也最让人怀疑人生的原因。</p>
+<p>现在主流专线梯子（包括光年梯、快狸、速界、边缘节点、可信云等）普遍使用 <strong>VLESS、VMess 或 Trojan 配合 TLS/Reality 加密握手</strong>。为了防御重放攻击，代理协议在握手包里强制嵌入了精确到秒的 <strong>UTC 时间戳</strong>。服务端收到请求后，会比对客户端时间戳和服务器当前时间：通常允许的误差窗口只有 <strong>±60 秒到 ±90 秒</strong>。</p>
+<p>一旦你的电脑或手机系统时间慢了两分钟或者快了两分钟，服务器会直接把你的握手包判定为非法攻击数据包，既不给你回错误提示，也不放行流量，直接静默丢弃——<strong>反映在客户端界面上，就是一排干脆利落的 <code>timeout</code> / <code>-1</code>，哪怕你的网络、订阅、节点全都是 100% 健康的</strong>。</p>
+<p>哪些情况最容易触发时间漂移？</p>
+<ul><li><strong>Windows 与 macOS / Linux 双系统切换</strong>：Ubuntu/Linux 默认把主板硬件时钟（RTC）当成 UTC，而 Windows 默认把主板时钟当成本地时间（东八区），来回切一次系统，Windows 时间就会直接差出 8 个小时。</li><li><strong>台式机主板 CMOS 电池没电</strong>：每次彻底断电开机，时间重置回出厂年份。</li><li><strong>长期休眠、虚拟机挂起恢复、或者手动改过系统日期测试软件</strong>：时间走慢了几分钟自己根本察觉不到。</li></ul>
+<p><strong>验证与修复动作（1 分钟）</strong>：</p>
+<ul><li>先用手机打开网页搜“北京时间”或看对时网站，肉眼比对电脑右下角时钟是不是慢了或快了超过半分钟。</li><li><strong>Windows</strong>：右键右下角时间 -&gt;「调整日期和时间」-&gt; 先确认时区是 <code>(UTC+08:00) 北京，重庆，香港特别行政区，乌鲁木齐</code>，然后点「<strong>立即同步</strong>」。如果点按钮报错失败，用管理员权限打开 PowerShell 执行下面三行命令强制对时：</li></ul>
+<pre><code class="lang-powershell"># 启动时间服务并强制向国内阿里云 NTP 服务器重新对时
+Start-Service w32time
+w32tm /config /manualpeerlist:&quot;ntp.aliyun.com&quot; /syncfromflags:manual /update
+w32tm /resync /force</code></pre>
+<ul><li><strong>macOS</strong>：进入「系统设置 -&gt; 通用 -&gt; 日期与时间」，开启「自动设置日期与时间」，或者在终端执行 <code>sudo sntp -sS time.apple.com</code>。</li><li><strong>iPhone / Android</strong>：进系统日期设置开启「自动设置」，切换一下飞行模式再关掉重新同步基站时间。</li></ul>
+<p>时间拉齐之后，切记<strong>重新测一次速</strong>，很多折腾半晚上的“梯子全挂”这一步直接就复活了。</p>
+<hr>
+<h3 id="sec-9">原因四：测速地址被阻断，出现“假超时”</h3>
+<p>如果你遇到这种怪事：<strong>客户端里所有节点延迟都是 <code>-1</code> 或 <code>timeout</code>，但你随手打开浏览器访问 Google 或 YouTube，网页竟然秒开！</strong> 那不用怀疑，100% 撞上了“假超时”。</p>
+<p>客户端测 URL Test 时，需要去拉取一个固定的 <code>204</code> 测试网址。如果这个测试网址本身因为某些原因连不上，或者耗时超过了超时阈值，客户端就会给所有节点打上 <code>-1</code> 的标签，哪怕代理通道其实畅通无阻。</p>
+<p>常见的三个诱因：</p>
+<ol><li><strong>默认测速 URL 被污染或被目标 CDN 限流</strong>：早期很多客户端默认写的是 <code>http://www.gstatic.com/generate_204</code> 或某些自建测速地址。在某些地区网络或特定落地 IP 上，高频并发请求 <code>gstatic.com</code> 会被 Google 临时拦截或返回异常慢，超过 3000ms 就直接判 <code>timeout</code>；另外有些非 HTTPS 测速 URL 在某些网络下会被运营商拦截重置。</li><li><strong>并发测速数开得太大，把本地小路由或弱网挤死了</strong>：比如一份订阅里有 80 个节点，你点一下“全部测速”，客户端同时发起 80 个 TLS 握手去连境外节点。国内家宽对并发连接数或某些运营商光猫的 NAT 表是有瓶颈的，前 10 个还没握完，后面 70 个全被拥塞拖到超时。</li><li><strong>测速走到了死掉的 DNS 上</strong>：如果配置里把测试域名的 DNS 解析交给了异常的公共 DNS，或者在系统里锁死了错误的 <code>hosts</code>，测速地址根本解不出正确 IP，自然全部 <code>-1</code>。</li></ol>
+<p><strong>验证与修复动作</strong>：</p>
+<ul><li>在 <strong>Clash Verge Rev</strong> 里：点「设置」-&gt; 找到测速链接（Latency Test URL），尝试在下面几个常用地址之间切换一次再测：</li><li><code>https://cp.cloudflare.com/generate_204</code>（首选，Cloudflare 全球节点稳）</li><li><code>https://www.gstatic.com/generate_204</code></li><li><code>https://captive.apple.com/hotspot-detect.html</code></li></ul>
+<p>同时把超时时间（Timeout）从默认的 <code>3000ms</code> 稍微放宽到 <code>5000ms</code>（在公司弱网或晚高峰很管用）。</p>
+<ul><li>在 <strong>v2rayN</strong> 里：进「设置 -&gt; 参数设置 -&gt; v2rayN 设置 -&gt; 测速 URL」，同样换成 <code>https://cp.cloudflare.com/generate_204</code>，并把「测速并发数」从过高数值调低到 <code>10</code> 或 <code>15</code>。</li><li>在 <strong>Shadowrocket</strong> 里：进「设置 -&gt; 延迟测试方法」，确保是 <code>CONNECT</code>，测试网址换为 <code>https://cp.cloudflare.com/generate_204</code>。</li></ul>
+<blockquote><p>[!TIP]<br>如果你用的是官方自研客户端（比如 <strong>光年梯、快狸、速界、边缘节点</strong> 的官方端），测速 URL 是软件写死的，通常不会因为用户改坏参数而假超时；万一出现显示超时但网页能打开的情况，直接忽略那个显示数字，先测试网页本身能不能加载即可。</p></blockquote>
+<hr>
+<h3 id="sec-10">原因五：本地网络封了端口或阻断 UDP（校园网 / 公司内网 / 光猫防火墙）</h3>
+<p>前面四项都确认没问题，但依然全员 <code>-1</code>？接下来把怀疑对象从电脑移到<strong>你脚下连着的路由器、光猫和宽带出口</strong>。</p>
+<p>很多单位内网、高校校园网、酒店 Wi-Fi 甚至部分地区家宽光猫，都会做两件事：<strong>第一，只放行 <code>80</code>、<code>443</code> 等标准网页端口，把 <code>10000</code>–<code>60000</code> 之间的大端口直接丢包（Drop）；第二，为了限制 P2P 下载和游戏流量，粗暴拦截或限速所有 UDP 数据包。</strong></p>
+<p>问题在于，梯子节点的中转入口端口往往分布在五位数高位端口（比如 <code>23456</code>、<code>48912</code>），而且现代浏览器和客户端默认喜欢走基于 UDP 的 QUIC / HTTP3 去探测连通性，或者在 <a href="/wiki/tun-mode/">TUN 模式</a> 下把 DNS 和测速包通过 UDP 发出去。入口端口一被防火墙丢包，客户端等满 5 秒等不到回应，界面上就给你标一个干脆的 <code>timeout</code>。</p>
+<p>另外一个在 2026 年越来越常见的隐形绊脚石是 <strong>“半残废的 IPv6”</strong>：你的本地宽带或者路由器分配了 IPv6 地址，但上游网关对境外 IPv6 路由极其糟糕。客户端如果优先解析出了节点入口域名的 AAAA 记录并尝试走 IPv6 握手，结果全线卡死超时，而切回 IPv4 其实秒连。</p>
+<p><strong>验证与处理步骤</strong>：</p>
+<ol><li><strong>15 秒黄金对照测试</strong>：把电脑连上手机开出来的 4G/5G 热点（记得先关掉手机自己的代理），或者直接用手机流量测速。<strong>只要手机热点一连上，原本满屏的 <code>-1</code> 瞬间变成几十毫秒绿字，就彻底石锤是本地宽带/路由器/公司内网的问题，跟梯子一毛钱关系没有。</strong></li><li><strong>排查是不是半残废 IPv6 拖累</strong>：进 Clash Verge Rev 的「设置 -&gt; Clash 设置」，把 <code>IPv6</code> 开关先关掉测试；或者在系统网卡属性里暂时取消勾选 <code>Internet 协议版本 6 (TCP/IPv6)</code>，重新测速看是否恢复。</li><li><strong>如果是家用光猫自带安全拦截</strong>：进光猫或主路由后台，把“防攻击 / 防火墙级别”从“高”降到“低”或“标准”，确保路由器没有把代理软件当成异常扫描流量给拦截了。</li><li><strong>如果是公司内网 / 校园网死封高端口</strong>：优先选节点列表里明确标注了 <strong><code>443</code> 端口</strong>的中转入口节点；或者在客户端里关闭 UDP 转发（仅测试 TCP 连通性）看能不能握手成功。如果公司内网对非常用 TLS SNI 做了深度包检测（DPI）直接阻断，那就别硬刚公司网络了，老实切手机热点干活。</li></ol>
+<hr>
+<h3 id="sec-11">原因六：梯子在维护、中转入口故障或遭到攻击</h3>
+<p>如果连手机 4G/5G 热点、换另一台设备、核对过时间与流量之后，<strong>依然全军覆没</strong>，那才真正轮到怀疑梯子服务端出状况。</p>
+<p>不过即使问题出在服务端，也分三种完全不同的情况，处理办法不一样：</p>
+<ol><li><strong>地方运营商精准阻断了某一条国内中转入口</strong>：专线梯子虽然跨境段走的是不受公网拥塞影响的 <a href="/network/iepl/">IEPL 专线</a> 或 <a href="/network/iplc/">IPLC 专线</a>，但你的电脑必须先连上梯子在国内机房租用的 BGP / 单线中转入口（见 <a href="/network/relay/">中转与直连的区别</a>）。遇到特殊时期，某个城市的电信或移动可能会临时把特定入口 IP 拉黑。表现通常是：<strong>群里联通用户喊丝滑，某地移动用户全员超时</strong>。</li><li><strong>机房线路割接或面板后端例行维护</strong>：通常持续十几分钟到一两小时，这种时候往往伴随官网能登但部分地区节点同时掉线。</li><li><strong>入口机遭遇 DDoS 攻击或上游光缆波动</strong>：入口服务器网卡被垃圾流量打满，握手包挤不进去，表现为延时突然飙升到 <code>3000ms+</code> 随后彻底 <code>timeout</code>。</li></ol>
+<p><strong>验证与应对动作</strong>：</p>
+<ul><li>先去梯子官网公告栏、备用发布页或者官方 Telegram 通知频道看一眼，一般遇到攻击或割接，维护通知十分钟内就会挂出来。</li><li>看看订阅列表里有没有<strong>区分运营商或城市的入口节点</strong>，比如专门标了 <code>[移动入口]</code>、<code>[电信入口]</code>、<code>[联通入口]</code>、<code>[华东 BGP]</code>、<code>[华南入口]</code> 的节点。跨省、跨运营商入口往往能直接绕过本地阻断。</li><li>如果官网也失联、通知频道一片静默超过两天，那就要警惕是不是遇到了小作坊跑路风险（建议对照 <a href="/guides/avoid-scams/">避坑防跑路指南</a> 自查）。这也是为什么老手哪怕买主用主力，钱包允许的话手里也会多捏一个低价备用订阅。</li></ul>
+<hr>
+<h2 id="sec-12">容易漏掉的两大隐形坑：冲突软件与“换网/唤醒后遗症”</h2>
+<p>上面六个常规原因查完，理论上 90% 的故障都能破案。但现实排错中还有两类极刁钻的“环境病”——明明刚才还好好的，也没换梯子没到期，偏偏就全超时了，新手特别容易在这两处卡死半天。</p>
+<h3 id="sec-13">隐形坑 A：安全软件、其他 VPN 和 TUN 模式互相打架</h3>
+<p>电脑上的网络接管软件一多，只要两家同时改路由表或抢本地端口，代理内核就会彻底断流：</p>
+<ol><li><strong>杀毒软件与安全卫士的“HTTPS/TLS 扫描”</strong>：部分安全软件或企业终端防护（EDR）默认开启“加密连接扫描”，本质是用自签证书对 HTTPS 做中间人检查。代理内核与 VLESS 对握手特征敏感，流量刚出客户端就被截断，界面直接全员 <code>timeout</code>。测试时暂退防护 30 秒即可验证。</li><li><strong>企业远程 VPN 与组网工具霸占路由表</strong>：Cisco AnyConnect、深信服 EasyConnect、FortiClient，或者 Tailscale、ZeroTier、WireGuard 等，即使表面断开，后台虚拟网卡服务仍可能接管 <code>0.0.0.0/0</code> 或 DNS 路由。测速包被送进内网隧道后自然有去无回。</li><li><strong>系统代理与 TUN 模式死循环</strong>：旧代理软件崩溃退出后，Windows 常残留 <code>127.0.0.1:7890</code> 等死端口；或者开启 <a href="/wiki/tun-mode/">TUN 模式</a> 时内核出站流量未正确绕过虚拟网卡，自己发出的握手包被吸回自己肚子里原地打转，几秒钟就报满 <code>-1</code>。</li><li><strong>浏览器代理扩展残留</strong>：Chrome / Edge 里的 SwitchyOmega 或 ZeroOmega 若锁死在旧端口，客户端测速即使恢复正常，网页照样打不开。</li></ol>
+<h3 id="sec-14">隐形坑 B：换了网络环境，或者电脑合盖唤醒之后才超时</h3>
+<p>很多人遇到过：昨晚在家好好的，早上到公司打开笔记本盖子，一测全员 <code>timeout</code>，必须重启电脑才恢复。背后其实是三个底层机制：</p>
+<ul><li><strong>休眠前的长连接变成僵尸连接</strong>：合盖休眠冻结了内存，唤醒或换 Wi-Fi 后本地公网 IP 已变，服务端早已销毁昨晚会话，内核却还在往旧 Socket 里硬塞测速包。</li><li><strong>旧网络 DNS 缓存残留</strong>：系统或客户端里还缓存着家里路由器分配的旧网关和老域名解析结果，换到公司或手机热点后包直接发丢。</li><li><strong>唤醒瞬间时钟短暂漂移</strong>：部分笔记本刚从深度睡眠恢复时，系统时钟还没向 NTP 同步到位，前几轮握手容易因时间差被拒。</li></ul>
+<p><strong>30 秒无痛解法（不用重启电脑）</strong>：</p>
+<ol><li>托盘右键彻底<strong>退出</strong>客户端重启（或在 Clash Verge Rev 里点「重启内核」并关闭全部旧连接）。</li><li>清一次系统 DNS 缓存：Windows 运行 <code>ipconfig /flushdns</code>；macOS 运行 <code>sudo dscacheutil -flushcache; sudo killall -HUP mDNSResponder</code>。</li><li>单独测一次某个节点，通常立刻转绿。</li></ol>
+<hr>
+<h2 id="sec-15">怎么单独验证一个节点是不是真挂了？（别只会点“全部测速”）</h2>
+<p>前面说过，很多时候点“全部测速”会把弱网挤崩或者受制于测速网址本身。想要像老手一样一锤定音地确认“到底是这个节点死了，还是我本地环境死了”，按下面四步做单点外科手术式排查。</p>
+<h3 id="sec-16">第一步：用全局模式 + 单点测速，剥离分流规则和测速地址干扰</h3>
+<ol><li>先在客户端里把代理模式从 <code>规则（Rule）</code> 临时切换到 <strong><code>全局（Global）</code></strong>（注意只测 10 秒，测完记得切回规则，免得国内流量白跑流量）。</li><li>不要点组头的“一键全测”，直接挑一个平时口碑最稳的节点——比如 <code>香港 01</code>、<code>日本 02</code> 或 <code>新加坡 01</code>，只点击它右边那一下测速数字。</li><li>哪怕它依然显示 <code>-1</code>，也别急着下结论，<strong>直接选中这个节点</strong>，打开浏览器开一个无痕窗口访问 <code>https://cp.cloudflare.com/generate_204</code> 或者 <code>https://www.google.com</code>。</li></ol>
+<ul><li>如果网页能正常打开：证明<strong>节点本身 100% 活着</strong>，刚才的全员 <code>-1</code> 纯粹是客户端测速模块的配置或并发问题！</li><li>如果无痕窗口转圈最终报错 <code>ERR_CONNECTION_TIMED_OUT</code> 或 <code>ERR_PROXY_CONNECTION_FAILED</code>：说明流量确实没通出去，继续看第二步日志。</li></ul>
+<h3 id="sec-17">第二步：看懂实时日志里的英文报错（比猜强十倍）</h3>
+<p>在 Clash Verge Rev 左侧点进「日志（Logs）」，把级别调到 <code>info</code> 或 <code>warning</code>，或者在 v2rayN 主界面底部直接看信息窗口，然后访问一下 Google，对照下面这张表读报错：</p>
+<div class="table-wrap"><table><thead><tr><th>日志核心报错关键词</th><th>真正含义（人话翻译）</th><th>对应排查动作</th></tr></thead><tbody><tr><td><code>i/o timeout</code> / <code>dial tcp ...: connectex: A connection attempt failed</code></td><td>你的设备向节点入口 IP:Port 发的敲门包根本没收到回音</td><td>检查本地网络封端口、入口 IP 是否被地区宽带阻断、或节点入口机已宕机</td></tr><tr><td><code>connection reset by peer</code> / <code>EOF</code></td><td>门敲开了，但刚递过去密钥就被对面一脚踹出来断开了</td><td><strong>极高概率是套餐流量耗尽 / 到期被踢</strong>，其次是系统时间误差过大或被防火墙重置</td></tr><tr><td><code>tls: handshake failure</code> / <code>remote error: tls: bad certificate</code></td><td>TLS 加密握手没谈拢</td><td>检查是否被杀软开启了 HTTPS 扫描劫持，或者订阅太旧导致 SNI / 公钥过期</td></tr><tr><td><code>context deadline exceeded</code></td><td>超时时间内没拿到完整响应</td><td>目标测速地址太慢、晚高峰入口丢包严重，或本地并发太高</td></tr><tr><td><code>unsupported proxy type</code> / <code>unknown field</code></td><td>客户端内核版本太老，看不懂新订阅里的协议参数</td><td>升级 Clash Verge Rev / v2rayN / Shadowrocket 到 2026 最新内核版</td></tr><tr><td>日志窗口<strong>一行新记录都没有</strong>，网页却报错</td><td>浏览器流量压根没进客户端内核！</td><td>检查有没有开系统代理/TUN、端口是不是对不上、浏览器扩展有没有抢走代理权</td></tr></tbody></table></div>
+<h3 id="sec-18">第三步：用命令行直接探测“节点入口端口”通不通</h3>
+<p>如果你用通用订阅（Clash/v2rayN），想彻底绕开代理软件本身验证网络到梯子国内入口的纯 TCP 通路，可以打开梯子配置文件（右键订阅 -&gt; 编辑文件），找一个节点的 <code>server</code>（域名或 IP）和 <code>port</code>（端口号）。</p>
+<p>在 Windows PowerShell 里跑一句自带命令：</p>
+<pre><code class="lang-powershell"># 把示例里的 1.2.3.4 和 23456 换成你配置文件里真实的 server 和 port
+Test-NetConnection -ComputerName 1.2.3.4 -Port 23456</code></pre>
+<ul><li>如果返回 <strong><code>TcpTestSucceeded : True</code></strong>：说明你本地宽带/公司网络到梯子这台中转入口的门是完全敞开的！如果这时候节点还是超时，问题 100% 出在<strong>账号流量、系统时间、密钥过期或梯子入口后端到落地机之间断了</strong>。</li><li>如果返回 <strong><code>TcpTestSucceeded : False</code></strong>：说明压根连梯子国内入口的 TCP 端口都敲不开——要么就是<strong>本地网络封了这个端口/阻断了该入口 IP</strong>，要么就是<strong>你手里这份订阅太旧，节点早就换 IP 换端口了</strong>。</li></ul>
+<h3 id="sec-19">第四步：在 Clash/Mihomo 配置里手动覆盖健康的测速参数</h3>
+<p>如果你确认某条订阅的节点能上网，但老是因为默认测速地址太挑剔导致全员假超时，可以在 Clash Verge Rev 的「全局扩展覆写脚本（Merge/Script）」里加上下面这段配置，强制把所有策略组的测速 URL 统一为更稳定的 <code>cp.cloudflare.com</code>，并把超时放宽到 5 秒：</p>
+<pre><code class="lang-yaml"># Clash Verge Rev 全局扩展配置（YAML Merge 示例）
+# 作用：替换易被污染的默认测速地址，避免并发假超时
+proxy-groups:
+  # 仅作示例说明：若使用客户端内置覆写，建议直接修改客户端设置中的 Latency Test URL
+  # 或在自定义配置文件中为 url-test / select 组指定：
+  - name: &quot;节点选择&quot;
+    type: select
+    url: &quot;https://cp.cloudflare.com/generate_204&quot;
+    interval: 300
+    timeout: 5000</code></pre>
+<p>对于绝大多数用户，其实不用写 YAML，直接在 Clash Verge Rev「设置 -&gt; Clash 设置 -&gt; 默认测速链接」里填 <code>https://cp.cloudflare.com/generate_204</code> 就能对手动测速立刻生效。</p>
+<hr>
+<h2 id="sec-20">五分钟排查清单（按顺序打勾，拒绝盲试）</h2>
+<p>下次再碰上满屏 <code>-1</code> 或 <code>timeout</code>，别慌也别乱卸载，拿出手机秒表照这六行从上往下走一遍，五分钟内必出结果：</p>
+<ol><li><strong>0:00–0:45｜查账户与时间（排除假故障）</strong></li></ol>
+<ul><li>[ ] 浏览器登梯子官网后台：确认<strong>没到期、剩余流量 &gt; 0、在线设备数未超限</strong>。</li><li>[ ] 看电脑右下角时钟：与手机标准时间误差<strong>不超过 30 秒</strong>，有偏差先强制点一次网络同步。</li></ul>
+<ol><li><strong>0:45–1:45｜关代理更新订阅（排除旧地址）</strong></li></ol>
+<ul><li>[ ] 先关闭系统代理与 TUN，走本地直连点一次<strong>更新订阅</strong>，核对更新时间戳是否刷新到今天此刻。</li><li>[ ] 若更新报 <code>403</code> / 超时，切手机 5G 热点拉一次订阅，并确认客户端已是 2026 年支持 VLESS 的新版。</li></ul>
+<ol><li><strong>1:45–2:45｜测单节点 + 换测速链接（排除假超时）</strong></li></ol>
+<ul><li>[ ] 把客户端测速 URL 改为 <code>https://cp.cloudflare.com/generate_204</code>，测速方式确认是 URL Test / <code>CONNECT</code>（非 ICMP Ping）。</li><li>[ ] 选一个日本或新加坡节点，开无痕浏览器直接访问 Google——能开网页说明节点活着，别理会数字显示。</li></ul>
+<ol><li><strong>2:45–3:45｜清本地冲突与唤醒缓存（排除环境劫持）</strong></li></ol>
+<ul><li>[ ] 彻底退出其他企业 VPN（EasyConnect/AnyConnect）、远程组网工具、安全软件 HTTPS 扫描以及浏览器代理插件。</li><li>[ ] 重启客户端内核，顺手 <code>ipconfig /flushdns</code> 清一次 DNS 缓存；若开启了 IPv6，先暂时关掉试一次。</li></ul>
+<ol><li><strong>3:45–4:30｜切手机 4G/5G 热点做网络隔离（排除本地封锁）</strong></li></ol>
+<ul><li>[ ] 连手机热点再测一次：热点秒连绿字 = 原来的 Wi-Fi/宽带/公司网封了端口或运营商阻断；热点依然全红 = 继续看最后一步。</li></ul>
+<ol><li><strong>4:30–5:00｜跨入口验证与兜底止损（判断梯子侧故障）</strong></li></ol>
+<ul><li>[ ] 在节点列表里切换不同城市/运营商标识的中转入口（电信/移动/联通）；看官网公告/通知频道有没有维护说明。</li><li>[ ] 若确认梯子主线正在经历长时维护或入口遭攻击，立刻切到备用的第二条梯子订阅继续干活，别在单棵树上吊死。</li></ul>
+<hr>
+<h2 id="sec-21">总遇到全员超时？从根源挑对专线梯子与主备组合（按排名 1→6）</h2>
+<p>排查技巧能帮你五分钟定位原因，但长期少折腾的核心还是两件事：<strong>一，主力梯子本身得是真 IEPL/IPLC 专线而不是抗不住晚高峰的廉价公网中转；二，客户端体制和设备策略要贴合你自己的真实使用环境，最好配一条低成本备用防失联。</strong></p>
+<p>下面严格按照「梯子指南」全站实测综合排名 <strong>1 → 6</strong>，把目前 <strong>精选专线梯子</strong> 的真实参数、打折前套餐原价、优惠码、排错友好度以及各自逃不掉的短板全部列在明面上（严禁轻信来源不明的三无野鸡站）。</p>
+<h3 id="sec-22">精选专线梯子核心参数与排查友好度对照表</h3>
+<div class="table-wrap"><table><thead><tr><th>排名</th><th>梯子名称</th><th>线路与协议</th><th>客户端支持模式</th><th>打折前入门与主力套餐原价</th><th>优惠码</th><th>核心长板与必须看清的短板</th></tr></thead><tbody><tr><td><strong>1</strong></td><td><strong><a href="/reviews/guangnianti/">光年梯（GuangNianTi）</a></strong></td><td>IEPL 专线 · VLESS</td><td><strong>双支持</strong>：自研客户端 + Clash / Shadowrocket / v2rayN / Sing-box 通用订阅</td><td>限时年付小包（首推）<strong>¥89/年</strong>（50GB/月，折合 ¥7.4/月）；基础 <strong>¥18/月</strong>（120GB/月，约 ¥0.15/GB）；晋级版 ¥34/月（220GB/月）；专业版 ¥68/月（450GB/月）；至尊版 ¥130/月</td><td><code>GNT80</code>（8折档优惠码）</td><td><strong>长板</strong>：年付 ¥89 与主力 ¥18/120GB 性价比特高，双端通吃（排错退路多）；<strong>短板</strong>：没有不限时按量包</td></tr><tr><td><strong>2</strong></td><td><strong><a href="/reviews/jilianyun/">极连云（Hyper Link）</a></strong></td><td>IPLC 专线 · <strong>不限在线设备数</strong></td><td><strong>纯通用订阅</strong>：Clash / Shadowrocket / v2rayN 等主流第三方客户端</td><td>限时年付（首推）<strong>¥96/年</strong>（60GB/月，折合 ¥8/月）；基础 <strong>¥18/月</strong>（100GB/月）；进阶 ¥32/月（200GB/月）；旗舰 <strong>¥60/月（500GB/月，¥0.12/GB）</strong>；尊享 <strong>¥122/月（1TB/月，¥0.12/GB）</strong>；<strong>不限时套餐 ¥399 一次性（600GB 用完为止）</strong></td><td><code>JLY888</code></td><td><strong>长板</strong>：当前收录中唯一提供不限时按量包、不限设备（不会因超设备全员超时）、大流量低至 ¥0.12/GB；<strong>短板</strong>：¥18 入门档比光年梯少 20GB，无自研傻瓜端</td></tr><tr><td><strong>3</strong></td><td><strong><a href="/reviews/kuaili/">快狸（KuaiLi）</a></strong></td><td>IEPL 专线 · VLESS（2024 年开业）</td><td><strong>双支持</strong>：自研客户端 + Clash / Shadowrocket 通用订阅</td><td>基础 <strong>¥15/月</strong>（50GB/月）；小狸 ¥22/月（100GB/月）；<strong>灵狸（甜点档）¥35/月（250GB/月，¥0.14/GB）</strong>；夜狸 ¥95/月（500GB/月）；天狸 ¥180/月（1TB/月）</td><td><code>kl888</code></td><td><strong>长板</strong>：¥15/50GB 低门槛月付试水友好，灵狸 ¥35/250GB 性价比亮眼，流媒体与日常均衡；<strong>短板</strong>：无百元内年付小包和不限时套餐，高流量档单价贵过前两名</td></tr><tr><td><strong>4</strong></td><td><strong><a href="/reviews/sujie/">速界（SpeedWorld）</a></strong></td><td>IEPL 专线 · VLESS（2024 年开业）</td><td><strong>双支持</strong>：自研客户端 + Clash / Shadowrocket 通用订阅</td><td>基础 <strong>¥15/月</strong>（50GB/月）；极速版 ¥25/月（130GB/月）；超速版 ¥50/月（260GB/月）；光速版 ¥99/月（550GB/月）；跃迁版 ¥200/月（1TB/月）</td><td><code>sujie888</code></td><td><strong>长板</strong>：侧重 ChatGPT / Claude / Gemini / Cursor 等 AI 生产力场景，¥15 够写代码用；<strong>短板</strong>：中大流量偏贵（260GB 要 ¥50，1TB 要 ¥200），流媒体非重点</td></tr><tr><td><strong>5</strong></td><td><strong><a href="/reviews/edgenova/">边缘节点（EdgeNova）</a></strong></td><td>全线 IEPL 专线（<strong>1 倍率</strong>）· VLESS · 60+ 节点（含马来西亚）· <strong>不限设备</strong></td><td><strong>仅支持官方客户端</strong>（不支持 Clash / 小火箭导入）</td><td>基础套餐 <strong>¥25/月</strong>（100GB/月，约 ¥0.25/GB）</td><td><code>xk808</code></td><td><strong>长板</strong>：全线 1 倍率真专线、节点覆盖含少见马来西亚、不限设备且官端零配置免调测速参数；<strong>短板</strong>：¥25/100GB 单价最高，Clash / 软路由老手完全用不了</td></tr><tr><td><strong>6</strong></td><td><strong><a href="/reviews/kexinyun/">可信云（KeXinYun）</a></strong></td><td>IEPL 专线 · VLESS（2024 年开业）</td><td><strong>仅第三方通用订阅</strong>（Clash / Shadowrocket 等）</td><td>月付小包 <strong>¥15/月</strong>（60GB/月）；基础版 ¥25/月（150GB/月）；标准版 ¥50/月（300GB/月）；专业版 ¥100/月（600GB/月）；旗舰版 ¥200/月（1.2TB/月）</td><td><code>kxy80</code>（8折档优惠码）</td><td><strong>长板</strong>：梯度工整最高给到 1.2TB，叠 <code>kxy80</code> 划算；<strong>短板</strong>：无自研端、AI 与流媒体均不做统一解锁保证、设备上限未写明，仅适合老手当务实备选</td></tr></tbody></table></div>
+<h3 id="sec-23">逐家深度点评：遇到排错和选型时怎么取舍？</h3>
+<h4 id="sec-24">第 1 名：光年梯（GuangNianTi）—— 排错容错率与性价比双料第一</h4>
+<ul><li><strong>官网与测评</strong>：<a href="/go/guangnianti/" rel="nofollow sponsored noopener" target="_blank">前往光年梯官网</a> ｜ <a href="/reviews/guangnianti/">光年梯深度测评</a> ｜ <strong>优惠码</strong>：<code>GNT80</code>（8折档优惠码）</li><li><strong>为什么排第 1</strong>：从排错角度看，光年梯“自研端 + Clash/Shadowrocket/v2rayN/Sing-box 通用订阅”的双线结构极其友好——新手可以直接装官端省去测速网址调校，老手用 Clash Verge Rev 看实时日志一眼定性问题。再看账本：限时年付小包 <strong>¥89/年</strong>（每月 50GB，折合 <strong>¥7.4/月</strong>）把入门年付门槛打到地板价；主力月付 <strong>¥18/月给 120GB</strong>（约 ¥0.15/GB），同为 18 元档比极连云直接多出 20GB，晋级版 ¥34/220GB、专业版 ¥68/450GB、至尊版 ¥130/月（超大流量档以官网结算页实时标注为准）梯队清晰。叠加 <code>GNT80</code> 之后在全站几乎找不到明显短板。</li><li><strong>实话缺点</strong>：<strong>没有不限时按量付费套餐</strong>。如果你的使用习惯是“半年才用一次、一次只跑 2GB”，买月付或年付每月清零会觉得浪费。</li></ul>
+<h4 id="sec-25">第 2 名：极连云（Hyper Link）—— 设备多怕超限、需要不限时备用的首选</h4>
+<ul><li><strong>官网与测评</strong>：<a href="/go/jilianyun/" rel="nofollow sponsored noopener" target="_blank">前往极连云官网</a> ｜ <a href="/reviews/jilianyun/">极连云深度测评</a> ｜ <strong>优惠码</strong>：<code>JLY888</code></li><li><strong>为什么排第 2</strong>：极连云是全站 6 家中<strong>唯一同时做到“IPLC 专线 + 不限在线设备数 + 提供不限时流量包”</strong>的梯子。前面我们在“原因一”里提过，很多多设备用户的节点超时，是被限制设备数踢下线的，换极连云能彻底治好这块心病。套餐跨度也是最全的：限时年付 <strong>¥96/年</strong>（60GB/月，折合 ¥8/月）、基础 <strong>¥18/月</strong>（100GB/月）、进阶 ¥32/月（200GB/月）、旗舰 <strong>¥60/月（500GB/月，¥0.12/GB）</strong>、尊享 <strong>¥122/月（1TB/月，¥0.12/GB）</strong>，外加全站独一份的 <strong>¥399 一次性买断 600GB 不限时套餐</strong>（用完为止）。</li><li><strong>为什么屈居第 2</strong>：同为 ¥18 起步的月付基础档，极连云给 100GB，比光年梯少了 20GB；而且它<strong>没有自研傻瓜客户端</strong>，纯靠 Clash/小火箭/v2rayN 自己拉订阅，纯小白上手需要多花五分钟看客户端教程。</li></ul>
+<h4 id="sec-26">第 3 名：快狸（KuaiLi）—— 250GB 甜点档真香、轻中度刷剧均衡选</h4>
+<ul><li><strong>官网与测评</strong>：<a href="/go/kuaili/" rel="nofollow sponsored noopener" target="_blank">前往快狸官网</a> ｜ <a href="/reviews/kuaili/">快狸深度测评</a> ｜ <strong>优惠码</strong>：<code>kl888</code></li><li><strong>真实表现</strong>：2024 年开业的 IEPL + VLESS 专线，同样支持“自研客户端 + Clash/Shadowrocket 通用订阅”。如果你的月流量刚好卡在两百多 GB，快狸的 <strong>灵狸（甜点档）¥35/月 · 250GB</strong>（单价 <strong>¥0.14/GB</strong>）非常能打；只想先花小钱测试自己家里宽带环境稳不稳，基础档 <strong>¥15/月（50GB）</strong> 也是极好的试水口，另有小狸 ¥22/100GB、夜狸 ¥95/500GB、天狸 ¥180/1TB。流媒体与日常网页表现均衡。</li><li><strong>排第 3 原因</strong>：缺少百元内年付小包，也没有不限时按量包；到了 500GB（¥95）和 1TB（¥180）高流量档，单价明显贵过光年梯和极连云。</li></ul>
+<h4 id="sec-27">第 4 名：速界（SpeedWorld）—— 纯写代码、跑 AI 生产力工具的精准档</h4>
+<ul><li><strong>官网与测评</strong>：<a href="/go/sujie/" rel="nofollow sponsored noopener" target="_blank">前往速界官网</a> ｜ <a href="/reviews/sujie/">速界深度测评</a> ｜ <strong>优惠码</strong>：<code>sujie888</code></li><li><strong>真实表现</strong>：同样是 2024 年开业的 IEPL + VLESS 专线，自研端 + Clash/Shadowrocket 双支持，专门重点照顾 <strong>ChatGPT、Claude、Gemini、Cursor</strong> 这类 AI 开发与写作工具的落地 IP 质量。对于只开 IDE、问大模型、不怎么看高清流媒体的程序员或文字工作者，<strong>¥15/月（50GB）</strong> 基础档配合 <code>sujie888</code> 非常轻快顺手。其余档位为极速版 ¥25/130GB、超速版 ¥50/260GB、光速版 ¥99/550GB、跃迁版 ¥200/1TB。</li><li><strong>排第 4 原因</strong>：同流量段单价偏高——260GB 要 ¥50（快狸 250GB 只要 ¥35），1TB 更是去到 ¥200，而且流媒体解锁并不是它的主打方向。</li></ul>
+<h4 id="sec-28">第 5 名：边缘节点（EdgeNova）—— 一倍率全专线且零配置，但彻底封闭第三方端</h4>
+<ul><li><strong>官网与测评</strong>：<a href="/go/edgenova/" rel="nofollow sponsored noopener" target="_blank">前往边缘节点官网</a> ｜ <a href="/reviews/edgenova/">边缘节点深度测评</a> ｜ <strong>优惠码</strong>：<code>xk808</code></li><li><strong>真实表现</strong>：全线 IEPL 专线且坚持 <strong>1 倍率扣费</strong>、VLESS 协议、<strong>60+ 节点覆盖港/台/新/日/美及少见的马来西亚</strong>、<strong>不限在线设备数</strong>。用它的官方客户端几乎不会遇到“手滑改错测速 URL 导致假超时”或“旧内核不认订阅”的问题，开箱即连，适合完全不想研究任何代理软件参数、或者需要马来西亚专线节点的用户。</li><li><strong>排第 5 的两大硬伤</strong>：第一，基础套餐 <strong>¥25/月（100GB）</strong> 折合 ¥0.25/GB，是 6 家中入门单价最高的；第二，<strong>仅支持官方客户端，完全不支持 Clash、Shadowrocket、v2rayN 或软路由导入</strong>，老手没法拿它写自定义分流规则，也没法用外部日志排查复杂网络环境。</li></ul>
+<h4 id="sec-29">第 6 名：可信云（KeXinYun）—— 梯度工整的第三方老手备用机</h4>
+<ul><li><strong>官网与测评</strong>：<a href="/go/kexinyun/" rel="nofollow sponsored noopener" target="_blank">前往可信云官网</a> ｜ <a href="/reviews/kexinyun/">可信云深度测评</a> ｜ <strong>优惠码</strong>：<code>kxy80</code>（8折档优惠码）</li><li><strong>真实表现</strong>：2024 年开业，IEPL + VLESS 专线，只走第三方客户端通用订阅导入。套餐梯度排得非常工整：月付小包 <strong>¥15/60GB</strong>、基础版 <strong>¥25/150GB</strong>、标准版 <strong>¥50/300GB</strong>、专业版 <strong>¥100/600GB</strong>、旗舰版 <strong>¥200/1.2TB</strong>，叠 <code>kxy80</code> 八折码后最高能拿到 1.2TB 大流量。</li><li><strong>排第 6 原因</strong>：官方定位过于保守克制——没有自研客户端、<strong>对 AI 与流媒体均不做统一解锁保证</strong>、同时在线设备上限也未明确写死。买它不能抱“全能解锁主力”的幻想，但对于自己会玩规则分流、只需要一条纯正 IEPL 大流量通道或备用订阅的老手来说，是个实在的兜底选择。</li></ul>
+<h3 id="sec-30">三套算清账的实用配置方案（主力 + 防失联备用）</h3>
+<ol><li><strong>预算最低的“永不失联”个人方案（写代码/查资料主力）</strong>：</li></ol>
+<ul><li>主力：<strong>光年梯限时年付小包 ¥89/年</strong>（50GB/月，叠 <code>GNT80</code> 更低），平时在电脑上用 Clash Verge Rev，偶尔懒得折腾可以直接开自研端。</li><li>备用：<strong>极连云 ¥399/600GB 不限时套餐</strong>（用 <code>JLY888</code>）。按一年只作为备用消耗 50GB 来算，这条备用线能扛五到十年不过期。平时全走光年梯，哪天万一遇到当地宽带临时阻断光年梯某条入口，鼠标点一下切到极连云，两秒钟继续开会交代码。</li></ul>
+<ol><li><strong>重度刷 4K + 多设备家庭方案（不数设备数、不怕超限全红）</strong>：</li></ol>
+<ul><li>主力：<strong>极连云旗舰套餐 ¥60/月（500GB）</strong>（¥0.12/GB，不限在线设备，家里手机、电视盒子、iPad、笔记本全挂着也不用担心踢下线），或者日常需求在 200GB 上下选 <strong>快狸灵狸 ¥35/月（250GB）</strong>。</li></ul>
+<ol><li><strong>AI 重度开发 + 低成本日常分离方案</strong>：</li></ol>
+<ul><li>主力写代码跑 Cursor / Claude / ChatGPT 选 <strong>速界 ¥15/月（50GB）</strong>，再搭一个 <strong>光年梯 ¥89/年</strong> 或 <strong>可信云 ¥15/60GB</strong> 当兜底，把高价值 AI 交互和普通浏览彻底隔离，一条出波动另一条秒顶上。</li></ul>
+<hr>
+<h2 id="sec-31">实战高频 Q&amp;A（8 问）</h2>
+<h3 id="sec-32">Q1：延迟显示 <code>-1</code>、<code>timeout</code> 和 <code>9999ms</code> 有什么区别？</h3>
+<p>含义完全一致，都代表<strong>在客户端超时窗口（通常 3000ms–5000ms）内没收到完整测速响应</strong>，只是 v2rayN 常用 <code>-1</code>、Clash Verge Rev 中文版显示 <code>超时</code>、老工具用 <code>9999</code> 占位。排查统一从查账户/时间、换测速地址和切热点隔离开始。</p>
+<h3 id="sec-33">Q2：测速全红 <code>-1</code>，为什么强行选一个节点却能打开 Google？</h3>
+<p>典型的测速环节假超时。通常是默认测速 URL 在当前网络被限流，或一键并发测速把路由器连接数挤爆。把测速网址换成 <code>https://cp.cloudflare.com/generate_204</code>、超时调到 <code>5000ms</code> 再测即恢复。</p>
+<h3 id="sec-34">Q3：iPhone 小火箭一到外面用 5G 就全 <code>-1</code>，连家里的 Wi-Fi 却正常？</h3>
+<p>先确认「设置 -&gt; 延迟测试方法」已设为 <code>CONNECT</code> 而非 <code>TCP</code>；再进 iPhone「设置 -&gt; 通用 -&gt; VPN与设备管理」清掉不用的旧 VPN 描述文件，并关闭小火箭里的 IPv6 支持后重试。</p>
+<h3 id="sec-35">Q4：同一份订阅手机秒连，电脑 Clash Verge Rev 全超时怎么破？</h3>
+<p>已经可以 100% 排除梯子和账号问题。只查电脑四项：系统时间误差是否超 60 秒；唤醒或换网后清一次 <code>ipconfig /flushdns</code>；退出杀软 HTTPS 扫描与企业 VPN；排查本地代理端口冲突。</p>
+<h3 id="sec-36">Q5：OpenWrt 软路由上跑全节点超时，但电脑直接开 Clash 正常？</h3>
+<p>重点查三处：软路由系统时间是否没同步（无电池开发板断电重启最容易重置时钟）；软路由 DNS 与光猫 IPv6 分配是否冲突；以及软路由内置内核是否过旧、不认 VLESS 新参数。</p>
+<h3 id="sec-37">Q6：更新订阅前一定要关代理吗？已经全超时了怎么更新？</h3>
+<p>必须关掉。节点全死时开着代理点更新等于把请求送进死胡同。先关闭系统代理和 TUN 走本地直连拉取；本地连订阅域名也拦截的话，切手机 5G 热点直连更新后再换回宽带。</p>
+<h3 id="sec-38">Q7：延迟测出来才 <code>40ms</code>，但 ChatGPT / Claude / Cursor 报错超时？</h3>
+<p>不是节点断了，是落地 IP 被 AI 平台风控或划区拒收（香港节点最常见）。只要 Google 能开，切到日本、新加坡或美国节点即可；高频写代码可优先选专门优化 AI 落地的 <strong>速界（SpeedWorld）</strong>。</p>
+<h3 id="sec-39">Q8：像边缘节点这种“仅支持官方客户端”的梯子，全节点超时怎么办？</h3>
+<p>因为没有 Clash 日志可看，按“减法”排查：先登官网确认流量与到期时间；再彻底退出电脑上其他代理、杀软网页防护与企业 VPN；最后去官网下最新安装包覆盖更新（同步最新内置接口域名），并用手机热点对比测试。若主力环境为软路由或 Linux 无桌面终端，建议直接选用支持通用订阅的 <strong>光年梯</strong> 或 <strong>极连云</strong>。</p></div>
+        <div class="inline-pick">
+    <div>
+      <div style="margin-bottom:4px"><span class="badge badge-top">2026 编辑部实测首推</span></div>
+      <strong>第 1 名 光年梯（¥89/年·50GB/月，码 <code>GNT80</code>）</strong> ·
+      <strong>第 2 名 极连云（¥96/年·60GB/月 + 不限时包，码 <code>JLY888</code>）</strong>
+      <div style="font-size:13.5px;color:var(--muted);margin-top:4px">均为 IEPL/IPLC 专线，支持主流客户端，新手闭眼选前两名基本不踩坑。</div>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <a class="btn btn-primary btn-sm" href="/go/guangnianti/" rel="nofollow sponsored noopener" target="_blank">直达光年梯 →</a>
+      <a class="btn btn-outline btn-sm" href="/go/jilianyun/" rel="nofollow sponsored noopener" target="_blank">直达极连云 →</a>
+    </div>
+  </div>
+        <section style="margin-top:32px;padding-top:20px;border-top:1px solid var(--border)">
+          <h3 style="margin:0 0 12px">延伸阅读</h3>
+          <div class="card-grid-3"><a class="card" href="/issues/cannot-connect/" style="padding:14px;display:block;text-decoration:none">
+            <strong style="color:var(--ink);font-size:14.5px;display:block;margin-bottom:4px">梯子连不上怎么办：从账号到梯子侧，六层逐一排查</strong>
+            <span style="font-size:12.5px;color:var(--muted)">约 19,768 字 →</span>
+          </a><a class="card" href="/issues/subscription-update-failed/" style="padding:14px;display:block;text-decoration:none">
+            <strong style="color:var(--ink);font-size:14.5px;display:block;margin-bottom:4px">订阅更新失败怎么办：先看报错属于哪一类</strong>
+            <span style="font-size:12.5px;color:var(--muted)">约 21,537 字 →</span>
+          </a><a class="card" href="/issues/slow-speed/" style="padding:14px;display:block;text-decoration:none">
+            <strong style="color:var(--ink);font-size:14.5px;display:block;margin-bottom:4px">梯子速度慢、晚高峰卡顿怎么办：先定位慢在哪一段</strong>
+            <span style="font-size:12.5px;color:var(--muted)">约 19,621 字 →</span>
+          </a><a class="card" href="/issues/apps-bypass-proxy/" style="padding:14px;display:block;text-decoration:none">
+            <strong style="color:var(--ink);font-size:14.5px;display:block;margin-bottom:4px">浏览器能上、软件不走代理怎么办：终端、游戏、桌面软件逐个处理</strong>
+            <span style="font-size:12.5px;color:var(--muted)">约 28,566 字 →</span>
+          </a><a class="card" href="/issues/website-unreachable/" style="padding:14px;display:block;text-decoration:none">
+            <strong style="color:var(--ink);font-size:14.5px;display:block;margin-bottom:4px">梯子官网打不开怎么办：先别慌，节点多半还能用</strong>
+            <span style="font-size:12.5px;color:var(--muted)">约 17,468 字 →</span>
+          </a><a class="card" href="/issues/traffic-drain/" style="padding:14px;display:block;text-decoration:none">
+            <strong style="color:var(--ink);font-size:14.5px;display:block;margin-bottom:4px">梯子流量掉得快怎么办：五个原因逐一排查</strong>
+            <span style="font-size:12.5px;color:var(--muted)">约 20,252 字 →</span>
+          </a></div>
+        </section>
+      </article>
+      <aside class="article-sidebar">
+        <div class="toc-box"><h3>本页目录</h3><ul class="toc-list"><li class="toc-h2"><a href="#sec-1">先分清：个别超时，还是全部节点变红 -1？</a></li><li class="toc-h3"><a href="#sec-2">1. 四种症状对照：一眼定性故障范围</a></li><li class="toc-h3"><a href="#sec-3">2. 看超时出现的时间规律，往往能直接锁定元凶</a></li><li class="toc-h2"><a href="#sec-4">各客户端到底在测什么：别把“没测通测速地址”当成节点全挂</a></li><li class="toc-h2"><a href="#sec-5">六个常见原因逐一验证（从最快定位到深层网络）</a></li><li class="toc-h3"><a href="#sec-6">原因一：流量用完，或者套餐到期（最容易虚惊一场）</a></li><li class="toc-h3"><a href="#sec-7">原因二：订阅太旧，节点地址、端口或密钥已经换了</a></li><li class="toc-h3"><a href="#sec-8">原因三：系统时间不准（相差超过 60 秒必超时）</a></li><li class="toc-h3"><a href="#sec-9">原因四：测速地址被阻断，出现“假超时”</a></li><li class="toc-h3"><a href="#sec-10">原因五：本地网络封了端口或阻断 UDP（校园网 / 公司内网 / 光猫防火墙）</a></li><li class="toc-h3"><a href="#sec-11">原因六：梯子在维护、中转入口故障或遭到攻击</a></li><li class="toc-h2"><a href="#sec-12">容易漏掉的两大隐形坑：冲突软件与“换网/唤醒后遗症”</a></li><li class="toc-h3"><a href="#sec-13">隐形坑 A：安全软件、其他 VPN 和 TUN 模式互相打架</a></li><li class="toc-h3"><a href="#sec-14">隐形坑 B：换了网络环境，或者电脑合盖唤醒之后才超时</a></li><li class="toc-h2"><a href="#sec-15">怎么单独验证一个节点是不是真挂了？（别只会点“全部测速”）</a></li><li class="toc-h3"><a href="#sec-16">第一步：用全局模式 + 单点测速，剥离分流规则和测速地址干扰</a></li><li class="toc-h3"><a href="#sec-17">第二步：看懂实时日志里的英文报错（比猜强十倍）</a></li><li class="toc-h3"><a href="#sec-18">第三步：用命令行直接探测“节点入口端口”通不通</a></li><li class="toc-h3"><a href="#sec-19">第四步：在 Clash/Mihomo 配置里手动覆盖健康的测速参数</a></li><li class="toc-h2"><a href="#sec-20">五分钟排查清单（按顺序打勾，拒绝盲试）</a></li><li class="toc-h2"><a href="#sec-21">总遇到全员超时？从根源挑对专线梯子与主备组合（按排名 1→6）</a></li><li class="toc-h3"><a href="#sec-22">精选专线梯子核心参数与排查友好度对照表</a></li><li class="toc-h3"><a href="#sec-23">逐家深度点评：遇到排错和选型时怎么取舍？</a></li><li class="toc-h3"><a href="#sec-30">三套算清账的实用配置方案（主力 + 防失联备用）</a></li><li class="toc-h2"><a href="#sec-31">实战高频 Q&amp;A（8 问）</a></li><li class="toc-h3"><a href="#sec-32">Q1：延迟显示 -1、timeout 和 9999ms 有什么区别？</a></li><li class="toc-h3"><a href="#sec-33">Q2：测速全红 -1，为什么强行选一个节点却能打开 Google？</a></li><li class="toc-h3"><a href="#sec-34">Q3：iPhone 小火箭一到外面用 5G 就全 -1，连家里的 Wi-Fi 却正常？</a></li><li class="toc-h3"><a href="#sec-35">Q4：同一份订阅手机秒连，电脑 Clash Verge Rev 全超时怎么破？</a></li><li class="toc-h3"><a href="#sec-36">Q5：OpenWrt 软路由上跑全节点超时，但电脑直接开 Clash 正常？</a></li><li class="toc-h3"><a href="#sec-37">Q6：更新订阅前一定要关代理吗？已经全超时了怎么更新？</a></li><li class="toc-h3"><a href="#sec-38">Q7：延迟测出来才 40ms，但 ChatGPT / Claude / Cursor 报错超时？</a></li><li class="toc-h3"><a href="#sec-39">Q8：像边缘节点这种“仅支持官方客户端”的梯子，全节点超时怎么办？</a></li></ul></div>
+        <div class="side-pick">
+      <h3>2026 前三名直达</h3>
+      <div style="display:grid;gap:10px;font-size:13.5px">
+        <div style="padding-bottom:10px;border-bottom:1px solid var(--border)">
+          <div><strong>#1 光年梯</strong> <span class="badge badge-accent">94分</span></div>
+          <div style="color:var(--muted);margin:3px 0">限时年付小包（首推） ¥89/年</div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px">
+            <a class="btn btn-primary btn-sm" href="/go/guangnianti/" rel="nofollow sponsored noopener" target="_blank">官网</a>
+            <button class="coupon-btn" type="button" data-copy="GNT80">GNT80</button>
+          </div>
+        </div><div style="padding-bottom:10px;border-bottom:1px solid var(--border)">
+          <div><strong>#2 极连云</strong> <span class="badge badge-accent">91分</span></div>
+          <div style="color:var(--muted);margin:3px 0">限时年付套餐（首推） ¥96/年</div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px">
+            <a class="btn btn-primary btn-sm" href="/go/jilianyun/" rel="nofollow sponsored noopener" target="_blank">官网</a>
+            <button class="coupon-btn" type="button" data-copy="JLY888">JLY888</button>
+          </div>
+        </div><div style="padding-bottom:10px;border-bottom:1px solid var(--border)">
+          <div><strong>#3 快狸</strong> <span class="badge badge-accent">87分</span></div>
+          <div style="color:var(--muted);margin:3px 0">灵狸套餐（甜点档） ¥35/月</div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px">
+            <a class="btn btn-primary btn-sm" href="/go/kuaili/" rel="nofollow sponsored noopener" target="_blank">官网</a>
+            <button class="coupon-btn" type="button" data-copy="kl888">kl888</button>
+          </div>
+        </div>
+      </div>
+    </div>
+      </aside>
+    </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h4>梯子指南 · 2026 精选专线梯子实测与网络配置手册</h4>
+        <p style="margin:0 0 10px">本站持续实测并精选真实可用的专线梯子（当前收录 6 家代表品牌，后续按实测表现持续扩充），拒绝大水漫灌式榜单，所有套餐价格与优惠码定期核对。</p>
+        <p style="margin:0;font-size:13px">最近更新：2026-12-09 · <a href="/rss.xml">RSS 订阅</a> · <a href="/sitemap.xml">网站地图</a></p>
+      </div>
+      <div>
+        <h4>精选榜单</h4>
+        <ul>
+          <li><a href="/ranking/">2026 梯子排行榜</a></li>
+          <li><a href="/tier-list/">梯子天梯榜</a></li>
+          <li><a href="/reviews/">精选深度测评</a></li>
+          <li><a href="/compare/">一对一深度对比</a></li>
+          <li><a href="/providers/">优惠码汇总</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>知识与教程</h4>
+        <ul>
+          <li><a href="/recommend/">18 类场景推荐</a></li>
+          <li><a href="/guides/">新手选购指南</a></li>
+          <li><a href="/clients/">客户端配置教程</a></li>
+          <li><a href="/ai/">AI 工具网络设置</a></li>
+          <li><a href="/issues/">故障排查大全</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>关于本站</h4>
+        <ul>
+          <li><a href="/methodology/">评分与排名方法</a></li>
+          <li><a href="/database/">2026 数据报告</a></li>
+          <li><a href="/changelog/">更新日志</a></li>
+          <li><a href="/about/">关于梯子指南</a></li>
+          <li><a href="/disclaimer/">免责声明</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 梯子指南 (tizizhinan.cc). 保留所有权利。</span>
+      <span>本站含推广返利链接，但不影响真实排名与优缺点披露。</span>
+    </div>
+  </div>
+</footer>
+<script src="/assets/app.js?v=20261209" defer></script>
+</body>
+</html>

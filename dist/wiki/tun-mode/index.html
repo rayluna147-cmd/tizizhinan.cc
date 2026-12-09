@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TUN 模式和系统代理有什么区别？什么时候该开 TUN（2026） - 梯子指南</title>
+<meta name="description" content="2026 最新实战长文：围绕「TUN 模式和系统代理有什么区别？什么时候该开 TUN（2026）」拆解核心原理、实操步骤与避坑细节，并结合光年梯、极连云、快狸、速界、边缘节点、可信云 6 家精选专线给出选型建议。">
+<meta name="keywords" content="tun-mode,TUN 模式和系统代理有什么区别,梯子指南,梯子推荐 2026,梯子推荐,翻墙梯子推荐 2026,便宜梯子,IEPL专线梯子,IPLC梯子,光年梯">
+<link rel="canonical" href="https://tizizhinan.cc/wiki/tun-mode/">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name="theme-color" content="#0f766e">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="梯子指南">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="TUN 模式和系统代理有什么区别？什么时候该开 TUN（2026） - 梯子指南">
+<meta property="og:description" content="2026 最新实战长文：围绕「TUN 模式和系统代理有什么区别？什么时候该开 TUN（2026）」拆解核心原理、实操步骤与避坑细节，并结合光年梯、极连云、快狸、速界、边缘节点、可信云 6 家精选专线给出选型建议。">
+<meta property="og:url" content="https://tizizhinan.cc/wiki/tun-mode/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="TUN 模式和系统代理有什么区别？什么时候该开 TUN（2026） - 梯子指南">
+<meta name="twitter:description" content="2026 最新实战长文：围绕「TUN 模式和系统代理有什么区别？什么时候该开 TUN（2026）」拆解核心原理、实操步骤与避坑细节，并结合光年梯、极连云、快狸、速界、边缘节点、可信云 6 家精选专线给出选型建议。">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="梯子指南" href="/rss.xml">
+<link rel="stylesheet" href="/assets/app.css?v=20261209">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://tizizhinan.cc/#org","name":"梯子指南","url":"https://tizizhinan.cc/"},{"@type":"WebSite","@id":"https://tizizhinan.cc/#site","url":"https://tizizhinan.cc/","name":"梯子指南","alternateName":"2026 精选专线梯子实测与网络配置手册","inLanguage":"zh-CN","publisher":{"@id":"https://tizizhinan.cc/#org"},"potentialAction":{"@type":"SearchAction","target":"https://tizizhinan.cc/search/?q={search_term_string}","query-input":"required name=search_term_string"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://tizizhinan.cc/"},{"@type":"ListItem","position":2,"name":"百科词典","item":"https://tizizhinan.cc/wiki/"},{"@type":"ListItem","position":3,"name":"TUN 模式和系统代理有什么区别：为什么有的软件不走代理","item":"https://tizizhinan.cc/wiki/tun-mode/"}]},{"@type":"Article","headline":"TUN 模式和系统代理有什么区别：为什么有的软件不走代理","description":"2026 最新实战长文：围绕「TUN 模式和系统代理有什么区别？什么时候该开 TUN（2026）」拆解核心原理、实操步骤与避坑细节，并结合光年梯、极连云、快狸、速界、边缘节点、可信云 6 家精选专线给出选型建议。","datePublished":"2026-11-01","dateModified":"2026-12-09","author":{"@type":"Organization","name":"梯子指南编辑部"},"publisher":{"@id":"https://tizizhinan.cc/#org"},"mainEntityOfPage":"https://tizizhinan.cc/wiki/tun-mode/"}]}</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand-link" href="/">
+      <span class="brand-mark">梯</span>
+      <span>梯子指南<span class="brand-sub">tizizhinan.cc</span></span>
+    </a>
+    <nav class="main-nav" id="mainNav" aria-label="主导航">
+      <a href="/">首页</a><a href="/ranking/">排行榜</a><a href="/reviews/">梯子测评</a><a href="/recommend/">分类推荐</a><a href="/compare/">对比</a><a href="/ai/">AI 指南</a><a href="/clients/">客户端</a><a href="/issues/">故障排查</a>
+      <details class="nav-dropdown">
+        <summary>更多 ▾</summary>
+        <div class="nav-dropdown-menu"><a href="/tier-list/">天梯榜</a><a href="/guides/">选购指南</a><a href="/wiki/">百科词典</a><a href="/network/">线路与地区</a><a href="/providers/">品牌与优惠码</a><a href="/database/">数据报告</a><a href="/articles/">全部文章</a><a href="/methodology/">测评标准</a></div>
+      </details>
+    </nav>
+    <div class="header-actions">
+      <a class="icon-btn" href="/search/" aria-label="站内搜索">🔍 搜索</a>
+      <button class="icon-btn" id="themeToggle" type="button" aria-label="切换深浅色">☾ 深色</button>
+      <button class="icon-btn mobile-toggle" id="mobileToggle" type="button" aria-label="菜单">☰</button>
+    </div>
+  </div>
+</header>
+
+<main>
+<nav class="breadcrumb container" aria-label="面包屑"><a href="/">首页</a><span>/</span><a href="/wiki/">百科词典</a><span>/</span><span>TUN 模式和系统代理有什么区别：为什么有的软件不走代理</span></nav>
+    <div class="container article-layout">
+      <article class="article-main">
+        <header class="article-header">
+          <div><span class="badge badge-accent">百科词典</span></div>
+          <h1>TUN 模式和系统代理有什么区别：为什么有的软件不走代理</h1>
+          <div class="article-meta">
+            <span>作者：梯子指南编辑部</span>
+            <span>更新于：2026-12-09</span>
+            <span>字数：约 23,941 字</span>
+          </div>
+        </header>
+        <div class="inline-pick">
+    <div>
+      <div style="margin-bottom:4px"><span class="badge badge-top">2026 编辑部实测首推</span></div>
+      <strong>第 1 名 光年梯（¥89/年·50GB/月，码 <code>GNT80</code>）</strong> ·
+      <strong>第 2 名 极连云（¥96/年·60GB/月 + 不限时包，码 <code>JLY888</code>）</strong>
+      <div style="font-size:13.5px;color:var(--muted);margin-top:4px">均为 IEPL/IPLC 专线，支持主流客户端，新手闭眼选前两名基本不踩坑。</div>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <a class="btn btn-primary btn-sm" href="/go/guangnianti/" rel="nofollow sponsored noopener" target="_blank">直达光年梯 →</a>
+      <a class="btn btn-outline btn-sm" href="/go/jilianyun/" rel="nofollow sponsored noopener" target="_blank">直达极连云 →</a>
+    </div>
+  </div>
+        <div class="prose"><p>帮公司新来的前端同学，或者刚换 MacBook 的朋友配代理工具，十次里有八次会遇到同一个让人抓狂的瞬间：Chrome 打开 Google 丝滑得不行，ChatGPT 网页版秒回，结果切到终端敲一句 <code>git clone</code> 或者 <code>npm install</code> 直接卡死超时；或者明明订阅连着日本节点，Cursor 里的 Agent 就是报 <code>Connection refused</code>，甚至连 Steam 商店页面都刷不出来。</p>
+<p>对方通常会把客户端截图甩过来问我：“我节点测速 20 毫秒啊，是不是这梯子假专线？”</p>
+<p>十有八九不是梯子的问题，而是你的客户端只开了<strong>系统代理（System Proxy）</strong>，而那些报错的软件根本不鸟系统代理。</p>
+<p>先把最核心的结论放最前面：<strong>日常只刷网页、看 YouTube、用支持内置代理的聊天软件，开「系统代理」就够了，省电又少冲突；只有当终端命令行、Cursor/Claude 客户端、游戏、Docker 或某个流氓桌面程序怎么都不走代理时，再把「TUN 模式」打开。</strong></p>
+<p>别听网上动不动就教人“无脑全局常驻 TUN”。开 TUN 是把流量接管权从“应用层自愿配合”升级成“网络层强制收编”，解决问题的同时，也会带来路由表打架、休眠断网、QUIC 拥堵、公司 VPN 失联等一连串副作用。把两者的底层账算明白，什么时候开、什么时候关、怎么局部替代，才不会每天都在排错。</p>
+<hr>
+<h2 id="sec-1">一、先理清全景：让程序走代理的四种方式</h2>
+<p>很多人折腾代理软件，一直是在“系统代理”和“TUN 模式”这两个开关之间二选一，其实在操作系统和网络栈里，让一个程序的数据包钻进代理隧道，一共存在四条路径，按控制粒度从细到粗排列：</p>
+<div class="table-wrap"><table><thead><tr><th>方式</th><th>拦截层级</th><th>谁在配合</th><th>能否接管 UDP</th><th>对系统网络侵入度</th><th>典型适用场景</th></tr></thead><tbody><tr><td><strong>1. 应用内单独设置</strong></td><td>应用层</td><td>软件自己（如 Telegram、SwitchyOmega）</td><td>视软件支持（SOCKS5 可传 UDP）</td><td>几乎为零</td><td>浏览器多策略切换、只让特定软件走代理</td></tr><tr><td><strong>2. 系统代理（System Proxy）</strong></td><td>应用层（依赖接口读取）</td><td>遵守操作系统规范的客户端</td><td>通常不行（多数只走 HTTP/SOCKS TCP）</td><td>低（改注册表或系统网络偏好）</td><td>日常浏览网页、日常办公软件</td></tr><tr><td><strong>3. 终端环境变量</strong></td><td>进程运行环境</td><td>命令行与开发工具（<code>curl</code>、<code>git</code>、<code>pip</code>）</td><td>仅 <code>all_proxy=socks5</code> 部分支持</td><td>极低（仅影响当前终端或 Shell）</td><td>开发者拉代码、装依赖、跑脚本，不想动全局网卡</td></tr><tr><td><strong>4. TUN 虚拟网卡模式</strong></td><td>网络层（IP 层 / L3）</td><td>操作系统路由表强制接管</td><td>完整支持（TCP / UDP / ICMP）</td><td>高（创建虚拟网卡、改路由、劫持 DNS）</td><td>游戏、桌面 AI 客户端、WSL2/Docker、不认系统代理的软件</td></tr></tbody></table></div>
+<p>还有第五种形态——把 Clash 或 Sing-box 装在路由器或旁路由上做<strong>透明代理（TProxy / Redir）</strong>，让局域网所有设备无感过墙。不过对绝大多数拿笔记本、台式机单机干活的用户来说，上面这四种方式已经覆盖了 99% 的日常需求。</p>
+<p>看懂这张表，你就能理解为什么客户端默认只开系统代理，把 TUN 藏在更深一级的菜单里、甚至需要管理员权限才能打开——<strong>它动的是整个操作系统的底层路由，而不是单纯改一个端口号。</strong></p>
+<hr>
+<h2 id="sec-2">二、系统代理是怎么工作的：一张“自觉排队”的告示牌</h2>
+<p>系统代理的本质，其实特别朴素：<strong>操作系统在公共角落里贴了一张告示牌，上面写着“本机代理地址 <code>127.0.0.1:7897</code>”，仅此而已。</strong></p>
+<p>当你把 <a href="/clients/clash-verge-rev/">Clash Verge Rev</a> 或 <a href="/clients/v2rayn/">v2rayN</a> 里的“系统代理”开关打开时，客户端并没有去拦截网卡上的数据包，它干的事情非常轻量：</p>
+<ul><li><strong>在 Windows 上</strong>：修改当前用户注册表 <code>HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Internet Settings</code> 下的三个键值——把 <code>ProxyEnable</code> 改成 <code>1</code>，把 <code>ProxyServer</code> 写成 <code>127.0.0.1:7897</code>（不同内核默认端口可能是 <code>7890</code>、<code>10808</code>、<code>10809</code>），再把本地网段塞进 <code>ProxyOverride</code>。</li><li><strong>在 macOS 上</strong>：调用系统 <code>networksetup</code> 接口，给当前活跃的网络服务（比如 <code>Wi-Fi</code> 或 <code>USB 10/100/1000 LAN</code>）写上 Web 代理（HTTP）、安全 Web 代理（HTTPS）和 SOCKS 代理的端口。</li></ul>
+<p>接下来会发生什么，<strong>完全取决于每个软件自己的“自觉性”</strong>：</p>
+<ol><li><strong>乖孩子软件</strong>：Chrome、Edge、Safari、Firefox（默认跟随系统时）、Electron 套壳应用中的一部分、macOS 原生 App Store、Windows 下调用 <code>WinINet</code> 网络库的桌面端。它们在发请求前，会先跑去瞄一眼系统告示牌，看到写着 <code>127.0.0.1:7897</code>，就老老实实把 HTTP/HTTPS 请求打包送进本地代理端口，再由代理内核按你的分流规则决定直连还是发给海外服务器。</li><li><strong>半吊子软件</strong>：有些应用只读 HTTP 代理不读 SOCKS5，或者反过来；有些软件（比如早期部分 Java 程序、某些 Electron 工具）只在启动那一刻读一次系统代理，你中途切换开关它根本不知道，必须重启软件才生效。</li><li><strong>完全无视的软件</strong>：绝大多数 Linux/macOS 终端命令（<code>curl</code>、<code>wget</code>、<code>ssh</code>）、Windows <code>WinHTTP</code> 服务的系统后台组件（Windows Update、Microsoft Store 部分版本、WSL2 虚拟机里的 Linux 子系统）、游戏启动器与联机进程、以及大量 C++/Rust/Go 写的高性能桌面客户端——它们压根不查那张告示牌，直接拿目标 IP 往物理网卡上扔。</li></ol>
+<p>这就是<strong>“浏览器能上 Google，别的软件死活连不上”</strong>的完整真相。代理客户端和梯子节点都没坏，只是那个软件压根没敲代理端口的门。</p>
+<h3 id="sec-3">系统代理的“绕过（Bypass）”列表：被很多人忽略的坑</h3>
+<p>既然系统代理是一张告示牌，那上面除了写“代理在哪”，还有一行叫<strong>“跳过/绕过代理的地址（Bypass / ProxyOverride）”</strong>。你平常用起来没感觉，是因为客户端在打开系统代理时，已经往里面塞了一串默认列表，比如：</p>
+<pre><code class="lang-text">localhost;127.*;10.*;172.16.*;192.168.*;&lt;local&gt;</code></pre>
+<p>但这串列表在实战里经常出两类岔子：</p>
+<ul><li><strong>局域网私有域名和内网服务被送进代理</strong>：很多公司内网用 <code>git.corp.local</code>、<code>jenkins.internal</code> 或者一个不带点号的短主机名 <code>gitlab</code> 访问。如果绕过列表里漏了 <code>*.corp.local</code>，或者 macOS 里没勾选“排除简单主机名”，浏览器就会把内网域名发给代理内核；万一你正开着全局模式（Global）或者规则没写对，内网请求直接跑到香港落地机去解析，必然报错。</li><li><strong>把“系统代理绕过”和“Clash/Sing-box 分流规则”混为一谈</strong>：在系统代理的绕过列表里命中的地址，<strong>根本不会进入代理客户端</strong>，直接走系统物理网卡；没命中的地址才会进到代理客户端，再经历第二轮规则匹配（决定走 <code>DIRECT</code> 还是 <code>PROXY</code>）。如果你做本地开发调试（比如跑 <code>127.0.0.1:3000</code> 或 Docker 内部虚拟网关 <code>172.17.0.1</code>），把这些本地段写进系统代理绕过列表，比写在分流规则里更干脆——连本地端口转发的开销都省了，抓包工具 Charles / Proxyman 也不容易和代理端口打架。</li></ul>
+<p>另外提醒一个 Windows 老坑：<strong><code>&lt;local&gt;</code> 通配符只匹配“不含点号的主机名”（例如 <code>http://nas:8080</code>），并不代表 <code>192.168.1.1</code>！</strong> 我见过不止一个做运维的朋友只填了个 <code>&lt;local&gt;</code> 就以为局域网 IP 全部绕过了，结果访问公司内网 <code>10.20.x.x</code> 的后台管理页卡得要死，就是因为没显式写上 <code>10.*;172.16.*;192.168.*</code>（完整覆盖 B 类私有地址还得补全 <code>172.16.*</code> 到 <code>172.31.*</code>）。</p>
+<hr>
+<h2 id="sec-4">三、TUN 模式是怎么工作的：从“贴告示”变成“修立交桥”</h2>
+<p>如果说系统代理是礼貌劝导，那 <strong>TUN 模式（Tunnel，网络隧道）就是直接在高速路口搭了一座强制分流立交桥</strong>。</p>
+<p>在类 Unix 内核和现代网络栈里，虚拟网卡分成两种：<strong>TAP</strong> 工作在数据链路层（二层），模拟带 MAC 地址的以太网帧；<strong>TUN</strong> 工作在网络层（三层），只处理纯 IP 数据包，结构更精简、开销更低，几乎所有现代代理内核（Mihomo/Clash.Meta、sing-box、xray-core）都用 TUN。</p>
+<p>当你点击开启 TUN 模式，代理客户端在后台一口气做了四件相当底层的手术：</p>
+<ol><li><strong>向系统注册一张虚拟网卡</strong>：Windows 上通常借助 <code>wintun.dll</code> 驱动创建一块叫 <code>Meta</code> 或 <code>sing-tun</code> 的虚拟网卡，macOS 上则是内核原生的 <code>utunX</code>（如 <code>utun4</code>）。为了拥有创建网卡和修改全局路由表的权限，Windows 上必须以管理员身份运行或提前安装<strong>服务模式（Service Mode）</strong>，macOS 则会弹窗要你的系统密码。</li><li><strong>接管默认路由表</strong>：客户端会往系统路由表里写入优先级更高的默认路由规则。常见做法不是直接删掉原本的 <code>0.0.0.0/0</code> 网关（那样容易断网后回不去），而是写入两段更精细的掩码路由：<code>0.0.0.0/1</code> 和 <code>128.0.0.0/1</code>。在最长前缀匹配原则下，这两条合起来正好覆盖全网 IPv4 地址，且优先级永远压过物理网卡原本的 <code>/0</code> 默认网关。</li><li><strong>截获并重组 IP 数据包</strong>：现在不管你是 Chrome、终端 <code>curl</code>、Steam 还是某款不讲武德的桌面端，只要想往外发包，内核查完路由表就会把原始 IP 包直接丢进 TUN 虚拟网卡。代理内核从 TUN 读出这些零散的 IP 包，用用户态协议栈（常见有 <code>gVisor</code>、<code>system</code>、<code>mixed</code> 三种模式）把它们还原成一条条完整的 TCP 流或 UDP 会话，再按你的规则分流。</li><li><strong>防止死循环（路由回环）</strong>：把所有流量都骗进 TUN 之后，代理内核自己往梯子入口服务器发加密数据时，如果也走 TUN，那就自己套自己无限死循环了。所以客户端必须把<strong>出口流量绑定到物理网卡</strong>（比如 Linux 下打 <code>fwmark</code> / <code>routing-mark</code>，Windows/macOS 绑定特定网卡接口或把梯子入口 IP 设为走原物理网关的直连明细路由）。</li></ol>
+<p>经过这一套操作，<strong>哪怕某个软件的代码里根本没写过“代理”两个字，它也完全感知不到自己正在翻墙</strong>——它以为自己是在正经八百地通过系统网卡上网，其实数据包在离开电脑之前已经被虚拟网卡兜走分流了。</p>
+<h3 id="sec-5">避不开的核心概念：为什么开 TUN 几乎都要配 Fake-IP</h3>
+<p>用过 Clash 或 Sing-box 的人都见过 DNS 设置里有两个选项：<code>fake-ip</code> 和 <code>redir-host</code>。很多人不懂区别，结果一开 TUN 就觉得网页打开前总要顿半秒，或者部分内网软件直接失灵。</p>
+<ul><li><strong>Redir-Host（真实 IP 模式）</strong>：软件访问 <code>www.google.com</code> 时，必须先等本地 DNS 解析出一个真实的海外 IP（哪怕是梯子节点帮你代解析返回的），系统才带着这个目标 IP 进 TUN；代理内核拿到 IP 后再反查域名或按 IP 规则决定走哪条线。多了一轮真实 DNS 往返，而且如果本地先拿到了被污染的虚假 IP，后续判断容易乱套。</li><li><strong>Fake-IP（假 IP 映射模式）</strong>：只要软件发起 DNS 查询，TUN 接管到的 DNS 模块<strong>瞬间</strong>吐回一个保留网段里的假 IP（通常是 <code>198.18.0.0/16</code>，RFC 2544 专为基准测试保留的地址，公网不可能占用），同时内核在内存里记一张表：<code>198.18.0.15 = www.google.com</code>。软件拿着这个假 IP 直接发起连接进 TUN，代理内核查表就知道你要连的是 Google，直接按域名规则匹配并把域名交给远端落地机去解析。</li></ul>
+<p><strong>实战结论很明确：开 TUN 模式默认优先选 <code>fake-ip</code>。</strong> 它不仅省掉一次跨境 DNS 延迟，更重要的是彻底把“域名”保留到了代理匹配这一步，避免了本地 DNS 污染和 CDN 调度跑偏（国内域名如果走 <code>DIRECT</code>，内核也会同步做真实本地解析再直连，不会拿假 IP 去连阿里腾讯）。</p>
+<p>唯一要小心的，是少数<strong>自己校验真实 IP 归属、或者把 IP 硬编码进状态同步的软件</strong>——比如某些企业内网 VPN 登录器、部分网游反作弊模块、极少数 P2P 下载或局域网投屏发现协议。碰到它们拿 <code>198.18.x.x</code> 犯傻时，不需要退回 Redir-Host，只需要把对应域名加进配置文件的 <code>fake-ip-filter</code> 白名单里，让这几个特定域名返回真实 IP 就搞定了。</p>
+<hr>
+<h2 id="sec-6">四、什么时候该开 TUN，什么时候不该开？</h2>
+<p>理解了底层机制，开关的边界就非常清晰了。我自己主力机（一台 MacBook Pro 加一台 Windows 台式机）在过去几年里的真实习惯是：<strong>平时 80% 时间只开系统代理，只有明确碰到下面这 6 类场景时才切到 TUN。</strong></p>
+<h3 id="sec-7">必须开 TUN 的 6 个高频场景</h3>
+<ol><li><strong>写代码、跑终端脚本、拉包，又懒得给十几个工具挨个配代理</strong>：比如同时用 <code>git</code>、<code>npm</code>、<code>pip</code>、<code>uv</code>、<code>brew</code>、<code>cargo</code>、<code>huggingface-cli</code>、<code>docker pull</code>，一个个改配置文件或者折腾环境变量太碎了，写完一轮直接开 TUN，全部顺畅拉取。</li><li><strong>桌面端 AI 工具抽风或直连报错</strong>：像 Cursor 终端代理、Claude Desktop、GitHub Copilot 某些插件版本、Raycast AI 扩展，经常出现浏览器能登 ChatGPT 但桌面端一直转圈或报 TLS 握手失败。开 TUN 是最快的一招。</li><li><strong>需要完整 UDP 支持的场景</strong>：典型如 Discord 语音通话掉线、Telegram 语音/视频通话打不通、海外联机游戏（APEX、Valorant、CS2 外服、Switch/主机共享 PC 代理），系统 HTTP 代理根本传不过去 UDP 流量，非 TUN 不可。</li><li><strong>Windows UWP 应用与微软商店</strong>：Microsoft Store、Xbox App、Windows Terminal 商店安装、OneDrive 部分组件在 Windows 沙盒机制下会隔绝本地环回 <code>127.0.0.1</code> 代理，开了系统代理也转圈，开 TUN 直接通。</li><li><strong>WSL2 / 虚拟机 / 本地容器</strong>：Windows 下的 WSL2 处于独立虚拟子网（NAT 模式下尤其明显），连宿主机的 <code>127.0.0.1</code> 代理需要改网关 IP 和开放局域网允许连接；开 TUN 配合现代内核路由，通常比手动改 <code>WSL</code> 环境变量省心得多。</li><li><strong>某些完全没有代理设置入口的奇葩软件</strong>：比如部分设计软件登录校验、海外股票看盘客户端、Notion/Figma 早期桌面版登录跳转回调等。</li></ol>
+<h3 id="sec-8">千万别盲目常驻 TUN 的 4 种情况</h3>
+<ol><li><strong>正在连公司 VPN / Tailscale / ZeroTier / WireGuard</strong>：两张虚拟网卡都想抢系统的默认路由表和 DNS，轻则内网代码库失联，重则整台电脑彻底上不了网。如果公司 VPN 和梯子必须同时用，建议只给浏览器/特定终端开系统代理或环境变量，把网卡路由权留给公司 VPN。</li><li><strong>用笔记本外勤、对续航和休眠稳定性敏感</strong>：TUN 模式下本机所有进程（包括后台云盘同步、系统遥测、自动更新、P2P 组件）的流量都要经过代理内核解包再封装，CPU 占用比纯系统代理高一截；更重要的是，Windows 现代待机和 macOS 合盖休眠唤醒时，虚拟网卡和系统 DNS 缓存偶尔会抢跑导致“Wi-Fi 满格但网页打不开”，得重开一次客户端才恢复。</li><li><strong>局域网频繁传大文件、挂载 NAS 或投屏</strong>：虽然合规的路由和 <code>192.168.0.0/16</code> 绕过能放行局域网流量，但部分设备发现协议（mDNS、SSDP、DLNA）依赖局域网组播，开启 TUN 且规则没细调时，偶尔会让投屏搜不到电视、AirDrop 变慢或打印机掉线。</li><li><strong>用的梯子客户端不支持细致分流</strong>：有些梯子的极简官方客户端点一下“增强模式/全局虚拟网卡”就直接全流量一股脑往节点灌，连国内网盘下载和腾讯视频 4K 都在消耗你的专线流量。这种情况下常驻 TUN，一个晚上就能把 100GB 月套餐烧穿。</li></ol>
+<hr>
+<h2 id="sec-9">五、主流客户端怎么正确开启 TUN（附实操避坑）</h2>
+<p>不同客户端对 TUN 的叫法和前置条件不一样，很多新人点了一下开关发现灰掉或者报错，其实卡在权限和服务组件上。下面按目前最主流的四类客户端拆开讲：</p>
+<h3 id="sec-10">1. Clash Verge Rev（Windows / macOS / Linux）</h3>
+<p>在桌面端用第三方订阅最省心的就是 <a href="/clients/clash-verge-rev/">Clash Verge Rev</a>（基于 Mihomo 内核）。开启 TUN 有一个绝对不能跳过的步骤——<strong>先装服务模式，再开 TUN</strong>：</p>
+<ul><li><strong>Windows 端</strong>：</li></ul>
+<ol><li>进入左侧「设置」→ 找到「Clash 设置」里的 <strong>服务模式（Service Mode）</strong>，点击右侧小盾牌图标安装服务（弹窗选“是”给予管理员权限，看到状态变成绿点 <code>Active</code>）。<strong>不要用“以管理员身份每次右键启动软件”替代服务模式</strong>——开机自启会被 Windows UAC 拦掉。</li><li>回到「设置」，打开 <strong>虚拟网卡模式（Tun Mode）</strong> 开关即可。</li><li>点开 Tun 模式右侧的小齿轮，确认<strong>堆栈（Stack）</strong>设为 <code>Mixed</code> 或 <code>System</code>（老版本 Windows 遇到蓝屏或兼容问题切 <code>gVisor</code>；追求极限吞吐且系统较新优先 <code>Mixed</code>），确认开启 <strong>严格路由（Strict Route）</strong> 和 <strong>自动设置系统 DNS（Auto Set System DNS）</strong>。</li></ol>
+<ul><li><strong>macOS 端</strong>：</li></ul>
+<ol><li>同样在「设置」里点击开启 <strong>Tun 模式</strong>，第一次会弹窗要求授权并输入 macOS 开机密码（或者配置内置的授权核心）。</li><li>确认打开了系统 DNS 接管。如果开了以后发现 Safari 偶尔抽风，检查系统“网络 → Wi-Fi → 详细信息 → DNS”里是不是被写成了 <code>198.18.0.2</code> 或客户端接管地址；关掉 TUN 后务必确认这个 DNS 会自动还原成路由器下发的默认地址。</li></ol>
+<h3 id="sec-11">2. v2rayN（Windows 7.x+ / macOS）</h3>
+<p><a href="/clients/v2rayn/">v2rayN</a> 在升级到较新版本并支持多核心（Sing-box / Mihomo / Xray）后，主界面底部直接把 <strong>Enable Tun（开启 Tun）</strong> 做成了显眼开关：</p>
+<ul><li>开启前先确认软件本身是以<strong>管理员权限</strong>运行的（v2rayN 内置了 Tun 自动提权重启机制，点击 <code>Enable Tun</code> 时如果当前是普通用户权限，软件会提示重启并弹窗提权）。</li><li><strong>容易踩的坑</strong>：v2rayN 开启 Tun 时，底层往往是拉起 <code>sing-box</code> 核心来接管虚拟网卡。如果你的节点是梯子订阅里的普通 VLESS/SS，这没问题；但<strong>“系统代理”和“Tun 模式”不要同时乱切混乱</strong>——在 v2rayN 里开 Tun 时，一般建议把“系统代理”设置为“清除系统代理（Clear system proxy）”，只留 Tun 单独接管全局，避免浏览器走一次 HTTP 代理入口又绕一圈或者产生双层统计误差（当然有些版本默认允许两者共存，但如果发现 Chrome 报错、其他软件正常，第一反应就是把系统代理先关掉只留 Tun）。</li></ul>
+<h3 id="sec-12">3. Sing-box 原生客户端（Windows / macOS / iOS / Android）</h3>
+<p>手机端和追求极简高并发的用户越来越多用 <a href="/clients/sing-box/">Sing-box</a> 官方端或 GUI 衍生端：</p>
+<ul><li>iOS / Android 端<strong>没有传统桌面端那种“系统代理”概念</strong>——你在 iPhone 上点开 <a href="/clients/shadowrocket/">Shadowrocket</a> 或 <a href="/clients/stash/">Stash</a>，系统顶部状态栏一定会亮起一个 <strong>VPN</strong> 小图标。从技术架构来说，<strong>移动端所有代理 App 走的都是操作系统提供的 <code>NEPacketTunnelProvider</code>（iOS）或 <code>VpnService</code>（Android），本质上就是标准的 TUN 虚拟网卡模式</strong>。这也是为什么手机上很少听说“微信走了、另一个 App 死活不走”——因为移动端的 TUN 早就把整台手机的三层流量全收编了。</li><li>桌面端原生 <code>sing-box</code> 配置文件里，需要显式声明 <code>inbounds</code> 中的 <code>tun</code> 入站并配合 <code>route</code> 里的 <code>hijack-dns</code> 规则（2025 年后的 sing-box 1.11+ 版本废弃了老的 <code>inbound</code> 字段分流写法，改用 <code>route.rules</code> 里的 <code>action: hijack-dns</code> 和 <code>sniff</code> 动作）。如果你不是自己手搓 JSON 配置，直接拿梯子的一键订阅导入支持新版内核的 GUI 客户端即可，别拿网上两年前的旧模板直接套，会直接报错启动失败。</li></ul>
+<h3 id="sec-13">4. 梯子自研客户端（以光年梯、快狸、速界、边缘节点为例）</h3>
+<p>很多不想折腾规则文件的新手，会直接下载梯子官网的自研桌面客户端（比如<a href="/reviews/guangnianti/">光年梯</a>、<a href="/reviews/kuaili/">快狸</a>、<a href="/reviews/sujie/">速界</a>都提供了自研端，而<a href="/reviews/edgenova/">边缘节点</a>则强制只允许使用官方客户端）。</p>
+<p>这些自研客户端里，“系统代理”通常叫<strong>智能模式 / 规则模式 / 常规代理</strong>，而“TUN 模式”经常被起名为<strong>增强模式 / 全局虚拟网卡 / TUN 接管 / 游戏模式</strong>。开启时同样会触发 Windows UAC 提权弹窗或 macOS 密码确认框。</p>
+<p>这里提前打个预防针：自研客户端的 TUN 开关虽然一键就能点亮，但<strong>可定制程度远不如 Clash Verge Rev 或 Sing-box</strong>。多数自研端不开放自己手写 <code>PROCESS-NAME</code> 分流规则，甚至有的连自定义 <code>fake-ip-filter</code> 入口都没给。所以如果你是重度开发者或游戏玩家，既想稳又想精细控制每个软件走哪条线，选梯子时一定要确认它是否同时给 <strong>Clash / Sing-box / Shadowrocket 通用订阅</strong>（这也是为什么前面三家光年梯、极连云、快狸在综合体验上明显拉开差距的原因之一——它们都支持通用第三方订阅导入，不被单个端锁死）。</p>
+<hr>
+<h2 id="sec-14">六、TUN 带来的一个额外好处：按程序分流</h2>
+<p>很多人最初开 TUN 只是为了“让终端或桌面软件走上代理”，但用顺手后真正离不开的原因是另一个能力：<strong>按进程名（<code>PROCESS-NAME</code>）精确分流</strong>。</p>
+<p>系统代理做不到这一点：所有软件都把请求发往本机 <code>127.0.0.1:7897</code> 端口，代理内核在端口后只能看到来源 IP 是环回地址，分不清请求来自 Chrome、微信还是迅雷。而在 TUN 模式下，内核在三层虚拟网卡截获 IP 包时能直接向系统查询发起该 Socket 的进程 PID、进程名甚至完整路径（<code>PROCESS-PATH</code>），从而实现细颗粒控制：</p>
+<ul><li><strong>防止大流量工具偷跑专线</strong>：把百度网盘、迅雷、Steam 下载进程锁死在 <code>DIRECT</code>，哪怕误切全局也不至于一晚上烧光月包。</li><li><strong>给不同软件指定专属节点</strong>：让 <code>Cursor.exe</code>、<code>claude</code> 走低风控 AI 组，同时让 <code>chrome.exe</code> 走流媒体组，互不干扰。</li></ul>
+<p>以下这段 Clash Mihomo（如 Clash Verge Rev）覆写规则可直接插入顶部使用：</p>
+<pre><code class="lang-yaml"># 在 Mihomo 规则最顶部插入（RULE-SET 或 MATCH 之前）
+rules:
+  # 1. 国产聊天、网盘与游戏下载器强制直连，省流量也防延迟飙升
+  - PROCESS-NAME,WeChat.exe,DIRECT
+  - PROCESS-NAME,Weixin,DIRECT
+  - PROCESS-NAME,QQ.exe,DIRECT
+  - PROCESS-NAME,baidunetdisk.exe,DIRECT
+  - PROCESS-NAME,steamwebhelper.exe,DIRECT
+  # Steam 下载流量经常走这个进程或特定端口，放直连避免一夜烧干月包
+  - PROCESS-NAME,steam.exe,DIRECT
+
+  # 2. 开发工具与 AI 桌面端强制分流到低风控的 AI 策略组
+  - PROCESS-NAME,Cursor.exe,AI专用组
+  - PROCESS-NAME,Cursor,AI专用组
+  - PROCESS-NAME,Claude.exe,AI专用组
+  - PROCESS-NAME,Claude,AI专用组
+  - PROCESS-NAME,git-remote-https.exe,Proxy
+  - PROCESS-NAME,ssh.exe,Proxy</code></pre>
+<p>如果你用的是 <code>sing-box</code> 1.11+ 内核，逻辑完全一样，只是语法变成 JSON 路由规则里的 <code>process_name</code> 字段：</p>
+<pre><code class="lang-json">{
+  &quot;route&quot;: {
+    &quot;rules&quot;: [
+      {
+        &quot;process_name&quot;: [&quot;WeChat.exe&quot;, &quot;Weixin&quot;, &quot;baidunetdisk.exe&quot;],
+        &quot;action&quot;: &quot;route&quot;,
+        &quot;outbound&quot;: &quot;direct&quot;
+      },
+      {
+        &quot;process_name&quot;: [&quot;Cursor.exe&quot;, &quot;Cursor&quot;, &quot;Claude.exe&quot;, &quot;Claude&quot;],
+        &quot;action&quot;: &quot;route&quot;,
+        &quot;outbound&quot;: &quot;ai-select&quot;
+      }
+    ]
+  }
+}</code></pre>
+<p>有一点需要留意：<strong>macOS 下的进程名区分大小写</strong>，而且很多应用真实发出网络请求的是嵌套在 <code>.app/Contents/Frameworks/</code> 里的 Helper 子进程（比如 <code>Cursor Helper (Plugin)</code> 或 <code>Google Chrome Helper</code>）。不确定名字时，打开客户端的「连接（Connections）」监控面板，一边操作那个软件一边看实时日志里的 <code>Process</code> 列，抄里面的原名最稳，别靠猜。</p>
+<hr>
+<h2 id="sec-15">七、TUN 模式下浏览器和 QUIC 的隐形暗坑</h2>
+<p>开过 TUN 之后，有人会碰到怪现象：之前用系统代理看 YouTube 秒加载，一开 TUN 网页反而卡顿转圈，日志里疯狂刷出 <code>UDP 443</code> 连接。头号元凶就是浏览器默认启用的 <strong>QUIC（HTTP/3）</strong>。</p>
+<p>系统代理时期，浏览器把请求交给 <code>127.0.0.1</code> 的 HTTP 端口，会自觉退回基于 TCP 的 HTTP/2；切到 TUN 后，浏览器以为自己直连物理网卡，就会向 Google、YouTube、Cloudflare 狂发 <code>UDP 443</code> 探测包：</p>
+<ol><li><strong>中转与节点对高并发 UDP 不友好</strong>：部分专线对大流量 UDP 做 QoS 限速，晚高峰抖动时 QUIC 拥塞表现常不如深度调优的 TCP 稳定。</li><li><strong>UDP NAT 表易撑爆低配设备</strong>：单网页并发几十条 UDP 流在 <code>gVisor</code> 用户态协议栈里非常吃 CPU，容易拖慢整机并发请求。</li><li><strong>浏览器自带“安全 DNS（DoH）”绕过 Fake-IP</strong>：Chrome/Edge 默认开启安全 DNS 时会直连外部 DoH 服务器，拿不到 TUN 返回的 <code>198.18.x.x</code> 假 IP，导致域名分流失效甚至 DNS 泄漏。</li></ol>
+<p><strong>两步即可无痛解决，不用关掉 TUN：</strong></p>
+<ul><li><strong>第一步，在规则最顶部拦截 <code>UDP 443</code> 逼浏览器回退到 HTTP/2（注意别封全部 UDP，以免弄挂语音和游戏）</strong>：</li></ul>
+<pre><code class="lang-yaml">  - AND,((NETWORK,UDP),(DST-PORT,443)),REJECT</code></pre>
+<p>浏览器探测被拒后会在几毫秒内无感降级到 HTTPS TCP；也可直接在 <code>chrome://flags/#enable-quic</code>（Edge 为 <code>edge://flags/#enable-quic</code>）手动设为 <code>Disabled</code>。</p>
+<ul><li><strong>第二步，关掉浏览器的“安全 DNS”</strong>：进 Chrome「设置 → 隐私和安全 → 安全 → 使用安全 DNS」直接关闭，让 DNS 解析老实交给 TUN Fake-IP 接管。</li></ul>
+<hr>
+<h2 id="sec-16">八、不想开 TUN：终端与开发工具用环境变量怎么配</h2>
+<p>绝大多数写代码的同学，开 TUN 的唯一理由就是“终端里 <code>git</code>、<code>npm</code>、<code>pip</code>、<code>curl</code> 连不上 GitHub 或 PyPI”。其实如果只是为了这几个命令行工具，完全没必要为了几条命令去拉起整套虚拟网卡——<strong>直接给当前终端注入环境变量，零权限、零网卡冲突、随用随关</strong>。</p>
+<p>先确认你客户端的系统代理端口（比如 Clash Verge Rev 默认常见 <code>7897</code>，老版本 Clash 是 <code>7890</code>，v2rayN 默认 HTTP 端口常为 <code>10809</code>、SOCKS5 为 <code>10808</code>，以你界面显示的混合端口为准）。</p>
+<h3 id="sec-17">1. 各大终端快速启用与关闭命令</h3>
+<p><strong>macOS / Linux（Zsh / Bash）临时生效（关掉终端窗口即失效）：</strong></p>
+<pre><code class="lang-bash">export http_proxy=&quot;http://127.0.0.1:7897&quot;
+export https_proxy=&quot;http://127.0.0.1:7897&quot;
+export all_proxy=&quot;socks5://127.0.0.1:7897&quot;
+export no_proxy=&quot;localhost,127.0.0.1,::1,10.0.0.0/8,172.16.0.0/12,192.168.0.0/16,.local&quot;</code></pre>
+<p>如果你习惯随手开关，建议在 <code>~/.zshrc</code> 或 <code>~/.bashrc</code> 里写两个极短的别名函数：</p>
+<pre><code class="lang-bash">proxy_on() {
+  export http_proxy=&quot;http://127.0.0.1:7897&quot;
+  export https_proxy=&quot;http://127.0.0.1:7897&quot;
+  export all_proxy=&quot;socks5://127.0.0.1:7897&quot;
+  export HTTP_PROXY=&quot;$http_proxy&quot; HTTPS_PROXY=&quot;$https_proxy&quot; ALL_PROXY=&quot;$all_proxy&quot;
+  export no_proxy=&quot;localhost,127.0.0.1,::1,192.168.0.0/16,10.0.0.0/8&quot;
+  echo &quot;终端代理已开启 (7897)&quot;
+}
+
+proxy_off() {
+  unset http_proxy https_proxy all_proxy HTTP_PROXY HTTPS_PROXY ALL_PROXY no_proxy
+  echo &quot;终端代理已关闭&quot;
+}</code></pre>
+<blockquote><p>细节提醒：有的老旧 Python 库或 Go 工具只认大写 <code>HTTP_PROXY</code> / <code>HTTPS_PROXY</code>，有的只认小写 <code>http_proxy</code>，像上面这样大小写成对写入最保险。另外，不要把这些环境变量永久裸写死在全局里——万一哪天你把代理客户端关了，所有 <code>curl</code>、<code>brew</code> 会直接报错连不上网。</p></blockquote>
+<p><strong>Windows PowerShell 临时生效：</strong></p>
+<pre><code class="lang-powershell">$env:http_proxy=&quot;http://127.0.0.1:7897&quot;
+$env:https_proxy=&quot;http://127.0.0.1:7897&quot;
+$env:all_proxy=&quot;socks5://127.0.0.1:7897&quot;
+$env:no_proxy=&quot;localhost,127.0.0.1,192.168.0.0/16&quot;</code></pre>
+<p>用完在同一个窗口清掉：</p>
+<pre><code class="lang-powershell">Remove-Item Env:http_proxy, Env:https_proxy, Env:all_proxy, Env:no_proxy -ErrorAction SilentlyContinue</code></pre>
+<p><strong>Windows 传统 CMD：</strong></p>
+<pre><code class="lang-cmd">set http_proxy=http://127.0.0.1:7897
+set https_proxy=http://127.0.0.1:7897</code></pre>
+<h3 id="sec-18">2. 常见开发工具的独立代理补丁（不认环境变量时用）</h3>
+<p>有些工具脾气倔，即使配了终端环境变量也不认，或者 SSH 协议压根不看 <code>http_proxy</code>：</p>
+<ul><li><strong>Git HTTPS 仓库</strong>：</li></ul>
+<pre><code class="lang-bash">  git config --global http.https://github.com.proxy http://127.0.0.1:7897</code></pre>
+<p>注意这里只针对 <code>github.com</code> 生效，不影响你公司内网的 GitLab，非常干净。</p>
+<ul><li><strong>Git SSH（<code>git@github.com:...</code>）</strong>：</li></ul>
+<p>SSH 默认走 TCP 22 端口，既不认系统代理也不认 <code>http_proxy</code>。如果公司网络封了 22 端口或直连丢包，编辑 <code>~/.ssh/config</code>，通过代理通道转发（macOS/Linux 用 <code>nc</code>，Windows Git Bash 自带 <code>connect.exe</code>）： ``<code>text # macOS / Linux 示例 Host github.com Hostname ssh.github.com Port 443 User git ProxyCommand nc -X 5 -x 127.0.0.1:7897 %h %p </code>`<code> Windows 下把最后一行换成 </code>ProxyCommand connect -S 127.0.0.1:7897 %h %p<code>（走 HTTP 代理端口则是 </code>-H`）。</p>
+<ul><li><strong>npm / pnpm / yarn / pip / uv</strong>：</li></ul>
+<p>主流现代包管理器（如 <code>pip</code>、<code>uv</code>、<code>npm</code>）在终端里只要挂了 <code>https_proxy</code> 都能直接生效。如果遇到极个别旧版环境抽风，可以单独给 <code>npm</code> 设一条 <code>npm config set proxy http://127.0.0.1:7897</code>（不用了记得 <code>npm config delete proxy</code>）。</p>
+<ul><li><strong>Docker Desktop / Docker Daemon</strong>：</li></ul>
+<p>Docker 拉镜像的动作是后台守护进程（Daemon）发起的，它不继承你当前终端敲的 <code>export</code>！如果不想开 TUN，Windows/macOS 上的 Docker Desktop 可以直接进「Settings → Resources → Proxies」，把 Manual proxy configuration 打开，填上 <code>http://127.0.0.1:7897</code>（Linux 原生 Dockerd 则需在 <code>/etc/systemd/system/docker.service.d/http-proxy.conf</code> 里写入环境变量并重载 daemon）。</p>
+<hr>
+<h2 id="sec-19">九、开启 TUN 的常见问题，以及排错时的标准判断顺序</h2>
+<p>一开 TUN 就彻底断网，或者某个软件越折腾越慢，先别急着重装客户端或退订梯子。按照下面这<strong>六个步骤从外到内逐层剥洋葱</strong>，95% 的 TUN 故障都能在三分钟内定位到准确根因。</p>
+<h3 id="sec-20">遇到问题时，按这个顺序判断</h3>
+<ol><li><strong>第一步：先关掉 TUN，只用系统代理测节点本身通不通</strong></li></ol>
+<p>很多人开着 TUN 打不开网页，其实是梯子节点过期、欠费、或者本地宽带暂时抽风。把 TUN 关掉，切回系统代理打开浏览器测一次 <code>google.com</code>。如果系统代理都打不开，问题出在订阅/节点/账号上，别在 TUN 配置里瞎改。</p>
+<ol><li><strong>第二步：查权限和虚拟网卡是否真的拉起来了</strong></li></ol>
+<p>Windows 打开 <code>cmd</code> 敲 <code>ipconfig</code>，macOS 敲 <code>ifconfig</code>，看列表里有没有出现 <code>Meta</code>、<code>sing-tun</code> 或带 <code>198.18.0.1</code> 的 <code>utun</code> 网卡。如果根本没看到虚拟网卡，说明服务模式没装好或权限被安全软件拦截了——去 Clash Verge Rev 重新安装服务模式，或者用管理员权限重启 v2rayN。</p>
+<ol><li><strong>第三步：查 DNS 和 Fake-IP 是否正常工作</strong></li></ol>
+<p>在终端敲一句 <code>nslookup www.google.com</code> 或 <code>ping www.google.com</code>（只看解析出来的 IP，不用等 ping 通）：</p>
+<ul><li>如果返回的是 <code>198.18.x.x</code>，说明 TUN 的 DNS 劫持和 Fake-IP 正常生效，问题多半出在后续节点路由或规则分流上；</li><li>如果返回的是国内运营商劫持 IP、或者直接提示 <code>DNS request timed out</code>，说明虚拟网卡没接管到 DNS（检查是否打开了客户端的“自动设置系统 DNS”，以及电脑网卡属性里是不是被手工写死了某个连不上的 DNS）。</li></ul>
+<ol><li><strong>第四步：查路由表有没有被双 VPN 抢走默认网关</strong></li></ol>
+<p>终端敲 <code>route print -4</code>（Windows）或 <code>netstat -rn</code>（macOS）。重点看目标为 <code>0.0.0.0</code>、<code>0.0.0.0/1</code> 和 <code>128.0.0.0/1</code> 的记录有几条、跃点数（Metric）谁更小。如果你电脑上同时开着公司 OpenVPN、WireGuard、Tailscale、UU 加速器或者某款国内安全软件的虚拟网卡，它们会疯狂互抢 <code>0.0.0.0/1</code> 网关。<strong>遇到这种情况，立即停掉其中一个虚拟网卡，改用环境变量或系统代理协同。</strong></p>
+<ol><li><strong>第五步：查客户端连接日志（Connections），确认命中的规则和协议</strong></li></ol>
+<p>打开客户端的实时连接监控窗口，复现一遍打不开的软件动作，盯紧新增的那几条连接：</p>
+<ul><li>根本没在列表里出现任何新记录 → 流量压根没进 TUN（常见于公司 VPN 抢了路由、WSL2 NAT 隔离、或软件走了本地网卡直连）；</li><li>记录出现了但标着 <code>REJECT</code> → 被某条规则拦截了（常见于前面提到的屏蔽了不该屏蔽的 UDP 端口或广告规则误杀）；</li><li>记录标着 <code>PROXY</code> 但一直处于 <code>Active</code> 没下行字节 → 落地节点屏蔽了该目标、UDP 转发没开、或者目标程序校验了 TLS 指纹/真实 IP（把目标域名加进 <code>fake-ip-filter</code> 试试）。</li></ul>
+<ol><li><strong>第六步：最后再查目标软件自身的“反代理”特性</strong></li></ol>
+<p>极少数银行网银插件、反作弊游戏、企业客户端会主动检测本机是否存在虚拟网卡或强制校验系统根证书、或者自己在代码里硬编码了 DNS IP（不走系统 DNS），碰到这类硬茬，老老实实通过路由绕过或 <code>PROCESS-NAME</code> 让它直连，别硬刚。</p>
+<h3 id="sec-21">几个高频具体故障的速查解法</h3>
+<ul><li><strong>Windows 电脑合盖睡眠唤醒后断网</strong>：原因是唤醒瞬间物理网卡重连把路由表刷新了，客户端旧的 TUN 句柄和 DNS 缓存却僵死在那里。临时解决是在客户端把 TUN 关掉再重新打开；治本办法是在日常非必要时改回系统代理，或者在 Clash Verge Rev 里确认使用 <code>Service Mode</code>（服务模式比单纯以管理员身份运行抗休眠能力强不少）。</li><li><strong>开启 TUN 后 WSL2 彻底没网</strong>：Windows 11 22H2+ 用户最简单的方法，是在用户目录 <code>C:\Users\你的用户名\.wslconfig</code> 里加上：</li></ul>
+<pre><code class="lang-ini">  [wsl2]
+  networkingMode=mirrored
+  dnsTunneling=true
+  autoProxy=true</code></pre>
+<p>保存后在 PowerShell 执行 <code>wsl --shutdown</code> 重启子系统。启用 <code>mirrored</code> 镜像网络模式后，WSL2 和宿主机共享网络栈，TUN 和系统代理都能直接无缝透传进 Ubuntu 子系统，比过去改来改去写防火墙规则省事得多。</p>
+<ul><li><strong>开 TUN 后国内网站变慢、局域网打印机或 NAS 失联</strong>：检查客户端 TUN 设置里的 <code>inet4-route-exclude-address</code> / 绕过网段是否包含完整内网段（<code>10.0.0.0/8</code>、<code>172.16.0.0/12</code>、<code>192.168.0.0/16</code>、<code>169.254.0.0/16</code>），并且核对规则列表里 <code>GEOIP,LAN,DIRECT</code>、<code>GEOIP,CN,DIRECT</code> 是否排在 <code>MATCH</code> 之前。</li></ul>
+<hr>
+<h2 id="sec-22">十、为什么跑 TUN 更挑梯子？2026 年 6 家精选专线实测与选型算账</h2>
+<p>只用系统代理刷几个网页，哪怕梯子偶尔抖一下、节点只有十几毫秒延迟波动，你可能刷完页面根本没察觉。可一旦开了 TUN，状况就完全不同了：</p>
+<p>首先，<strong>TUN 会把大量后台请求、TCP 长连接、UDP 语音、终端拉包一起塞进隧道</strong>——如果梯子用的是公网普通中转甚至直连垃圾线，晚高峰一上强度，UDP 丢包和 TCP 拥塞会直接拖垮整台电脑的所有网络；其次，<strong>能不能拿到标准 Clash / Sing-box / Shadowrocket 通用订阅，直接决定了你能不能写 <code>PROCESS-NAME</code> 进程分流、能不能配置 <code>AND,((NETWORK,UDP),(DST-PORT,443)),REJECT</code> 防 QUIC 拥堵</strong>；最后，家里或工作室多台机器开 TUN、甚至路由器挂透明代理，还要盯紧<strong>设备数限制和流量单价</strong>。</p>
+<p>结合 2026 年全站实测，严格按 <strong>1 到 6 名</strong> 拆解这 精选专线梯子在 TUN 与日常使用下的真实表现、账本与适用边界（<strong>全站仅推荐本期精选品牌，下文所有价格均先标官网打折前原价，再算叠加优惠码后的实付成本</strong>）：</p>
+<h3 id="sec-23">精选专线梯子 TUN 适配与套餐速览</h3>
+<div class="table-wrap"><table><thead><tr><th>排名</th><th>梯子名称</th><th>线路与协议</th><th>通用订阅 / 自研客户端</th><th>最低入门与甜点原价</th><th>优惠码</th><th>核心短板（直说）</th></tr></thead><tbody><tr><td><strong>1</strong></td><td><strong>光年梯</strong></td><td>IEPL 专线 · VLESS</td><td>自研端 + Clash / 小火箭 / v2rayN / Sing-box</td><td>¥89/年（50GB/月）&lt;br&gt;¥18/月（120GB/月）</td><td><code>GNT80</code>（8 折）</td><td>无不限时按量包</td></tr><tr><td><strong>2</strong></td><td><strong>极连云</strong></td><td>IPLC 专线 · 不限设备</td><td>仅第三方通用客户端（Clash / 小火箭 / v2rayN 等）</td><td>¥96/年（60GB/月）&lt;br&gt;¥18/月（100GB/月）&lt;br&gt;¥399 一次性 600GB 不限时</td><td><code>JLY888</code></td><td>18 元档比光年梯少 20GB，无自研傻瓜端</td></tr><tr><td><strong>3</strong></td><td><strong>快狸</strong></td><td>IEPL 专线 · VLESS</td><td>自研端 + Clash / 小火箭</td><td>¥15/月（50GB/月）&lt;br&gt;甜点 ¥35/月（250GB/月）</td><td><code>kl888</code></td><td>缺百元内年付小包、无不限时，高流量档单价贵</td></tr><tr><td><strong>4</strong></td><td><strong>速界</strong></td><td>IEPL 专线 · VLESS（主打 AI）</td><td>自研端 + Clash / 小火箭</td><td>¥15/月（50GB/月）&lt;br&gt;¥25/月（130GB/月）</td><td><code>sujie888</code></td><td>同流量段单价偏贵（260GB 要 ¥50），流媒体非强项</td></tr><tr><td><strong>5</strong></td><td><strong>边缘节点</strong></td><td>全线 1 倍率 IEPL · VLESS</td><td><strong>仅官方客户端</strong>（不支持 Clash / 小火箭）</td><td>¥25/月（100GB/月）</td><td><code>xk808</code></td><td>入门单价最高（¥0.25/GB），不支持第三方调 TUN 规则</td></tr><tr><td><strong>6</strong></td><td><strong>可信云</strong></td><td>IEPL 专线 · VLESS</td><td><strong>仅第三方通用订阅</strong>（Clash / 小火箭等）</td><td>¥15/月（60GB/月）&lt;br&gt;¥25/月（150GB/月）</td><td><code>kxy80</code>（8 折）</td><td>无自研端、不对 AI/流媒体做统一解锁保证、设备数未写明</td></tr></tbody></table></div>
+<hr>
+<h3 id="sec-24">1. 第 1 名：光年梯（GuangNianTi）—— 通用订阅 + 自研端双全，综合性价比天花板</h3>
+<ul><li><strong>站内入口</strong>：<a href="/go/guangnianti/" rel="nofollow sponsored noopener" target="_blank">前往光年梯官网</a> ｜ <a href="/reviews/guangnianti/">光年梯深度测评</a></li><li><strong>专属优惠码</strong>：<code>GNT80</code>（8 折档优惠码）</li><li><strong>线路与客户端</strong>：IEPL 专线 · VLESS · 同时提供自研一键客户端，以及 Clash / Shadowrocket / v2rayN / Sing-box 通用订阅</li></ul>
+<p>从 TUN 折腾者的视角看，<a href="/reviews/guangnianti/">光年梯</a> 最舒服的地方在于“退可守、进可攻”。平时给家人或刚入行不想看配置文件的同事用，直接装它的自研客户端点开就行；自己主力开发机要跑 Clash Verge Rev 或 Sing-box、写精细的 <code>PROCESS-NAME</code> 规则、关掉 QUIC UDP 443，直接复制通用订阅链接就能跑满 IEPL 专线，不会被任何单一客户端绑架。</p>
+<p><strong>把账算到底：</strong></p>
+<ul><li><strong>限时年付小包（轻量用户/备用首选）</strong>：原价 <strong>¥89/年</strong>（每月 50GB 流量，折合 ¥7.4/月），叠加 8 折码 <code>GNT80</code> 后一年实付只要 <strong>¥71.2</strong>，摊下来每月不到 6 块钱。如果你平时主要用系统代理查资料、偶尔开 TUN 跑跑终端、不怎么在电脑上死磕 4K 流媒体，这档成本几乎没有对手。</li><li><strong>主力月付梯度</strong>：基础套餐原价 <strong>¥18/月</strong> 给足 <strong>120GB/月</strong>（原价单价约 ¥0.15/GB，叠 <code>GNT80</code> 8 折后实付约 ¥14.4/月，约 ¥0.12/GB）；往上是晋级版 <strong>¥34/月</strong>（220GB/月）、专业版 <strong>¥68/月</strong>（450GB/月），以及至尊版 <strong>¥130/月</strong>（超大流量档，以官网结算页实时标注为准）。同样 18 元入门月付，它比排第二的极连云硬生生多出 20GB 流量。</li><li><strong>短板直说</strong>：光年梯唯一的遗憾是没有“不限时按量付费流量包”，如果你一个月只连一两次、流量消耗极度不均匀，买月包总归有心理负担。</li></ul>
+<hr>
+<h3 id="sec-25">2. 第 2 名：极连云（Hyper Link）—— 不限设备 + 唯一不限时按量包，多设备 TUN 首选</h3>
+<ul><li><strong>站内入口</strong>：<a href="/go/jilianyun/" rel="nofollow sponsored noopener" target="_blank">前往极连云官网</a> ｜ <a href="/reviews/jilianyun/">极连云深度测评</a></li><li><strong>专属优惠码</strong>：<code>JLY888</code></li><li><strong>线路与客户端</strong>：IPLC 专线 · <strong>不限在线设备数</strong> · 支持 Clash / Shadowrocket / v2rayN 等主流通用客户端</li></ul>
+<p><a href="/reviews/jilianyun/">极连云</a> 是典型的“给会折腾、或者家里设备多的人准备的工具型专线”。不限在线设备数意味着你笔记本开 Clash Verge Rev 跑 TUN、家里软路由跑 Sing-box 透明代理、两台手机挂 Shadowrocket，再分一个连接给台式机做实验环境，全部同时在线也不用担心梯子后端把你踢下线。</p>
+<p><strong>把账算到底：</strong></p>
+<ul><li><strong>限时年付套餐</strong>：原价 <strong>¥96/年</strong>（每月 60GB 流量，折合 ¥8/月），比光年梯贵 7 块钱但每月多 10GB。</li><li><strong>常规月付到大流量</strong>：基础 <strong>¥18/月</strong>（100GB/月）、进阶 <strong>¥32/月</strong>（200GB/月）、旗舰 <strong>¥60/月</strong>（500GB/月，低至 <strong>¥0.12/GB</strong>）、尊享 <strong>¥122/月</strong>（1TB/月，同样 <strong>¥0.12/GB</strong>）。中大流量用户（每月动辄三五百 GB 看 4K 或开 TUN 拉海量镜像/数据集）买旗舰或尊享档单价非常扎实。</li><li><strong>全站唯一不限时按量包</strong>：<strong>¥399 一次性买断 600GB</strong>，用完为止、不过期。如果你的主力机平时用系统代理省着用，只是隔几个月需要开一次 TUN 拉几十 GB 开发镜像或系统备份包，拿它当永不过期的备胎通道再合适不过。</li><li><strong>短板直说</strong>：18 元基础月付只有 100GB（比光年梯少 20GB），而且没有官方自研的傻瓜一键客户端，纯电脑小白第一次上手需要自己跟着 <a href="/clients/clash-verge-rev/">Clash Verge Rev 教程</a> 导订阅。</li></ul>
+<hr>
+<h3 id="sec-26">3. 第 3 名：快狸（KuaiLi）—— 15 元试水、250GB 甜点档极其香的 2024 均衡专线</h3>
+<ul><li><strong>站内入口</strong>：<a href="/go/kuaili/" rel="nofollow sponsored noopener" target="_blank">前往快狸官网</a> ｜ <a href="/reviews/kuaili/">快狸深度测评</a></li><li><strong>专属优惠码</strong>：<code>kl888</code></li><li><strong>线路与客户端</strong>：IEPL 专线 · VLESS · 2024 年开业 · 自研客户端 + Clash / Shadowrocket 通用订阅双支持</li></ul>
+<p>2024 年新晋稳扎稳打起来的 <a href="/reviews/kuaili/">快狸</a>，非常适合两类人：一是刚打算从白嫖免费工具转正规专线、想先掏 <strong>¥15</strong> 试水一个月看看 TUN 表现的新手；二是每个月稳定需要 200~250GB 流量、既看 Netflix/YouTube 又经常开 TUN 用终端和桌面工具的日常主力。</p>
+<p><strong>把账算到底：</strong></p>
+<ul><li>基础套餐原价 <strong>¥15/月</strong>（50GB/月），小狸 <strong>¥22/月</strong>（100GB/月）。</li><li><strong>核心甜点档「灵狸」</strong>：原价 <strong>¥35/月</strong> 给 <strong>250GB/月</strong>，折合 <strong>¥0.14/GB</strong>，再叠 <code>kl888</code> 优惠码，在 250GB 这个中腰部区间里非常能打。</li><li>高流量档还有夜狸 <strong>¥95/月</strong>（500GB/月）和天狸 <strong>¥180/月</strong>（1TB/月）。</li><li><strong>短板直说</strong>：快狸排在第 3 的原因很现实——它缺少光年梯/极连云那种百元以内的年付小包，也没有不限时按量包；而且到了 500GB 和 1TB 高流量档，夜狸（¥95）和天狸（¥180）明显比极连云的 ¥60/500GB 和 ¥122/1TB 贵了一大截。所以买快狸就盯准 <strong>¥15 入门试水</strong> 或 <strong>¥35 灵狸甜点档</strong>，别往高流量档冲。</li></ul>
+<hr>
+<h3 id="sec-27">4. 第 4 名：速界（SpeedWorld）—— 专为 AI 生产力打磨，开发开 TUN 用得最对口</h3>
+<ul><li><strong>站内入口</strong>：<a href="/go/sujie/" rel="nofollow sponsored noopener" target="_blank">前往速界官网</a> ｜ <a href="/reviews/sujie/">速界深度测评</a></li><li><strong>专属优惠码</strong>：<code>sujie888</code></li><li><strong>线路与客户端</strong>：IEPL 专线 · VLESS · 2024 年开业 · 自研客户端 + Clash / Shadowrocket 通用订阅</li></ul>
+<p>前面在讲“什么时候必须开 TUN”时重点提过：写代码跑终端代理、拯救抽风的 Cursor、Claude Desktop、Gemini CLI、GitHub Copilot，是开发人群开 TUN 的第一高频场景。而 <a href="/reviews/sujie/">速界</a> 这家 2024 年开业的 IEPL 专线梯子，从节点布局和落地策略上就是专门冲着 <strong>ChatGPT / Claude / Gemini / Cursor</strong> 这套 AI 生产力工作流去的。</p>
+<p><strong>把账算到底：</strong></p>
+<ul><li>如果你开 TUN 几乎不看视频、95% 流量用来写代码、调 API、开 AI Agent 跑自动任务，<strong>¥15/月</strong> 的基础套餐（50GB/月，叠 <code>sujie888</code> 优惠码）其实非常够用——纯文字和代码上下文交互一个月根本跑不完 50GB。</li><li>其他档位依次是极速版 <strong>¥25/月</strong>（130GB/月）、超速版 <strong>¥50/月</strong>（260GB/月）、光速版 <strong>¥99/月</strong>（550GB/月）、跃迁版 <strong>¥200/月</strong>（1TB/月）。</li><li><strong>短板直说</strong>：算流量单价速界不占便宜——260GB 要 ¥50（快狸 250GB 只要 ¥35），1TB 要 ¥200（极连云只要 ¥122）；同时流媒体解锁也不是它的强项。如果你是追剧主力，选前三名；如果只图写代码调 AI 干净稳当，它的 15 元或 25 元档才值得入。</li></ul>
+<hr>
+<h3 id="sec-28">5. 第 5 名：边缘节点（EdgeNova）—— 全线 1 倍率硬核 IEPL，但 TUN 玩家要看清它的硬限制</h3>
+<ul><li><strong>站内入口</strong>：<a href="/go/edgenova/" rel="nofollow sponsored noopener" target="_blank">前往边缘节点官网</a> ｜ <a href="/reviews/edgenova/">边缘节点深度测评</a></li><li><strong>专属优惠码</strong>：<code>xk808</code></li><li><strong>线路与客户端</strong>：全线 IEPL 专线（<strong>1 倍率</strong>）· VLESS · 60+ 节点覆盖港/台/新/日/美/少见的马来西亚 · <strong>不限设备</strong> · <strong>仅支持官方客户端</strong></li></ul>
+<p>先把 <a href="/reviews/edgenova/">边缘节点</a> 的硬底子摆出来：全线节点一律 1 倍率不搞虚标扣量，60 多个节点里甚至包含东南亚业务刚需的马来西亚专线，还不限在线设备数，官网客户端下载登录即用、零配置门槛。</p>
+<p>但站在本文讨论的 <strong>TUN 与精细分流</strong> 视角下，我必须把它的缺点直接点破：<strong>它不支持 Clash、Shadowrocket、v2rayN、Sing-box 任何第三方客户端导入！</strong></p>
+<ul><li>这意味着你<strong>不能</strong>自己写本文上面教的 <code>PROCESS-NAME</code> 分流规则，<strong>不能</strong>自己加规则阻断 QUIC UDP 443，<strong>不能</strong>定制 <code>fake-ip-filter</code>，也塞不进家里软路由。你只能依赖官方客户端内置的规则和它自带的全局接管开关。</li><li>另外入门套餐只有 <strong>¥25/月</strong>（100GB/月，约 <strong>¥0.25/GB</strong>，可叠 <code>xk808</code>），在当前收录品牌中入门单价最高。它只适合“我完全不想学 Clash、不想看 YAML，就想多台设备装个官方软件点一下连上稳定专线”的用户；喜欢精细调教 TUN 的老手请直接绕开看前四名或第 6 名。</li></ul>
+<hr>
+<h3 id="sec-29">6. 第 6 名：可信云（KeXinYun）—— 纯第三方订阅的老手务实备选，最高 1.2TB</h3>
+<ul><li><strong>站内入口</strong>：<a href="/go/kexinyun/" rel="nofollow sponsored noopener" target="_blank">前往可信云官网</a> ｜ <a href="/reviews/kexinyun/">可信云深度测评</a></li><li><strong>专属优惠码</strong>：<code>kxy80</code>（8 折档优惠码）</li><li><strong>线路与客户端</strong>：IEPL 专线 · VLESS · 2024 年开业 · <strong>仅支持第三方客户端订阅导入</strong>（Clash / Shadowrocket 等）</li></ul>
+<p>跟边缘节点刚好相反，<a href="/reviews/kexinyun/">可信云</a> 走了另一条极致克制的路线——官方不做自研客户端，所有用户一律拿 VLESS + IEPL 订阅往 Clash、Shadowrocket、Sing-box 里导。对已经把本文前面那套系统代理、环境变量、TUN 按进程分流都配顺手的老玩家来说，这种纯订阅梯子反而没有多余负担。</p>
+<p><strong>把账算到底：</strong></p>
+<ul><li>套餐梯度非常工整：月付小包 <strong>¥15/月</strong>（60GB/月，叠 <code>kxy80</code> 8 折后约 <strong>¥12/月</strong>）、基础版 <strong>¥25/月</strong>（150GB/月，8 折后 ¥20）、标准版 <strong>¥50/月</strong>（300GB/月，8 折后 ¥40）、专业版 <strong>¥100/月</strong>（600GB/月，8 折后 ¥80）、旗舰版 <strong>¥200/月</strong>（<strong>1.2TB/月</strong>，8 折后 ¥160，约 ¥0.13/GB）。单看 8 折后的 1.2TB 超大流量档，作为纯开发拉大包或备用线路其实很实惠。</li><li><strong>短板直说</strong>：之所以排在第 6，是因为官方策略非常保守——既没有自研客户端照顾新手，也<strong>明确不对 AI 工具与流媒体解锁做统一保证</strong>，同时官网对同时在线设备上限没有给出白纸黑字的承诺。如果你指望拿它主力刷 Netflix 或重度依赖特定区域 Claude 落地，建议优先看前四名；拿它做老手手里的第二条备用 TUN 订阅倒是很稳妥。</li></ul>
+<hr>
+<h2 id="sec-30">十一、实战高频 Q&amp;A：关于 TUN 和系统代理最常问的 9 个问题</h2>
+<h3 id="sec-31">1. 开 TUN 模式能当“游戏加速器”用吗？</h3>
+<p>能用，但无法完全替代专业游戏加速器。TUN 支持完整 UDP 转发，配合光年梯、极连云或边缘节点这类低抖动专线，打 APEX、CS2 或开 Discord 语音延迟都很低。但专业加速器有针对游戏的多倍发包冗余和精准进程路由，普通梯子规则可能漏掉反作弊或登录验证域名，竞技排位还是专业加速器更稳，轻度联机与更新游戏开 TUN 完全够用。</p>
+<h3 id="sec-32">2. 开启 TUN 模式会泄露我的真实 IP 吗？比系统代理更安全吗？</h3>
+<p>在防软件“偷跑流量”上，TUN 比系统代理严密得多——除非规则写明 <code>DIRECT</code>，所有 TCP/UDP 都会进隧道。但要防 DNS 和 IPv6 泄漏，务必关掉浏览器“安全 DNS”、开启 Fake-IP，并在节点不支持 IPv6 时在 TUN 设置里关闭 <code>ipv6</code>，避免双栈站点绕过隧道直连本地 IPv6。</p>
+<h3 id="sec-33">3. 手机上（iPhone / Android）怎么找不到“系统代理”和“TUN”切换开关？</h3>
+<p>手机机制不同。iOS（<a href="/clients/shadowrocket/">Shadowrocket</a> / <a href="/clients/stash/">Stash</a>）和 Android（Clash Meta / Sing-box / v2rayNG）只开放 <code>NEPacketTunnelProvider</code> / <code>VpnService</code> 虚拟网卡接口，所以手机端<strong>默认跑的就是 TUN</strong>，状态栏的“VPN”图标只是系统挂的统一标志。</p>
+<h3 id="sec-34">4. 为什么我开了 TUN，迅雷或者 BT 下载（qBittorrent）还是慢，甚至把梯子流量烧光了？</h3>
+<p>如果 BT 流量被送进 <code>PROXY</code>，高并发上下行一小时就能吸干月包，且梯子多严禁 P2P 容易触发风控；放直连才会走本地宽带。<strong>开 TUN 时务必在规则最顶层把 <code>qbittorrent.exe</code>、<code>thunder.exe</code> 写死为 <code>DIRECT</code>。</strong></p>
+<h3 id="sec-35">5. 同时开了 Clash 的“系统代理”和“TUN 模式”会冲突吗，还是双重加速？</h3>
+<p>不会双重加速，但容易干扰排查：浏览器会走 <code>127.0.0.1:7897</code> 环回端口，终端直接走 TUN 网卡。日常一旦开启 TUN，建议<strong>把系统代理开关关掉</strong>，让所有流量统一从 TUN 进入，连接日志的进程名统计和分流行为才完全一致。</p>
+<h3 id="sec-36">6. 笔记本一直开着 TUN 会明显更费电、发热量更大吗？</h3>
+<p>会。开启 TUN 后后台遥测、云盘心跳都会进出用户态协议栈拆包分流，尤其 <code>gVisor</code> 堆栈跑大带宽时 CPU 占用高于纯系统代理。写代码、拉包或开语音时开 TUN，平时看网页切回系统代理，笔记本续航会稳很多。</p>
+<h3 id="sec-37">7. 为什么我用公司内网或校园网时，一开 TUN 就连不上内部系统？</h3>
+<p>因为内部系统依赖私有网段（<code>10.x.x.x</code>、<code>172.16.x.x</code>）和自建内网 DNS，被 Fake-IP 接管后会解析失败。把内网后缀（如 <code>'*.corp.local'</code>）加进 <code>fake-ip-filter</code> 并对内网段写 <code>DIRECT</code> 即可；如果同时挂公司 VPN，建议停用 TUN 改用系统代理或环境变量。</p>
+<h3 id="sec-38">8. Windows 10/11 上 Clash Verge Rev 安装“服务模式”失败或一直显示未运行怎么办？</h3>
+<p>常见三个原因：被 360/火绒/企业安全软件拦截（去拦截记录放行）；旧版服务残留或安装目录带中文（先 <code>Uninstall</code> 旧服务重启再重装）；或者公司域策略禁止普通账号安装系统服务——遇到第三种直接用环境变量配系统代理最省事。</p>
+<h3 id="sec-39">9. 能不能用极连云或光年梯在路由器上开 TUN，全家设备就都不用开客户端了？</h3>
+<p>可以。在 OpenWrt 软路由或支持 Mihomo / Sing-box 的路由器开启 TUN / TProxy 即可全屋透明代理。硬条件是必须选给标准通用订阅的梯子（<a href="/reviews/guangnianti/">光年梯</a>、<a href="/reviews/jilianyun/">极连云</a>、<a href="/reviews/kuaili/">快狸</a>、<a href="/reviews/sujie/">速界</a>、<a href="/reviews/kexinyun/">可信云</a>均可，<strong>仅限官端的边缘节点不行</strong>）；全家设备耗流量大，不限设备且 500GB 仅 ¥60 / 1TB 仅 ¥122 的<a href="/reviews/jilianyun/">极连云</a>，或<a href="/reviews/guangnianti/">光年梯</a>高流量档叠 <code>GNT80</code> 更划算。</p></div>
+        <div class="inline-pick">
+    <div>
+      <div style="margin-bottom:4px"><span class="badge badge-top">2026 编辑部实测首推</span></div>
+      <strong>第 1 名 光年梯（¥89/年·50GB/月，码 <code>GNT80</code>）</strong> ·
+      <strong>第 2 名 极连云（¥96/年·60GB/月 + 不限时包，码 <code>JLY888</code>）</strong>
+      <div style="font-size:13.5px;color:var(--muted);margin-top:4px">均为 IEPL/IPLC 专线，支持主流客户端，新手闭眼选前两名基本不踩坑。</div>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <a class="btn btn-primary btn-sm" href="/go/guangnianti/" rel="nofollow sponsored noopener" target="_blank">直达光年梯 →</a>
+      <a class="btn btn-outline btn-sm" href="/go/jilianyun/" rel="nofollow sponsored noopener" target="_blank">直达极连云 →</a>
+    </div>
+  </div>
+        <section style="margin-top:32px;padding-top:20px;border-top:1px solid var(--border)">
+          <h3 style="margin:0 0 12px">延伸阅读</h3>
+          <div class="card-grid-3"><a class="card" href="/wiki/subscription/" style="padding:14px;display:block;text-decoration:none">
+            <strong style="color:var(--ink);font-size:14.5px;display:block;margin-bottom:4px">梯子订阅链接是什么：原理、格式与泄露后怎么办</strong>
+            <span style="font-size:12.5px;color:var(--muted)">约 12,578 字 →</span>
+          </a><a class="card" href="/wiki/nodes/" style="padding:14px;display:block;text-decoration:none">
+            <strong style="color:var(--ink);font-size:14.5px;display:block;margin-bottom:4px">梯子节点是什么：名称怎么读、延迟怎么看、该选哪个</strong>
+            <span style="font-size:12.5px;color:var(--muted)">约 20,249 字 →</span>
+          </a><a class="card" href="/wiki/traffic-multiplier/" style="padding:14px;display:block;text-decoration:none">
+            <strong style="color:var(--ink);font-size:14.5px;display:block;margin-bottom:4px">梯子流量倍率是什么意思：同样用 1GB，为什么有的节点扣 2GB</strong>
+            <span style="font-size:12.5px;color:var(--muted)">约 21,949 字 →</span>
+          </a><a class="card" href="/wiki/protocols/" style="padding:14px;display:block;text-decoration:none">
+            <strong style="color:var(--ink);font-size:14.5px;display:block;margin-bottom:4px">梯子协议对比：SS、VMess、Trojan、VLESS、Hysteria2、TUIC、AnyTLS</strong>
+            <span style="font-size:12.5px;color:var(--muted)">约 21,380 字 →</span>
+          </a><a class="card" href="/wiki/airport-vs-vpn/" style="padding:14px;display:block;text-decoration:none">
+            <strong style="color:var(--ink);font-size:14.5px;display:block;margin-bottom:4px">自建节点还是买梯子：三种方式怎么选</strong>
+            <span style="font-size:12.5px;color:var(--muted)">约 20,002 字 →</span>
+          </a><a class="card" href="/wiki/proxy-modes/" style="padding:14px;display:block;text-decoration:none">
+            <strong style="color:var(--ink);font-size:14.5px;display:block;margin-bottom:4px">规则模式、全局模式、直连模式有什么区别：流量是怎么被分到不同出口的</strong>
+            <span style="font-size:12.5px;color:var(--muted)">约 20,356 字 →</span>
+          </a></div>
+        </section>
+      </article>
+      <aside class="article-sidebar">
+        <div class="toc-box"><h3>本页目录</h3><ul class="toc-list"><li class="toc-h2"><a href="#sec-1">一、先理清全景：让程序走代理的四种方式</a></li><li class="toc-h2"><a href="#sec-2">二、系统代理是怎么工作的：一张“自觉排队”的告示牌</a></li><li class="toc-h3"><a href="#sec-3">系统代理的“绕过（Bypass）”列表：被很多人忽略的坑</a></li><li class="toc-h2"><a href="#sec-4">三、TUN 模式是怎么工作的：从“贴告示”变成“修立交桥”</a></li><li class="toc-h3"><a href="#sec-5">避不开的核心概念：为什么开 TUN 几乎都要配 Fake-IP</a></li><li class="toc-h2"><a href="#sec-6">四、什么时候该开 TUN，什么时候不该开？</a></li><li class="toc-h3"><a href="#sec-7">必须开 TUN 的 6 个高频场景</a></li><li class="toc-h3"><a href="#sec-8">千万别盲目常驻 TUN 的 4 种情况</a></li><li class="toc-h2"><a href="#sec-9">五、主流客户端怎么正确开启 TUN（附实操避坑）</a></li><li class="toc-h3"><a href="#sec-10">1. Clash Verge Rev（Windows / macOS / Linux）</a></li><li class="toc-h3"><a href="#sec-11">2. v2rayN（Windows 7.x+ / macOS）</a></li><li class="toc-h3"><a href="#sec-12">3. Sing-box 原生客户端（Windows / macOS / iOS / Android）</a></li><li class="toc-h3"><a href="#sec-13">4. 梯子自研客户端（以光年梯、快狸、速界、边缘节点为例）</a></li><li class="toc-h2"><a href="#sec-14">六、TUN 带来的一个额外好处：按程序分流</a></li><li class="toc-h2"><a href="#sec-15">七、TUN 模式下浏览器和 QUIC 的隐形暗坑</a></li><li class="toc-h2"><a href="#sec-16">八、不想开 TUN：终端与开发工具用环境变量怎么配</a></li><li class="toc-h3"><a href="#sec-17">1. 各大终端快速启用与关闭命令</a></li><li class="toc-h3"><a href="#sec-18">2. 常见开发工具的独立代理补丁（不认环境变量时用）</a></li><li class="toc-h2"><a href="#sec-19">九、开启 TUN 的常见问题，以及排错时的标准判断顺序</a></li><li class="toc-h3"><a href="#sec-20">遇到问题时，按这个顺序判断</a></li><li class="toc-h3"><a href="#sec-21">几个高频具体故障的速查解法</a></li><li class="toc-h2"><a href="#sec-22">十、为什么跑 TUN 更挑梯子？2026 年 6 家精选专线实测与选型算账</a></li><li class="toc-h3"><a href="#sec-23">精选专线梯子 TUN 适配与套餐速览</a></li><li class="toc-h3"><a href="#sec-24">1. 第 1 名：光年梯（GuangNianTi）—— 通用订阅 + 自研端双全，综合性价比天花板</a></li><li class="toc-h3"><a href="#sec-25">2. 第 2 名：极连云（Hyper Link）—— 不限设备 + 唯一不限时按量包，多设备 TUN 首选</a></li><li class="toc-h3"><a href="#sec-26">3. 第 3 名：快狸（KuaiLi）—— 15 元试水、250GB 甜点档极其香的 2024 均衡专线</a></li><li class="toc-h3"><a href="#sec-27">4. 第 4 名：速界（SpeedWorld）—— 专为 AI 生产力打磨，开发开 TUN 用得最对口</a></li><li class="toc-h3"><a href="#sec-28">5. 第 5 名：边缘节点（EdgeNova）—— 全线 1 倍率硬核 IEPL，但 TUN 玩家要看清它的硬限制</a></li><li class="toc-h3"><a href="#sec-29">6. 第 6 名：可信云（KeXinYun）—— 纯第三方订阅的老手务实备选，最高 1.2TB</a></li><li class="toc-h2"><a href="#sec-30">十一、实战高频 Q&amp;A：关于 TUN 和系统代理最常问的 9 个问题</a></li><li class="toc-h3"><a href="#sec-31">1. 开 TUN 模式能当“游戏加速器”用吗？</a></li><li class="toc-h3"><a href="#sec-32">2. 开启 TUN 模式会泄露我的真实 IP 吗？比系统代理更安全吗？</a></li><li class="toc-h3"><a href="#sec-33">3. 手机上（iPhone / Android）怎么找不到“系统代理”和“TUN”切换开关？</a></li><li class="toc-h3"><a href="#sec-34">4. 为什么我开了 TUN，迅雷或者 BT 下载（qBittorrent）还是慢，甚至把梯子流量烧光了？</a></li><li class="toc-h3"><a href="#sec-35">5. 同时开了 Clash 的“系统代理”和“TUN 模式”会冲突吗，还是双重加速？</a></li><li class="toc-h3"><a href="#sec-36">6. 笔记本一直开着 TUN 会明显更费电、发热量更大吗？</a></li><li class="toc-h3"><a href="#sec-37">7. 为什么我用公司内网或校园网时，一开 TUN 就连不上内部系统？</a></li><li class="toc-h3"><a href="#sec-38">8. Windows 10/11 上 Clash Verge Rev 安装“服务模式”失败或一直显示未运行怎么办？</a></li><li class="toc-h3"><a href="#sec-39">9. 能不能用极连云或光年梯在路由器上开 TUN，全家设备就都不用开客户端了？</a></li></ul></div>
+        <div class="side-pick">
+      <h3>2026 前三名直达</h3>
+      <div style="display:grid;gap:10px;font-size:13.5px">
+        <div style="padding-bottom:10px;border-bottom:1px solid var(--border)">
+          <div><strong>#1 光年梯</strong> <span class="badge badge-accent">94分</span></div>
+          <div style="color:var(--muted);margin:3px 0">限时年付小包（首推） ¥89/年</div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px">
+            <a class="btn btn-primary btn-sm" href="/go/guangnianti/" rel="nofollow sponsored noopener" target="_blank">官网</a>
+            <button class="coupon-btn" type="button" data-copy="GNT80">GNT80</button>
+          </div>
+        </div><div style="padding-bottom:10px;border-bottom:1px solid var(--border)">
+          <div><strong>#2 极连云</strong> <span class="badge badge-accent">91分</span></div>
+          <div style="color:var(--muted);margin:3px 0">限时年付套餐（首推） ¥96/年</div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px">
+            <a class="btn btn-primary btn-sm" href="/go/jilianyun/" rel="nofollow sponsored noopener" target="_blank">官网</a>
+            <button class="coupon-btn" type="button" data-copy="JLY888">JLY888</button>
+          </div>
+        </div><div style="padding-bottom:10px;border-bottom:1px solid var(--border)">
+          <div><strong>#3 快狸</strong> <span class="badge badge-accent">87分</span></div>
+          <div style="color:var(--muted);margin:3px 0">灵狸套餐（甜点档） ¥35/月</div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px">
+            <a class="btn btn-primary btn-sm" href="/go/kuaili/" rel="nofollow sponsored noopener" target="_blank">官网</a>
+            <button class="coupon-btn" type="button" data-copy="kl888">kl888</button>
+          </div>
+        </div>
+      </div>
+    </div>
+      </aside>
+    </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h4>梯子指南 · 2026 精选专线梯子实测与网络配置手册</h4>
+        <p style="margin:0 0 10px">本站持续实测并精选真实可用的专线梯子（当前收录 6 家代表品牌，后续按实测表现持续扩充），拒绝大水漫灌式榜单，所有套餐价格与优惠码定期核对。</p>
+        <p style="margin:0;font-size:13px">最近更新：2026-12-09 · <a href="/rss.xml">RSS 订阅</a> · <a href="/sitemap.xml">网站地图</a></p>
+      </div>
+      <div>
+        <h4>精选榜单</h4>
+        <ul>
+          <li><a href="/ranking/">2026 梯子排行榜</a></li>
+          <li><a href="/tier-list/">梯子天梯榜</a></li>
+          <li><a href="/reviews/">精选深度测评</a></li>
+          <li><a href="/compare/">一对一深度对比</a></li>
+          <li><a href="/providers/">优惠码汇总</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>知识与教程</h4>
+        <ul>
+          <li><a href="/recommend/">18 类场景推荐</a></li>
+          <li><a href="/guides/">新手选购指南</a></li>
+          <li><a href="/clients/">客户端配置教程</a></li>
+          <li><a href="/ai/">AI 工具网络设置</a></li>
+          <li><a href="/issues/">故障排查大全</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>关于本站</h4>
+        <ul>
+          <li><a href="/methodology/">评分与排名方法</a></li>
+          <li><a href="/database/">2026 数据报告</a></li>
+          <li><a href="/changelog/">更新日志</a></li>
+          <li><a href="/about/">关于梯子指南</a></li>
+          <li><a href="/disclaimer/">免责声明</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 梯子指南 (tizizhinan.cc). 保留所有权利。</span>
+      <span>本站含推广返利链接，但不影响真实排名与优缺点披露。</span>
+    </div>
+  </div>
+</footer>
+<script src="/assets/app.js?v=20261209" defer></script>
+</body>
+</html>

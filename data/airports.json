@@ -1,0 +1,340 @@
+[
+  {
+    "rank": 1,
+    "slug": "guangnianti",
+    "name": "光年梯",
+    "enName": "GuangNianTi",
+    "tier": "T0 综合首选",
+    "badge": "第 1 名 · 综合首选",
+    "tagline": "¥89/年限时年付小包 + ¥18/月120GB主力档，全站综合性价比第一",
+    "affUrl": "https://gnt001.gntvipaff.cc/#/?code=3Nq3FpHu",
+    "goPath": "/go/guangnianti/",
+    "coupon": "GNT80",
+    "couponNote": "下单输入 GNT80 享专属折扣（8折档）",
+    "featuredPlan": {
+      "name": "限时年付小包（首推）",
+      "price": 89,
+      "cycle": "年",
+      "monthlyEquiv": 7.42,
+      "traffic": "50GB / 月",
+      "note": "全站门槛最低的专线年付小包，适合轻度主力或长期备用"
+    },
+    "entryMonthly": {
+      "name": "基础套餐",
+      "price": 18,
+      "trafficGb": 120,
+      "unitPrice": 0.15
+    },
+    "plans": [
+      { "name": "限时年付小包（首推）", "priceText": "¥89 / 年", "trafficText": "50GB / 月", "unitText": "折合 ¥7.4 / 月", "recommend": true, "forWho": "轻度办公、刷推查资料、AI 对话与长期备用" },
+      { "name": "基础套餐", "priceText": "¥18 / 月", "trafficText": "120GB / 月", "unitText": "¥0.15 / GB", "recommend": true, "forWho": "绝大多数人主力月付，视频+AI兼顾" },
+      { "name": "晋级版", "priceText": "¥34 / 月", "trafficText": "220GB / 月", "unitText": "¥0.15 / GB", "recommend": false, "forWho": "经常看 1080P/4K YouTube 或多设备共用" },
+      { "name": "专业版", "priceText": "¥68 / 月", "trafficText": "450GB / 月", "unitText": "¥0.15 / GB", "recommend": false, "forWho": "重度流媒体、远程办公与大文件拉取" },
+      { "name": "至尊版", "priceText": "¥130 / 月", "trafficText": "超大流量档（以官网结算页标注为准）", "unitText": "重度旗舰", "recommend": false, "forWho": "工作室、家庭全屋软路由重度消耗" }
+    ],
+    "lineType": "IEPL 专线",
+    "protocol": "VLESS",
+    "clients": "自研客户端 + Clash / Shadowrocket / Sing-box 通用订阅",
+    "clientType": "both",
+    "deviceLimit": "多设备友好（具体并发规则以官网说明为准）",
+    "regions": ["香港", "台湾", "日本", "新加坡", "美国"],
+    "openedYear": 2025,
+    "hasYearly": true,
+    "hasPayg": false,
+    "score": 94,
+    "scoreBreakdown": { "value": 96, "stability": 94, "usability": 95, "flexibility": 92, "aiStreaming": 93 },
+    "rankReason": "把低门槛年付（¥89/年·每月50GB）和主力月付（¥18/月·120GB）同时做到全站最高性价比；同为 18 元档比极连云多 20GB，且同时提供自研客户端和 Clash/小火箭通用订阅导入，新手老手通吃，叠加优惠码 GNT80 后几乎没有短板。",
+    "pros": [
+      "首推限时年付小包仅 ¥89/年（折合 ¥7.4/月），每月 50GB 专线流量，持有成本极低",
+      "月付基础档 ¥18 给到 120GB（¥0.15/GB），同价位流量给得最足",
+      "既有自研一键客户端，又开放 Clash / Shadowrocket / v2rayN 通用订阅",
+      "IEPL 专线 + VLESS 协议，晚高峰延迟控制与 4K 流媒体/AI 表现均衡"
+    ],
+    "cons": [
+      "没有不限时按量付费流量包（需要永久流量包建议看第 2 名极连云）",
+      "至尊版等超高档位单价不如极连云 500GB/1TB 档位极致"
+    ],
+    "tags": ["年付首推", "性价比第一", "IEPL专线", "自研+通用客户端", "新手友好"]
+  },
+  {
+    "rank": 2,
+    "slug": "jilianyun",
+    "name": "极连云",
+    "enName": "Hyper Link",
+    "tier": "T0 稳健主力",
+    "badge": "第 2 名 · 全能稳健",
+    "tagline": "¥96/年限时年付 + 唯一 ¥399/600GB 不限时流量包，大流量单价低至 ¥0.12/GB",
+    "affUrl": "https://haozevpn02.jlyvipaff.com/#/?code=6aTAi9bW",
+    "goPath": "/go/jilianyun/",
+    "coupon": "JLY888",
+    "couponNote": "下单输入 JLY888 享专属优惠",
+    "featuredPlan": {
+      "name": "限时年付套餐（首推）",
+      "price": 96,
+      "cycle": "年",
+      "monthlyEquiv": 8.0,
+      "traffic": "60GB / 月",
+      "note": "比光年梯年付多 10GB/月，折合每月仅 8 元"
+    },
+    "entryMonthly": {
+      "name": "基础套餐",
+      "price": 18,
+      "trafficGb": 100,
+      "unitPrice": 0.18
+    },
+    "plans": [
+      { "name": "限时年付套餐（首推）", "priceText": "¥96 / 年", "trafficText": "60GB / 月", "unitText": "折合 ¥8.0 / 月", "recommend": true, "forWho": "稳定日常办公、AI 与轻中度影音，年付省心" },
+      { "name": "基础套餐", "priceText": "¥18 / 月", "trafficText": "100GB / 月", "unitText": "¥0.18 / GB", "recommend": false, "forWho": "标准个人月付主力" },
+      { "name": "进阶套餐", "priceText": "¥32 / 月", "trafficText": "200GB / 月", "unitText": "¥0.16 / GB", "recommend": false, "forWho": "中度流媒体与多设备日常" },
+      { "name": "旗舰套餐", "priceText": "¥60 / 月", "trafficText": "500GB / 月", "unitText": "¥0.12 / GB", "recommend": true, "forWho": "大流量刚需用户，每 GB 仅 1 毛 2" },
+      { "name": "尊享套餐", "priceText": "¥122 / 月", "trafficText": "1TB / 月", "unitText": "¥0.12 / GB", "recommend": false, "forWho": "4K 影音狂魔、开发者同步镜像、多人合租" },
+      { "name": "不限时套餐", "priceText": "¥399 一次性", "trafficText": "600GB 用完为止", "unitText": "不限时长", "recommend": true, "forWho": "长期备用梯子、低频用户，不怕月度清零" }
+    ],
+    "lineType": "IPLC 专线",
+    "protocol": "Shadowsocks / VLESS（以订阅下发为准）",
+    "clients": "支持 Clash / Shadowrocket / v2rayN 等主流通用客户端",
+    "clientType": "third-party",
+    "deviceLimit": "不限在线设备数",
+    "regions": ["香港", "台湾", "日本", "新加坡", "美国"],
+    "openedYear": 2025,
+    "hasYearly": true,
+    "hasPayg": true,
+    "score": 91,
+    "scoreBreakdown": { "value": 93, "stability": 92, "usability": 88, "flexibility": 96, "aiStreaming": 90 },
+    "rankReason": "套餐形态是 6 家中最全的：首推 ¥96/年（60GB/月）限时年付，同时还是唯一提供不限时流量包（¥399/600GB 用完为止）的梯子，500GB/1TB 大流量档单价压到 ¥0.12/GB 且不限设备。屈居第二仅因 18 元入门月付比光年梯少 20GB，且无自研傻瓜客户端。",
+    "pros": [
+      "首推限时年付套餐 ¥96/年，每月 60GB，比光年梯年付多 10GB 流量",
+      "当前收录中唯一带不限时套餐（¥399/600GB 用完为止），备用属性拉满",
+      "旗舰 500GB（¥60）和尊享 1TB（¥122）单价低至 ¥0.12/GB，大流量性价比封神",
+      "IPLC 专线且不限在线设备数，全家手机电脑软路由一起挂无压力"
+    ],
+    "cons": [
+      "基础月付 ¥18/100GB 比光年梯同价位少 20GB",
+      "偏向通用客户端导入，纯小白首次配置需按教程导入订阅"
+    ],
+    "tags": ["年付首推", "不限时流量包", "IPLC专线", "不限设备", "大流量首选"]
+  },
+  {
+    "rank": 3,
+    "slug": "kuaili",
+    "name": "快狸",
+    "enName": "KuaiLi",
+    "tier": "T1 均衡优选",
+    "badge": "第 3 名 · 轻门槛均衡",
+    "tagline": "¥15/月起低门槛试水，¥35/250GB 灵狸档性价比亮眼，自研+通用双支持",
+    "affUrl": "https://aolaiyun01.kuailiaff.com/#/?code=AFR8PsiY",
+    "goPath": "/go/kuaili/",
+    "coupon": "kl888",
+    "couponNote": "下单输入 kl888 享专属折扣",
+    "featuredPlan": {
+      "name": "灵狸套餐（甜点档）",
+      "price": 35,
+      "cycle": "月",
+      "monthlyEquiv": 35,
+      "traffic": "250GB / 月",
+      "note": "折合 ¥0.14/GB，刷剧与日常主力甜点位"
+    },
+    "entryMonthly": {
+      "name": "基础套餐",
+      "price": 15,
+      "trafficGb": 50,
+      "unitPrice": 0.30
+    },
+    "plans": [
+      { "name": "基础套餐", "priceText": "¥15 / 月", "trafficText": "50GB / 月", "unitText": "¥0.30 / GB", "recommend": false, "forWho": "十几元低成本月付试水、轻度网页与社交" },
+      { "name": "小狸", "priceText": "¥22 / 月", "trafficText": "100GB / 月", "unitText": "¥0.22 / GB", "recommend": false, "forWho": "常规百 G 月付需求" },
+      { "name": "灵狸", "priceText": "¥35 / 月", "trafficText": "250GB / 月", "unitText": "¥0.14 / GB", "recommend": true, "forWho": "最值得买的甜点档，刷 Netflix / YouTube 很舒服" },
+      { "name": "夜狸", "priceText": "¥95 / 月", "trafficText": "500GB / 月", "unitText": "¥0.19 / GB", "recommend": false, "forWho": "重度个人或小团队" },
+      { "name": "天狸", "priceText": "¥180 / 月", "trafficText": "1TB / 月", "unitText": "¥0.18 / GB", "recommend": false, "forWho": "超大流量月度刚需" }
+    ],
+    "lineType": "IEPL 专线",
+    "protocol": "VLESS",
+    "clients": "自研客户端 + Clash / Shadowrocket / v2rayN 通用订阅",
+    "clientType": "both",
+    "deviceLimit": "常规多设备可用（以官网说明为准）",
+    "regions": ["香港", "台湾", "日本", "新加坡", "美国"],
+    "openedYear": 2024,
+    "hasYearly": false,
+    "hasPayg": false,
+    "score": 87,
+    "scoreBreakdown": { "value": 85, "stability": 88, "usability": 91, "flexibility": 84, "aiStreaming": 88 },
+    "rankReason": "月付起步门槛只要 ¥15（50GB），比前两名更低，且“灵狸”档 ¥35/250GB 折合仅 ¥0.14/GB，流媒体和日常使用均衡，自研客户端+第三方订阅双管齐下。排第三是因为没有百元内年付小包和不限时套餐，且 100GB 及 500GB 以上档位单价高于光年梯和极连云。",
+    "pros": [
+      "¥15/月（50GB）即可低门槛月付试水，试错成本低",
+      "中档“灵狸”（¥35/250GB）单价仅 ¥0.14/GB，非常划算",
+      "自研客户端 + Clash / 小火箭全兼容，流媒体与日常刷剧表现稳",
+      "2024 年开业，运营周期比 2025 年新站略长"
+    ],
+    "cons": [
+      "缺少百元以内的年付小包和不限时流量包",
+      "夜狸（¥95/500GB）和天狸（¥180/1TB）高流量档性价比不如极连云"
+    ],
+    "tags": ["15元月付起步", "灵狸甜点档", "IEPL专线", "流媒体均衡", "自研+通用"]
+  },
+  {
+    "rank": 4,
+    "slug": "sujie",
+    "name": "速界",
+    "enName": "SpeedWorld",
+    "tier": "T1 场景特化",
+    "badge": "第 4 名 · AI 定向优化",
+    "tagline": "主打 ChatGPT / Claude / Cursor 等 AI 工具场景，¥15/50GB 起步",
+    "affUrl": "https://pygllc.speedworldaff.cc/#/?code=7s0EsI7w",
+    "goPath": "/go/sujie/",
+    "coupon": "sujie888",
+    "couponNote": "下单输入 sujie888 享专属折扣",
+    "featuredPlan": {
+      "name": "极速版",
+      "price": 25,
+      "cycle": "月",
+      "monthlyEquiv": 25,
+      "traffic": "130GB / 月",
+      "note": "兼顾 AI 编程工具与日常网页查资料"
+    },
+    "entryMonthly": {
+      "name": "基础套餐",
+      "price": 15,
+      "trafficGb": 50,
+      "unitPrice": 0.30
+    },
+    "plans": [
+      { "name": "基础套餐", "priceText": "¥15 / 月", "trafficText": "50GB / 月", "unitText": "¥0.30 / GB", "recommend": true, "forWho": "纯 AI 对话/写代码人群，50GB 绰绰有余" },
+      { "name": "极速版", "priceText": "¥25 / 月", "trafficText": "130GB / 月", "unitText": "¥0.19 / GB", "recommend": true, "forWho": "AI 重度用户 + 日常网页/轻度视频" },
+      { "name": "超速版", "priceText": "¥50 / 月", "trafficText": "260GB / 月", "unitText": "¥0.19 / GB", "recommend": false, "forWho": "高强度开发、镜像拉取与多端办公" },
+      { "name": "光速版", "priceText": "¥99 / 月", "trafficText": "550GB / 月", "unitText": "¥0.18 / GB", "recommend": false, "forWho": "工作室或重度用户" },
+      { "name": "跃迁版", "priceText": "¥200 / 月", "trafficText": "1TB / 月", "unitText": "¥0.20 / GB", "recommend": false, "forWho": "企业级大流量需求" }
+    ],
+    "lineType": "IEPL 专线",
+    "protocol": "VLESS",
+    "clients": "自研客户端 + Clash / Shadowrocket / v2rayN 通用订阅",
+    "clientType": "both",
+    "deviceLimit": "常规多设备可用（以官网说明为准）",
+    "regions": ["香港", "台湾", "日本", "新加坡", "美国"],
+    "openedYear": 2024,
+    "hasYearly": false,
+    "hasPayg": false,
+    "score": 84,
+    "scoreBreakdown": { "value": 80, "stability": 86, "usability": 88, "flexibility": 82, "aiStreaming": 87 },
+    "rankReason": "在当前收录品牌中定位最鲜明——侧重 ChatGPT、Claude、Gemini、Cursor 等 AI 生产力场景，¥15/50GB 起步很适合纯文字/代码党。排第四主要是同流量段价格偏贵（260GB 要 ¥50，快狸 250GB 仅 ¥35；1TB 要 ¥200），且流媒体不是它的主攻方向。",
+    "pros": [
+      "明确侧重 AI 场景，适合高频使用 ChatGPT / Claude / Cursor 的开发者与文字工作者",
+      "¥15/月（50GB）起步门槛低，纯 AI 用户基本用不完",
+      "IEPL 专线 + VLESS 协议，提供自研客户端且支持第三方导入"
+    ],
+    "cons": [
+      "中高流量档位单价约 ¥0.18–0.20/GB，比前三名贵一截",
+      "流媒体解锁不是重点方向，看剧党优先考虑前三位",
+      "没有百元内年付小包和不限时套餐"
+    ],
+    "tags": ["AI定向优化", "15元起步", "IEPL专线", "开发者友好", "自研+通用"]
+  },
+  {
+    "rank": 5,
+    "slug": "edgenova",
+    "name": "边缘节点",
+    "enName": "EdgeNova",
+    "tier": "T2 极简懒人",
+    "badge": "第 5 名 · 官端懒人专线",
+    "tagline": "全线 1 倍率 IEPL 专线、60+ 节点含马来西亚、不限设备，但仅支持官方客户端",
+    "affUrl": "https://wep.edgenovaaff.com/#/?code=4wmwcLDL",
+    "goPath": "/go/edgenova/",
+    "coupon": "xk808",
+    "couponNote": "下单输入 xk808 享专属优惠",
+    "featuredPlan": {
+      "name": "基础套餐",
+      "price": 25,
+      "cycle": "月",
+      "monthlyEquiv": 25,
+      "traffic": "100GB / 月",
+      "note": "全线 1 倍率 IEPL 专线，不限设备，官端直连"
+    },
+    "entryMonthly": {
+      "name": "基础套餐",
+      "price": 25,
+      "trafficGb": 100,
+      "unitPrice": 0.25
+    },
+    "plans": [
+      { "name": "基础套餐", "priceText": "¥25 / 月", "trafficText": "100GB / 月", "unitText": "¥0.25 / GB", "recommend": true, "forWho": "不想折腾 Clash/小火箭、装个官方 App 就想直接连的懒人用户" }
+    ],
+    "lineType": "全线 IEPL 专线（1 倍率）",
+    "protocol": "VLESS",
+    "clients": "仅官方客户端（不支持 Clash / Shadowrocket 等第三方导入）",
+    "clientType": "official-only",
+    "deviceLimit": "不限在线设备数",
+    "regions": ["香港", "台湾", "新加坡", "日本", "美国", "马来西亚"],
+    "openedYear": 2025,
+    "hasYearly": false,
+    "hasPayg": false,
+    "score": 79,
+    "scoreBreakdown": { "value": 74, "stability": 86, "usability": 82, "flexibility": 68, "aiStreaming": 84 },
+    "rankReason": "底子其实不差：全线 1 倍率 IEPL 专线、60+ 节点覆盖罕见的马来西亚地区、不限设备。之所以排到第五，是因为两大硬门槛：第一，基础档 ¥25/100GB 单价（¥0.25/GB）在当前收录品牌中最高；第二，只能用官方客户端，无法导入 Clash/小火箭/软路由，把进阶玩家挡在门外。",
+    "pros": [
+      "明确标注全线 IEPL 专线且全节点 1 倍率，不玩高倍率扣流量套路",
+      "60+ 节点覆盖港/台/新/日/美/马 6 个地区，东南亚电商/TikTok 多一个马来西亚选项",
+      "不限设备数，官方客户端开箱即用，零学习成本"
+    ],
+    "cons": [
+      "仅支持官方客户端，不能导入 Clash Verge Rev、Shadowrocket 或 OpenWrt 软路由",
+      "打折前基础套餐 ¥25/月 100GB，单价和入门门槛在当前收录品牌中最高"
+    ],
+    "tags": ["仅官端", "全线1倍率", "IEPL专线", "含马来西亚节点", "不限设备"]
+  },
+  {
+    "rank": 6,
+    "slug": "kexinyun",
+    "name": "可信云",
+    "enName": "KeXinYun",
+    "tier": "T2 务实备选",
+    "badge": "第 6 名 · 克制稳健备选",
+    "tagline": "2024 年开业、套餐梯度工整（¥15/60GB 至 ¥200/1.2TB），低承诺务实型第三方订阅梯子",
+    "affUrl": "https://everett7623.kosingaff.com/#/?code=4PQnpXx6",
+    "goPath": "/go/kexinyun/",
+    "coupon": "kxy80",
+    "couponNote": "下单输入 kxy80 享专属折扣（8折档）",
+    "featuredPlan": {
+      "name": "基础版",
+      "price": 25,
+      "cycle": "月",
+      "monthlyEquiv": 25,
+      "traffic": "150GB / 月",
+      "note": "折合 ¥0.17/GB，适合有 Clash 经验的日常主力"
+    },
+    "entryMonthly": {
+      "name": "月付小包",
+      "price": 15,
+      "trafficGb": 60,
+      "unitPrice": 0.25
+    },
+    "plans": [
+      { "name": "月付小包", "priceText": "¥15 / 月", "trafficText": "60GB / 月", "unitText": "¥0.25 / GB", "recommend": false, "forWho": "轻度日常网页与备用" },
+      { "name": "基础版", "priceText": "¥25 / 月", "trafficText": "150GB / 月", "unitText": "¥0.17 / GB", "recommend": true, "forWho": "老手日常网页、视频与多端使用" },
+      { "name": "标准版", "priceText": "¥50 / 月", "trafficText": "300GB / 月", "unitText": "¥0.17 / GB", "recommend": false, "forWho": "中重度日常与高清视频" },
+      { "name": "专业版", "priceText": "¥100 / 月", "trafficText": "600GB / 月", "unitText": "¥0.17 / GB", "recommend": false, "forWho": "高流量个人或小团队" },
+      { "name": "旗舰版", "priceText": "¥200 / 月", "trafficText": "1.2TB / 月", "unitText": "¥0.17 / GB", "recommend": false, "forWho": "超大流量日常消耗" }
+    ],
+    "lineType": "IEPL 专线",
+    "protocol": "VLESS",
+    "clients": "支持第三方客户端订阅导入（Clash / Shadowrocket 等）",
+    "clientType": "third-party",
+    "deviceLimit": "未公开具体设备上限（建议下单前确认）",
+    "regions": ["香港", "台湾", "日本", "新加坡", "美国"],
+    "openedYear": 2024,
+    "hasYearly": false,
+    "hasPayg": false,
+    "score": 77,
+    "scoreBreakdown": { "value": 81, "stability": 80, "usability": 72, "flexibility": 78, "aiStreaming": 74 },
+    "rankReason": "可信云其实很老实：2024 年开业、¥15/60GB 起步、各档均价稳定在 ¥0.17/GB 左右且叠加 kxy80 折扣不错。排第六并非不能用，而是它过于“佛系克制”：没有自研一键客户端、不承诺流媒体全解锁也不主打 AI 优化、设备上限写得含糊；同等预算下前几家特色更突出，因此更适合会折腾 Clash 的老手当务实备选。",
+    "pros": [
+      "¥15/月（60GB）月付小包门槛低，基础版起全线稳定在 ¥0.17/GB 左右，叠加 kxy80 优惠码性价比提升明显",
+      "最高提供 1.2TB 旗舰档，套餐梯度非常整齐",
+      "宣传风格务实不画大饼，2024 年开业至今运行平稳"
+    ],
+    "cons": [
+      "没有自研客户端，新手必须自己学会第三方客户端导入订阅",
+      "官方对 AI 平台和流媒体解锁均保持克制不做统一保证，设备上限也未写明",
+      "缺少百元内年付小包和不限时流量包"
+    ],
+    "tags": ["务实克制", "15元小包", "1.2TB大档", "第三方订阅", "备用可选"]
+  }
+]

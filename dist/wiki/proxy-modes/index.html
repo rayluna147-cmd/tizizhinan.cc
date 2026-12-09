@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>规则模式、全局模式、直连模式有什么区别？分流规则与策略组讲清（2026） - 梯子指南</title>
+<meta name="description" content="2026 最新实战长文：围绕「规则模式、全局模式、直连模式有什么区别？分流规则与策略组讲清（2026）」拆解核心原理、实操步骤与避坑细节，并结合光年梯、极连云、快狸、速界、边缘节点、可信云 6 家精选专线给出选型建议。">
+<meta name="keywords" content="proxy-modes,规则模式、全局模式、直连模式有什么区别,梯子指南,梯子推荐 2026,梯子推荐,翻墙梯子推荐 2026,便宜梯子,IEPL专线梯子,IPLC梯子,光年梯">
+<link rel="canonical" href="https://tizizhinan.cc/wiki/proxy-modes/">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name="theme-color" content="#0f766e">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="梯子指南">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="规则模式、全局模式、直连模式有什么区别？分流规则与策略组讲清（2026） - 梯子指南">
+<meta property="og:description" content="2026 最新实战长文：围绕「规则模式、全局模式、直连模式有什么区别？分流规则与策略组讲清（2026）」拆解核心原理、实操步骤与避坑细节，并结合光年梯、极连云、快狸、速界、边缘节点、可信云 6 家精选专线给出选型建议。">
+<meta property="og:url" content="https://tizizhinan.cc/wiki/proxy-modes/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="规则模式、全局模式、直连模式有什么区别？分流规则与策略组讲清（2026） - 梯子指南">
+<meta name="twitter:description" content="2026 最新实战长文：围绕「规则模式、全局模式、直连模式有什么区别？分流规则与策略组讲清（2026）」拆解核心原理、实操步骤与避坑细节，并结合光年梯、极连云、快狸、速界、边缘节点、可信云 6 家精选专线给出选型建议。">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="梯子指南" href="/rss.xml">
+<link rel="stylesheet" href="/assets/app.css?v=20261209">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://tizizhinan.cc/#org","name":"梯子指南","url":"https://tizizhinan.cc/"},{"@type":"WebSite","@id":"https://tizizhinan.cc/#site","url":"https://tizizhinan.cc/","name":"梯子指南","alternateName":"2026 精选专线梯子实测与网络配置手册","inLanguage":"zh-CN","publisher":{"@id":"https://tizizhinan.cc/#org"},"potentialAction":{"@type":"SearchAction","target":"https://tizizhinan.cc/search/?q={search_term_string}","query-input":"required name=search_term_string"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://tizizhinan.cc/"},{"@type":"ListItem","position":2,"name":"百科词典","item":"https://tizizhinan.cc/wiki/"},{"@type":"ListItem","position":3,"name":"规则模式、全局模式、直连模式有什么区别：流量是怎么被分到不同出口的","item":"https://tizizhinan.cc/wiki/proxy-modes/"}]},{"@type":"Article","headline":"规则模式、全局模式、直连模式有什么区别：流量是怎么被分到不同出口的","description":"2026 最新实战长文：围绕「规则模式、全局模式、直连模式有什么区别？分流规则与策略组讲清（2026）」拆解核心原理、实操步骤与避坑细节，并结合光年梯、极连云、快狸、速界、边缘节点、可信云 6 家精选专线给出选型建议。","datePublished":"2026-11-01","dateModified":"2026-12-09","author":{"@type":"Organization","name":"梯子指南编辑部"},"publisher":{"@id":"https://tizizhinan.cc/#org"},"mainEntityOfPage":"https://tizizhinan.cc/wiki/proxy-modes/"}]}</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand-link" href="/">
+      <span class="brand-mark">梯</span>
+      <span>梯子指南<span class="brand-sub">tizizhinan.cc</span></span>
+    </a>
+    <nav class="main-nav" id="mainNav" aria-label="主导航">
+      <a href="/">首页</a><a href="/ranking/">排行榜</a><a href="/reviews/">梯子测评</a><a href="/recommend/">分类推荐</a><a href="/compare/">对比</a><a href="/ai/">AI 指南</a><a href="/clients/">客户端</a><a href="/issues/">故障排查</a>
+      <details class="nav-dropdown">
+        <summary>更多 ▾</summary>
+        <div class="nav-dropdown-menu"><a href="/tier-list/">天梯榜</a><a href="/guides/">选购指南</a><a href="/wiki/">百科词典</a><a href="/network/">线路与地区</a><a href="/providers/">品牌与优惠码</a><a href="/database/">数据报告</a><a href="/articles/">全部文章</a><a href="/methodology/">测评标准</a></div>
+      </details>
+    </nav>
+    <div class="header-actions">
+      <a class="icon-btn" href="/search/" aria-label="站内搜索">🔍 搜索</a>
+      <button class="icon-btn" id="themeToggle" type="button" aria-label="切换深浅色">☾ 深色</button>
+      <button class="icon-btn mobile-toggle" id="mobileToggle" type="button" aria-label="菜单">☰</button>
+    </div>
+  </div>
+</header>
+
+<main>
+<nav class="breadcrumb container" aria-label="面包屑"><a href="/">首页</a><span>/</span><a href="/wiki/">百科词典</a><span>/</span><span>规则模式、全局模式、直连模式有什么区别：流量是怎么被分到不同出口的</span></nav>
+    <div class="container article-layout">
+      <article class="article-main">
+        <header class="article-header">
+          <div><span class="badge badge-accent">百科词典</span></div>
+          <h1>规则模式、全局模式、直连模式有什么区别：流量是怎么被分到不同出口的</h1>
+          <div class="article-meta">
+            <span>作者：梯子指南编辑部</span>
+            <span>更新于：2026-12-09</span>
+            <span>字数：约 20,356 字</span>
+          </div>
+        </header>
+        <div class="inline-pick">
+    <div>
+      <div style="margin-bottom:4px"><span class="badge badge-top">2026 编辑部实测首推</span></div>
+      <strong>第 1 名 光年梯（¥89/年·50GB/月，码 <code>GNT80</code>）</strong> ·
+      <strong>第 2 名 极连云（¥96/年·60GB/月 + 不限时包，码 <code>JLY888</code>）</strong>
+      <div style="font-size:13.5px;color:var(--muted);margin-top:4px">均为 IEPL/IPLC 专线，支持主流客户端，新手闭眼选前两名基本不踩坑。</div>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <a class="btn btn-primary btn-sm" href="/go/guangnianti/" rel="nofollow sponsored noopener" target="_blank">直达光年梯 →</a>
+      <a class="btn btn-outline btn-sm" href="/go/jilianyun/" rel="nofollow sponsored noopener" target="_blank">直达极连云 →</a>
+    </div>
+  </div>
+        <div class="prose"><p>帮同事或朋友配置完代理工具后，我最常被问到的一句话就是：“软件右上角这几个选项——规则、全局、直连，到底该选哪一个？我是不是直接开‘全局’，就能保证所有国外网站都能打开、速度还更快？”</p>
+<p>十个人里有八个在刚上手时踩过这个坑：买完梯子订阅导入软件，觉得“全局听起来最彻底”，于是顺手点到全局模式（Global）。结果没过两天，先是发现刷国内视频莫名卡顿，接着淘宝、网银轮番弹出异地风控验证，等到月底看一眼梯子后台——100GB 套餐居然在看国产剧和更新微信文件时悄悄跑掉了一大半。</p>
+<p>先把核心结论直接甩在最前面，省得你看到后面再翻回来找：<strong>日常 99% 的使用时间，老老实实挂「规则模式（Rule）」；「全局模式（Global）」只在某个网站怎么都打不开、需要排查到底是节点挂了还是分流漏网时临时开几分钟，用完立刻切回来；「直连模式（Direct）」相当于不退出代理软件的情况下给网络拔掉网线旁路，适合临时测试本地宽带或走内网环境。</strong></p>
+<p>要真正用顺手，不能只记住“选规则”三个字。你得搞明白数据包离开浏览器之后到底经历了什么：规则表为什么是从上往下读、策略组和规则到底谁听谁的、为什么有些站点开了全局还是打不开、广告拦截规则为什么会把微信公众号外链也一起拦死。把这套底层逻辑盘顺了，后面不管你用 Clash Verge Rev、Shadowrocket、v2rayN 还是 sing-box，配置和排错基本都能自己搞定。</p>
+<hr>
+<h2 id="sec-1">一张表看清三种模式的区别：它们到底改变了什么</h2>
+<p>很多新手以为切换“规则 / 全局 / 直连”，是在调整节点的网速或者加密强度。其实完全不是。<strong>代理内核真正改变的只有一件事：流量进到客户端之后，走哪一条路由决策路径。</strong></p>
+<div class="table-wrap"><table><thead><tr><th>对比维度</th><th>规则模式（Rule）</th><th>全局模式（Global）</th><th>直连模式（Direct）</th></tr></thead><tbody><tr><td><strong>核心路由逻辑</strong></td><td>按配置文件里的规则清单从上往下逐条匹配，命中哪组走哪组</td><td><strong>跳过分流规则表</strong>，把接管到的所有请求统一塞进 <code>GLOBAL</code> 策略组</td><td><strong>跳过分流规则表</strong>，把接管到的所有请求统一交给 <code>DIRECT</code> 直接发出</td></tr><tr><td><strong>国内网站走向</strong></td><td>绝大多数直接由本地宽带直连（不经过梯子服务器）</td><td>全部经过你选中的 <code>GLOBAL</code> 出口（如果选了境外节点就绕一圈）</td><td>全部走本地宽带直连</td></tr><tr><td><strong>海外网站走向</strong></td><td>按规则分别送往香港、日本、美国等对应节点组或兜底代理组</td><td>全部硬走 <code>GLOBAL</code> 里指定的单一节点或子策略组</td><td>全部走本地宽带直连（被阻断站点直接超时或重置）</td></tr><tr><td><strong>梯子流量消耗</strong></td><td>只消耗真正需要走代理的海外流量，省钱省额度</td><td><strong>全量消耗</strong>，看国内视频、下网盘、同步微信都在扣梯子流量</td><td>0 消耗</td></tr><tr><td><strong>本地应用兼容性</strong></td><td>网银、政务、快递、国内游戏延迟正常，极少触发异地风控</td><td>国内 App 容易弹出验证码、滑块或异地登录警告</td><td>与未开代理时基本一致（仅受客户端 DNS/TUN 接管设置影响）</td></tr><tr><td><strong>适用场景</strong></td><td><strong>日常主力挂机</strong>（写代码、查资料、看流媒体、用 AI）</td><td><strong>排错验证</strong>（判断是节点故障还是分流规则没覆盖到新域名）</td><td>临时调试本地网络、关闭代理效果但保留软件后台驻留</td></tr></tbody></table></div>
+<p>这张表里藏着一个老手才知道、但新手几乎百分之百会理解偏的细节：<strong>把客户端切到「全局模式」，并不自动等于“所有流量都出国”。</strong></p>
+<p>以 Clash/Mihomo 为例，全局模式做的其实是“跳过 <code>rules:</code> 清单，全部转交给名为 <code>GLOBAL</code> 的策略组”。如果你选了一份奇怪模板，<code>GLOBAL</code> 里默认勾着 <code>DIRECT</code>（直连），开全局照样打不开 Google。同样地，规则模式下原本把香港节点分给网页、美国节点分给 Claude、新加坡节点分给 Disney+，一旦切到全局，这种分工就会瞬间失效——所有请求全挤进 <code>GLOBAL</code> 选中的单一出口里，既抢带宽又容易触发 IP 跳区报错。</p>
+<hr>
+<h2 id="sec-2">分流是什么：一张“从上往下读、命中即停”的路由表</h2>
+<p>很多人把“分流”想得很玄乎，觉得软件像人工智能一样能自动识别哪些网站在国外、哪些在国内。真实情况朴素得多：<strong>分流本质上就是一张按先后顺序排好的条件对照表，专业叫法是路由规则匹配（Routing Rules），内核读取它的原则只有一条铁律——从上往下读，命中即停（First Match Wins）。</strong></p>
+<p>想像一个快递分拣中心：传送带上不断滚过来一个个网络请求包裹，表面贴着目标域名、IP、端口或发起程序名。分拣员手里拿着一叠编好号的规则纸条：</p>
+<ol><li>第 1 条：寄往 <code>company-intranet.local</code> → 进 <strong>直连通道（DIRECT）</strong>；</li><li>第 2 条：命中广告跟踪域名清单 → 直接 <strong>拦截丢弃（REJECT）</strong>；</li><li>第 3 条：<code>openai.com</code> 或 <code>claude.ai</code> → 进 <strong>AI 专属策略组</strong>；</li><li>第 4 条：<code>netflix.com</code>、<code>youtube.com</code> → 进 <strong>流媒体策略组</strong>；</li><li>第 5 条：中国大陆常用域名列表（<code>baidu.com</code>、<code>bilibili.com</code>）→ 进 <strong>直连通道（DIRECT）</strong>；</li><li>第 6 条：目标 IP 归属中国大陆（<code>GEOIP,CN</code>）→ 进 <strong>直连通道（DIRECT）</strong>；</li><li>最后一条（<code>MATCH</code> 或 <code>FINAL</code>）：前面 1 到 6 条全没认出来的请求 → 统统丢进 <strong>兜底代理组（比如 Proxy）</strong>。</li></ol>
+<p>注意看这个顺序里的生死线：<strong>包裹一旦在上面某一行被认领，分拣员立刻出手处理，不再往下多看一眼。</strong> 明白“从上往下、命中即停”，日常 70% 的分流玄学故障都能直接看穿：</p>
+<ul><li>如果手抖把 <code>GEOIP,CN,DIRECT</code> 写到某个需要走代理的国内反向代理域名上面，那条代理规则就永远不生效；</li><li>如果把 <code>MATCH,Proxy</code> 误插进规则表中段，它后面写的所有 <code>DIRECT</code> 规则全都变成废纸，因为 <code>MATCH</code> 会把所有走到这儿的包当场吃掉；</li><li>广告拦截规则和自定义白名单必须放在最顶部：想拦截广告 SDK 得赶在被“国内直连”或“代理兜底”放走之前截下来；反过来，若某个正常工具域名被公共广告规则误杀，只要在广告规则<strong>更上方</strong>加一行 <code>DOMAIN-SUFFIX,xxx.com,DIRECT</code>，就能抢先放行。</li></ul>
+<p>至于最后一行到底是兜底走代理（<code>MATCH,Proxy</code>）还是兜底直连（<code>MATCH,DIRECT</code>），在圈内叫<strong>白名单模式</strong>与<strong>黑名单模式</strong>之争：</p>
+<ul><li><strong>黑名单模式（绕过大陆模式，目前最主流）</strong>：把明确知道属于国内的域名和国内 IP 放进 <code>DIRECT</code>，最后剩下的所有未知海外站点全走代理。优点是哪怕明天国外新上线了一个冷门文档站或 AI 工具，规则库还没来得及收录，它也会自动落到 <code>MATCH,Proxy</code> 里顺利打开；缺点是少数国内小众冷门域名如果没有及时进国内列表，可能会先误走一次代理。</li><li><strong>白名单模式（仅代理已知国外站点）</strong>：只把列表里的海外大站送去代理，其余全部直连。这种思路省心省流量、几乎不会误伤国内服务，但只要你经常查冷门海外技术博客、学术库或新创业产品，就会频繁遇到打不开需要手动加规则的麻烦。</li></ul>
+<p>如果你用的是 <a href="/reviews/guangnianti/">光年梯</a>、<a href="/reviews/jilianyun/">极连云</a>、<a href="/reviews/kuaili/">快狸</a>、<a href="/reviews/sujie/">速界</a> 或 <a href="/reviews/kexinyun/">可信云</a> 这类支持主流订阅的梯子，官方下发的 Clash/小火箭配置绝大多数默认就是<strong>黑名单（绕过大陆）</strong>架构——日常兼顾顺畅度和维护成本，这是最稳妥的选择。</p>
+<hr>
+<h2 id="sec-3">常见的规则类型拆解：客户端到底在匹配什么特征</h2>
+<p>打开一份标准的 Clash（Mihomo）或 Shadowrocket 配置文件，你会看到 <code>rules:</code> 下面密密麻麻写着英文大写关键词。别被吓到，真正高频出现的就下面这九种，看懂它们，自己改两行分流配置完全不求人：</p>
+<div class="table-wrap"><table><thead><tr><th>规则类型</th><th>写法示例</th><th>匹配对象与典型用途</th><th>实战避坑提醒</th></tr></thead><tbody><tr><td><strong><code>DOMAIN</code></strong></td><td><code>DOMAIN,api.github.com,Proxy</code></td><td>精确匹配完整域名，多一个前缀都不算</td><td>只想把某一个特定二级域名送去直连或特定节点时用它</td></tr><tr><td><strong><code>DOMAIN-SUFFIX</code></strong></td><td><code>DOMAIN-SUFFIX,anthropic.com,AI</code></td><td>匹配域名后缀，覆盖主域和所有子域名</td><td><strong>最常用、最精准</strong>，写 <code>anthropic.com</code> 就能管住 <code>claude.ai</code> 之外的相关 API 子域</td></tr><tr><td><strong><code>DOMAIN-KEYWORD</code></strong></td><td><code>DOMAIN-KEYWORD,openai,AI</code></td><td>只要域名字符串里包含这个词就命中</td><td>杀伤面较大，容易误伤国内带同名拼音或英文词的站点，慎用</td></tr><tr><td><strong><code>RULE-SET</code></strong></td><td><code>RULE-SET,cn_domain,DIRECT</code></td><td>引用外部或本地托管的整套规则集文件</td><td>现代配置核心，把上万条同类规则打包成一行，方便定时自动更新</td></tr><tr><td><strong><code>GEOSITE</code></strong></td><td><code>GEOSITE,cn,DIRECT</code></td><td>调用内置或下载的 <code>geosite.dat</code> 域名分类库</td><td>Mihomo / sing-box 常用，维护了 <code>category-ads</code>、<code>google</code>、<code>netflix</code> 等上百个分组</td></tr><tr><td><strong><code>IP-CIDR</code> / <code>IP-CIDR6</code></strong></td><td><code>IP-CIDR,192.168.0.0/16,DIRECT,no-resolve</code></td><td>按 IPv4/IPv6 网段匹配（局域网、特定服务器段）</td><td><strong>强烈建议加上 <code>no-resolve</code></strong>，避免域名请求还没匹配 IP 规则就先触发本地 DNS 查询</td></tr><tr><td><strong><code>GEOIP</code></strong></td><td><code>GEOIP,CN,DIRECT</code></td><td>按目标 IP 所属国家地区数据库匹配</td><td>必须放在域名规则之后作为第二道防线；若不加 <code>no-resolve</code> 会强制解析域名</td></tr><tr><td><strong><code>PROCESS-NAME</code></strong></td><td><code>PROCESS-NAME,WeChat.exe,DIRECT</code></td><td>按本机发起网络请求的软件进程名匹配</td><td><strong>桌面端神级规则</strong>，直接让微信、Steam、迅雷、Docker Desktop 指定出口，不看域名</td></tr><tr><td><strong><code>DST-PORT</code></strong></td><td><code>DST-PORT,22,DIRECT</code></td><td>按目标端口匹配（例如 SSH 的 22 端口、SMTP 端口）</td><td>写代码连国内服务器 SSH 或走特殊游戏端口时常用，注意别误把 443 写死</td></tr><tr><td><strong><code>MATCH</code> / <code>FINAL</code></strong></td><td><code>MATCH,Proxy</code></td><td>兜底规则，前面全没命中时生效</td><td>必须放在整张规则表的<strong>最后一行</strong></td></tr></tbody></table></div>
+<p>这里把 <code>no-resolve</code> 单独拎出来讲，因为它是分流性能里最容易被忽略的细节。假设你访问一个刚被阻断的境外域名 <code>example-blocked.org</code>，前面域名规则没命中它，往下撞到一条没加 <code>no-resolve</code> 的 <code>IP-CIDR</code> 或 <code>GEOIP,CN,DIRECT</code>。此时内核为了判断它的 IP 在不在国内，就会停下来先在本机发起一次 DNS 解析——如果本地直连 DNS 已经被污染或超时，请求还没出门就已经卡死或拿到假 IP 了。加上 <code>no-resolve</code> 后，内核遇到域名类请求会直接跳过纯 IP 规则，交给后面的 <code>MATCH,Proxy</code> 把<strong>原始域名</strong>打包送往远端节点解析（Remote DNS），既快又干净；只有软件直接硬编码连纯数字 IP 时，IP 规则才会直接生效。</p>
+<hr>
+<h2 id="sec-4">策略组（Proxy Groups）是什么：规则只贴标签，策略组才挑节点</h2>
+<p>新手看配置文件时，常常把 <code>rules</code>（规则）和 <code>proxy-groups</code>（策略组）混为一谈。其实两者的分工极其清晰：</p>
+<ul><li><strong>规则（Rules）是“分类员”</strong>：它只负责给流量贴标签，比如“你是 AI 请求”、“你是流媒体”、“你是普通国外网站”、“你是国内直连”。</li><li><strong>策略组（Proxy Groups）是“调度员”</strong>：它负责把标签背后对应的几十条服务器线路组织起来，决定“这一类流量究竟发给香港 01、日本 02 还是新加坡 03”。</li></ul>
+<p>打个最直观的比方：规则决定“去医院看病的人坐救护车，去梯子赶飞机的人坐快轨”；而策略组决定的则是“救护车队里今天 1 号车和 2 号车谁发车，1 号车抛锚了谁顶上”。</p>
+<p>在 <a href="/clients/clash-verge-rev/">Clash Verge Rev</a>、<a href="/clients/shadowrocket/">Shadowrocket</a>、<a href="/clients/stash/">Stash</a> 或 <a href="/clients/sing-box/">sing-box</a> 里，最核心的策略组调度机制有五种，用对场景体验差出两个档次：</p>
+<ol><li><strong><code>select</code>（手动选择组）</strong>：点哪个走哪个，也可以嵌套子策略组（如 <code>🚀 节点选择</code> 下嵌套 <code>🇭🇰 香港</code>、<code>🇺🇸 美国</code>），适合明确锁定某条晚高峰最稳的专线。</li><li><strong><code>url-test</code>（自动测速组）</strong>：定期对 <code>generate_204</code> 等测试地址并发测速，延迟最低者胜出。<strong>痛点在于容差（<code>tolerance</code>）设置</strong>：很多梯子默认不设容差，香港 01（42ms）和香港 02（45ms）每隔 5 分钟互相反超就立刻切换出口 IP。刷普通网页无所谓，但写代码用 Claude 或登录金融后台时频繁换 IP 极易断流或触发风控，建议至少把 <code>tolerance</code> 设为 <code>50</code>–<code>100</code> ms。</li><li><strong><code>fallback</code>（故障转移组）</strong>：<strong>老手最偏爱的稳态方案。</strong> 按顺序死守排第一的主用节点，只要它心跳正常（哪怕延迟波动几十毫秒）绝不乱跳；只有彻底超时断连才毫秒级切去 2 号备用，恢复后再切回。AI 办公、远程 SSH、跨境后台场景下，<code>fallback</code> 比 <code>url-test</code> 稳得多。</li><li><strong><code>load-balance</code>（负载均衡组）</strong>：把并发请求轮询或哈希拆给多个节点。<strong>切勿用于需要登录态的网站</strong>（同一会话刚从香港发包、下一秒变成新加坡 IP 会直接被踢下线），只适合无状态爬虫或静态资源拉取。</li><li><strong>内建动作 <code>DIRECT</code> / <code>REJECT</code> / <code>REJECT-DROP</code></strong>：<code>DIRECT</code> 走直连；<code>REJECT</code> 立刻向程序返回拒绝信号防止傻等超时；<code>REJECT-DROP</code> 静默丢包，专治被拒后每秒疯狂重连的统计 SDK，省电也省日志空间。</li></ol>
+<p>调校到位的日常配置通常由五层积木组成：</p>
+<ul><li><strong><code>🚀 节点选择（Select）</code></strong>：总入口，日常点选香港/日本低延迟节点或香港 <code>fallback</code> 组；</li><li><strong><code>🤖 AI 服务（Select / Fallback）</code></strong>：专门承接 OpenAI、Claude、Gemini、Cursor，只放美/新/日洁净节点，<strong>剔除香港节点</strong>；</li><li><strong><code>🎬 国际流媒体（Select）</code></strong>：给 Netflix、Disney+、YouTube 用，单独锁一条带解锁标签的新/台/美节点；</li><li><strong><code>🍎 微软与苹果服务（Select）</code></strong>：常把 <code>DIRECT</code> 放第一位，平时走国内 CDN 更快，仅在 OneDrive 或 TestFlight 卡顿时临时切代理；</li><li><strong><code>🐟 漏网之鱼（Select）</code></strong>：对应 <code>MATCH</code> 规则，日常指回总代理，排查国内冷门站是否误走代理时临时切 <code>DIRECT</code> 验证。</li></ul>
+<hr>
+<h2 id="sec-5">为什么日常必须用规则模式：算一笔延迟与流量的真实账</h2>
+<p>还是有很多嫌麻烦的朋友会问：“我就买个大流量套餐，开个全局模式省心不行吗？反正国内网站经过香港专线也能打开啊。”</p>
+<p>话是没错，但真正把<strong>全局模式当日常</strong>跑过半个月的人，基本都会被以下四个现实问题教做人：</p>
+<ol><li><strong>国内网站被分到代理时会怎样：绕地球半圈加上“冤枉钱”烧流量</strong>：哪怕是延迟最低的 IEPL/IPLC 广港专线，数据包也得从你家宽带跨省送去香港机房，再绕回阿里云或 B 站杭州机房。直连原本 10ms–25ms，绕一圈直接跳到 60ms–140ms；更肉疼的是流量账单——按专线单价每 GB ¥0.12–¥0.25 算（如 <a href="/go/guangnianti/" rel="nofollow sponsored noopener" target="_blank">光年梯</a> 基础月付 ¥18/120GB 约 ¥0.15/GB，<a href="/go/jilianyun/" rel="nofollow sponsored noopener" target="_blank">极连云</a> 旗舰 ¥60/500GB 约 ¥0.12/GB，<a href="/go/edgenova/" rel="nofollow sponsored noopener" target="_blank">边缘节点</a> 入门 ¥25/100GB 约 ¥0.25/GB），看几场 4K 国产剧或用网盘同步 20GB 素材，一晚上就花掉三五块钱，一个月下来核心额度直接烧穿（若遇高倍率节点消耗更快，可参考 <a href="/wiki/traffic-multiplier/">节点倍率原理</a>）。</li><li><strong>金融、电商与政务 App 风控弹窗</strong>：银行、支付宝、淘宝、12306 和微信支付对 IP 画像极其敏感。账号刚在上海电信登录，转眼出口变成东京或新加坡机房，轻则反复弹滑块、12306 报“网络异常”，重则触发人脸核验或临时限制交易。</li><li><strong>本地 CDN 就近调度失效</strong>：国内视频、音乐与游戏更新包依赖运营商智能 DNS 调度到最近的城市边缘节点。境外节点代发 DNS 后，CDN 会把海外或跨网慢节点塞给你，千兆宽带跑成几兆每秒。</li><li><strong>单通道高并发拥堵</strong>：后台开着钉钉传大文件、浏览器开几十个国内标签和系统更新，全挤进同一条代理隧道会抢占并发端口，直接拖慢真正需要访问的海外文档与 AI 请求。</li></ol>
+<hr>
+<h2 id="sec-6">什么时候才需要临时切到全局模式（以及全局也救不了的 3 种情况）</h2>
+<p>既然日常全靠规则模式，那客户端留着「全局模式（Global）」这个按钮难道是摆设？当然不是。在真实排错场景下，全局模式是一把极好用的<strong>控制变量手术刀</strong>。</p>
+<p>当你遇到下面这四种情况时，就该果断临时切一下全局：</p>
+<ol><li><strong>怀疑某网站打不开是因为分流规则漏网了</strong></li></ol>
+<p>比如你在写代码时发现某个新出的海外文档站、冷门学术数据库或者刚上线的 AI 工具一直转圈超时，或者网页排版错乱（主域名走了代理，但加载静态 JS/CSS 的二级 CDN 域名被国内规则误判直连了）。这时切到「全局模式」刷新一下页面：如果瞬间秒开，<strong>100% 证明节点没问题，纯属规则表没覆盖到它</strong>。接下来查一下浏览器开发者工具或客户端连接日志，把缺的域名补进代理规则，再切回规则模式即可。</p>
+<ol><li><strong>排查节点本身是不是“死节点”</strong></li></ol>
+<p>有时规则模式下打开 Google 没反应，新手容易陷入自我怀疑：“是不是我的配置文件写错了？是不是本地 DNS 挂了？”切到全局模式并选中那条具体节点直接访问 <code>https://1.1.1.1</code> 或 <code>https://www.google.com</code>——如果连全局都不通，那基本就是节点超时、梯子线路波动或者本地与节点之间网络中断，不用再去瞎改分流规则了。</p>
+<ol><li><strong>测试梯子节点对特定流媒体的真实解锁能力</strong></li></ol>
+<p>很多流媒体服务（如 Netflix、Disney+、TikTok、ChatGPT 网页版）除了主域名，还会校验十几个隐藏的鉴权域名或第三方风控域名。如果你在规则模式下总提示“所在地区不可用”，可以临时切一次全局并选中目标节点，看看是不是因为规则漏放了某个验证子域导致“分流劈叉”（主站走美国，验证接口走了香港或直连，直接判死刑）。</p>
+<ol><li><strong>临时极简环境（如干净浏览器单开海外业务）</strong></li></ol>
+<p>极少数时候，一台专门拿来跑跨境后台或只开海外单页面的备用虚拟机/测试机，上面没有任何国内软件，临时开全局省得配规则。</p>
+<p>不过，我在帮人远程排错时经常碰到另一个哭笑不得的现象：对方信誓旦旦说“我都开全局模式了，终端里 <code>curl google.com</code> 还是超时！”或者“我开全局了，可微信里还是打不开那个境外链接！”</p>
+<p><strong>全局模式也不是万能钥匙，遇到以下 3 种情况，切全局一样救不了：</strong></p>
+<ul><li><strong>情况 A：流量根本没进代理客户端的门（未开 TUN，仅开系统代理）</strong></li></ul>
+<p>在 Windows 和 macOS 上，“系统代理（System Proxy）”只是一个礼貌的告示牌——浏览器、大部分主流应用会主动去读它，但终端命令行（PowerShell、Git、curl、Python pip、Docker）、部分 Electron 套壳客户端或者 UDP 协议软件根本无视系统代理。流量连代理软件的门都没进，你把模式切成全局也没用，必须开启 <strong>TUN 模式（虚拟网卡接管全局底层流量）</strong> 或在终端配置环境变量 <code>HTTP_PROXY</code>。</p>
+<ul><li><strong>情况 B：<code>GLOBAL</code> 策略组选错了对象</strong></li></ul>
+<p>前面提过一次，但在排错中太常见了：点成全局模式后，忘了去「代理」列表里展开名为 <code>GLOBAL</code> 的那一行，里面默认指着 <code>DIRECT</code> 或者指着一个已经红叉超时的节点。</p>
+<ul><li><strong>情况 C：浏览器的安全 DNS（DoH）抢跑与旧连接缓存</strong></li></ul>
+<p>Chrome、Edge 默认开启了“使用安全 DNS”或自带缓存。当你刚刚在规则模式下把某个域名误直连并拿到了一个被污染的 IP 后，哪怕切到全局模式，浏览器短时间内还会死抱着旧的 TCP 连接或旧 DNS 缓存继续连那个错误 IP，必须强刷页面（Ctrl+F5）或重启一下浏览器标签/清空 DNS 缓存才能见到效果。</p>
+<hr>
+<h2 id="sec-7">在常见客户端里切换模式：别在菜单里找错了开关</h2>
+<p>搞明白原理之后，真正动手点软件时还有个现实门槛：<strong>不同客户端对“规则、全局、直连”的叫法不完全一样，而且经常把“流量接管开关”和“出站模式开关”拆在两个地方。</strong> 下面把目前桌面端和移动端最常用的五款软件一次标清楚：</p>
+<h3 id="sec-8">1. Clash Verge Rev（Windows / macOS / Linux）</h3>
+<p>在 <a href="/clients/clash-verge-rev/">Clash Verge Rev 教程</a> 里最容易搞混的两个位置：</p>
+<ul><li><strong>模式切换在哪里</strong>：点左侧菜单的 <strong>「代理（Proxies）」</strong>，面板最顶部正中间就能看到并排的三个按钮：<strong><code>规则</code> / <code>全局</code> / <code>直连</code></strong>。平时保持在 <strong><code>规则</code></strong>，下方会出现梯子下发的各个策略组卡片。</li><li><strong>容易踩的坑</strong>：很多人只点上面的 <code>规则</code>，忘了去 <strong>「设置（Settings）」</strong> 里打开 <strong>「系统代理」</strong> 或 <strong>「TUN 模式」</strong>。记住：<strong>系统代理和 TUN 决定“流量进不进软件”，顶部的规则/全局/直连决定“进来的流量怎么分”</strong>。两者缺一不可。</li></ul>
+<h3 id="sec-9">2. Shadowrocket（iOS / iPadOS 小火箭）</h3>
+<p><a href="/clients/shadowrocket/">Shadowrocket</a> 没用“规则/全局/直连”这六个字，它的主界面中间那一栏叫 <strong>「全局路由（Global Routing）」</strong>，点进去有四个选项：</p>
+<ul><li><strong><code>配置（Config）</code></strong>：<strong>等于规则模式</strong>，日常 99% 时间选它。它会读取配置文件或远程下发的规则，自动把国内应用放行直连、海外请求送进代理。</li><li><strong><code>代理（Proxy）</code></strong>：<strong>等于全局模式</strong>，所有连接强行经过当前选中的服务器节点。<strong>特别提醒</strong>：iPhone 上测试完切记立刻改回「配置」，否则 iCloud 照片备份、微信视频号缓存会瞬间把月流量跑空。</li><li><strong><code>直连（Direct）</code></strong>：<strong>等于直连模式</strong>，所有流量直接走本地 Wi-Fi 或蜂窝网络。</li><li><strong><code>场景（Scene）</code></strong>：根据当前连接的 Wi-Fi 名称（SSID）或蜂窝网络状态自动切换路由方案，适合在“公司特殊内网直连”和“家里正常规则分流”之间无缝切换。</li></ul>
+<h3 id="sec-10">3. v2rayN（Windows / Linux）</h3>
+<p>使用 <a href="/clients/v2rayn/">v2rayN</a> 的老手都知道，它的逻辑和 Clash 系略微不同，控制开关藏在软件最底部的状态栏（或主界面下方两个下拉菜单）里：</p>
+<ul><li><strong>左边管“流量入口”（系统代理）</strong>：分为 <code>清除系统代理</code>、<code>自动配置系统代理</code>、<code>不改变系统代理</code>；如果需要接管终端或游戏，还要打开顶部的 <code>启用 Tun</code>。</li><li><strong>右边管“分流模式”（路由 / Routing）</strong>：常见内置方案是 <code>绕过大陆（Bypass mainland）</code>（即经典黑名单规则模式）、<code>黑名单</code>、<code>全局（Global）</code>、<code>直连（Direct）</code>。部分新版内核（如切换到 Mihomo 核心）也可以在面板里直接切换规则策略。</li></ul>
+<h3 id="sec-11">4. sing-box（全平台新一代通用内核）</h3>
+<p><a href="/clients/sing-box/">sing-box</a> 本身极度克制，原生桌面/移动端 App 的首页非常简洁，<strong>没有花哨的顶部模式切换栏</strong>，分流规则和策略组全都在导入的 JSON 配置里写死（由 <code>route.rules</code> 和 <code>route.final</code> 决定）。如果你习惯像 Clash 那样在网页控制台点选 <code>Rule / Global / Direct</code>，需要在 JSON 的 <code>experimental.clash_api</code> 里开启面板接口，通过浏览器打开本地控制台（如 Yacd 或 MetaCubeXD）进行实时切换。</p>
+<h3 id="sec-12">5. Stash（iOS / macOS）</h3>
+<p><a href="/clients/stash/">Stash</a> 完全兼容 Clash 配置体系，主界面直接提供 <strong><code>规则 / 直连 / 全局</code></strong> 三个清晰切换项。它的亮点在于支持更直观的「覆写（Override）」和按网络环境自动切策略，比如连上家里路由器走全套规则，出门切 5G 时自动关闭耗流量的高画质测速。</p>
+<hr>
+<h2 id="sec-13">让某个网站固定走某个节点：3 种从顺手到硬核的做法</h2>
+<p>总有那么几个高频场景，通用规则满足不了你：比如你想让日常查资料走香港低延迟节点，但打开 <code>claude.ai</code> 或 <code>chatgpt.com</code> 时必须固定走美国洁净节点；或者你想让公司内网域名 <code>*.corp.example.com</code> 永远直连，绝不经过梯子服务器。</p>
+<p>这里按操作门槛从低到高给出三种稳妥方案：</p>
+<h3 id="sec-14">做法一：直接利用梯子现成的专属策略组（零代码）</h3>
+<p>像光年梯、极连云、快狸、速界这类维护到位的梯子，下发的订阅里通常已经帮你拆出了 <code>🤖 AI 工具</code>、<code>🎬 流媒体</code>、<code>🎮 游戏</code> 等独立策略组。<strong>最省事的办法就是根本别去改全局模式，直接在规则模式下展开对应的子策略组</strong>：把总代理选成 <code>🇭🇰 香港 01</code>，把 <code>🤖 AI 工具</code> 单独锁死在 <code>🇺🇸 美国 02</code>，这样浏览器同时开着 GitHub 和 Claude 时，两边自动各走各的出口，互不打架。</p>
+<h3 id="sec-15">做法二：在 Clash Verge Rev 里用“全局扩展配置（Merge）”把规则插到最顶部</h3>
+<p>很多梯子不建议直接去编辑原订阅文件，因为一旦点了“更新订阅”，你手改的规则全会被远程新文件覆盖冲掉。<strong>正确的姿势是使用「全局扩展配置（Merge YAML）」或「全局扩展脚本（Script）」</strong>，让客户端每次更新完订阅后，自动把你的私有规则“置顶”插进规则表第一批。</p>
+<p>在 Clash Verge Rev 里，右键点击「订阅」页签右上角的 <strong>「全局扩展配置」</strong>，填入下面这段规范的 YAML：</p>
+<pre><code class="lang-yaml"># 使用 prepend-rules 将自定义规则插入到原有规则列表的最前方（优先级最高）
+prepend-rules:
+  # 1. 让公司内网与常用本地工具绝对直连，防止误走代理
+  - DOMAIN-SUFFIX,corp.example.com,DIRECT
+  - DOMAIN-SUFFIX,localtest.me,DIRECT
+  - PROCESS-NAME,WeChat.exe,DIRECT
+
+  # 2. 强制指定某个小众网站或 AI 服务固定走特定策略组/节点
+  - DOMAIN-SUFFIX,claude.ai,🤖 AI 服务
+  - DOMAIN-SUFFIX,anthropic.com,🤖 AI 服务
+  - DOMAIN-SUFFIX,cursor.sh,🤖 AI 服务
+
+  # 3. 遇到被公共规则误杀的正常网站，置顶放行（DIRECT 或走代理）
+  - DOMAIN-SUFFIX,ad-blocked-by-mistake.com,DIRECT</code></pre>
+<p>保存后在订阅卡片上开启该扩展配置，再去「规则」页签搜索 <code>claude.ai</code>，就能亲眼看到它已经排在最前面。注意：<strong>这里的策略组名字（比如 <code>🤖 AI 服务</code>）必须和你当前订阅里已有的某个策略组名称一模一样（包括 Emoji 和空格）</strong>，否则内核重载时会报错回退。</p>
+<p>如果你手里只有节点列表，还想顺便给某个特定网站单独建一个只包含指定国家的 <code>fallback</code>（故障转移）组，也可以用一段极简的 JavaScript 全局扩展脚本来动态生成策略组并置顶规则。对于会写两行 JS 的开发者来说，这比手动改 YAML 更灵活，换了新梯子也能直接复用。</p>
+<h3 id="sec-16">做法三：sing-box JSON 路由片段示范</h3>
+<p>如果你使用的是 <a href="/clients/sing-box/">sing-box</a>，它的分流规则写在 <code>route</code> 字段里，同样严格遵循“从上到下、先命中先走”的原则，只是参数变成了标准 JSON 数组：</p>
+<pre><code class="lang-json">{
+  &quot;route&quot;: {
+    &quot;rules&quot;: [
+      {
+        &quot;protocol&quot;: &quot;sniff&quot;,
+        &quot;action&quot;: &quot;sniff&quot;
+      },
+      {
+        &quot;domain_suffix&quot;: [&quot;corp.example.com&quot;, &quot;baidu.com&quot;],
+        &quot;outbound&quot;: &quot;direct&quot;
+      },
+      {
+        &quot;domain_suffix&quot;: [&quot;claude.ai&quot;, &quot;anthropic.com&quot;, &quot;openai.com&quot;],
+        &quot;outbound&quot;: &quot;AI-Node-Group&quot;
+      },
+      {
+        &quot;rule_set&quot;: [&quot;geosite-cn&quot;, &quot;geoip-cn&quot;],
+        &quot;outbound&quot;: &quot;direct&quot;
+      }
+    ],
+    &quot;final&quot;: &quot;Proxy-Select&quot;,
+    &quot;auto_detect_interface&quot;: true
+  }
+}</code></pre>
+<p>里面第一条 <code>sniff</code>（域名嗅探）非常关键：当某些软件先拿到 IP 再发起连接时，客户端通过读取 TLS 握手包里的 SNI 信息把真实域名反推出来，后面的 <code>domain_suffix</code> 规则才能精准生效。</p>
+<hr>
+<h2 id="sec-17">规则集更新与“去广告规则”的副作用：为什么规则不是越多越好</h2>
+<p>早年折腾代理时，圈内流行过一股风潮：恨不得往配置文件里塞进几十万条域名规则和全套去广告清单，觉得规则行数越多越高级。跑过两年实测你会发现，<strong>盲目堆规则集不仅拖慢软件启动速度、吃光路由器内存，还经常制造出各种莫名其妙的“断网假象”。</strong></p>
+<h3 id="sec-18">规则集（Rule-Providers）与 MRS 二进制格式</h3>
+<p>现代客户端（如 Mihomo 内核、sing-box）已经基本告别把几万行文本直接硬写进主配置文件的做法，而是通过 <code>rule-providers</code>（规则集引用）按需拉取远程托管列表：</p>
+<ul><li><strong>常规文本 vs MRS / SRS 二进制规则集</strong>：旧式文本规则加载 10 万条域名可能要占用几十 MB 内存且匹配略慢；2026 年主流配置普遍采用 Mihomo 的 <code>.mrs</code> 或 sing-box 的 <code>.srs</code> 编译后二进制规则集，内存占用能压到原来的十分之一，匹配耗时微秒级。</li><li><strong>更新周期建议</strong>：在配置文件里把 <code>interval</code> 设成 <code>86400</code>（每 24 小时更新一次）甚至一周更新一次完全够用。千万别设成几分钟或每小时拉一次远程规则——一旦 GitHub 或托管镜像临时抽风，客户端反复重试拉取失败反而会在日志里疯狂刷红字报错。</li></ul>
+<h3 id="sec-19">广告拦截规则（REJECT）的 4 个真实副作用</h3>
+<p>梯子下发的默认配置里，经常会自带一组叫 <code>🛑 广告拦截</code> 或 <code>🍃 应用净化</code> 的策略组（默认指向 <code>REJECT</code>）。如果你平时用着顺手倒也无妨，但一旦遇到以下几种诡异情况，八成是广告规则下手太重了：</p>
+<ol><li><strong>微信公众号文章里的外链、淘宝/京东优惠券跳转打不开</strong></li></ol>
+<p>电商推广和公众号统计大量使用诸如 <code>click.taobao.com</code>、<code>s.click</code>、各类联盟跳转短链域名。在激进的广告拦截列表里，这些追踪域名全被划成了 <code>REJECT</code>。结果你在群里点开朋友发的商品链接，页面直接卡成空白页或者提示“无法打开网页”。</p>
+<ol><li><strong>国内视频站或网盘 App 弹窗报错、一直转圈</strong></li></ol>
+<p>不少客户端内置了反广告屏蔽检测机制——只要发现前贴片广告接口返回了连接被拒（<code>REJECT</code>），主视频播放器干脆直接罢工黑屏，弹出一句“请关闭广告屏蔽插件后重试”。</p>
+<ol><li><strong>App 登录发不出验证码、支付回调卡死</strong></li></ol>
+<p>某些 App 把账号安全风控 SDK 或支付结果统计接口写在了和广告共用的域名底下，一旦拦截，点“获取短信验证码”或者付完款跳转回 App 的那一刻就会永远转圈。</p>
+<ol><li><strong>日志里疯狂刷屏、手机异常发热</strong></li></ol>
+<p>部分流氓 App 被 <code>REJECT</code> 拒掉一次之后，不会老老实实放弃，而是在后台每隔 0.5 秒疯狂重新发起连接，把手机的唤醒锁死，耗电量比不开拦截还高。</p>
+<p><strong>排查与解决只需三步：</strong> 遇到疑似被误杀打不开的功能，先打开客户端的 <strong>「连接（Connections）」</strong> 或 <strong>「日志（Logs）」</strong> 页面，在搜索框过滤关键词 <code>REJECT</code>，看最近几秒钟到底是哪几个域名被毙掉了；然后把确实需要用到的域名通过上面讲过的 <code>prepend-rules</code> 加一条 <code>DOMAIN-SUFFIX,被误杀域名,DIRECT</code> 置顶放行即可。如果嫌反复折腾麻烦，直接把配置里的 <code>🛑 广告拦截</code> 策略组手动切到 <code>DIRECT</code>（交给浏览器里可控性更高的 uBlock Origin 插件去管网页广告），体验往往干脆得多。</p>
+<hr>
+<h2 id="sec-20">最容易把人绕晕的 5 个分流误区</h2>
+<p>聊了这么多实操，还有五个我在帮同事排错时反复撞见的“思维误区”，放在一起集中划掉：</p>
+<h3 id="sec-21">误区一：分不清 Fake-IP 和 Redir-Host，看到 <code>198.18.0.1</code> 以为中病毒了</h3>
+<p>在 Clash/Mihomo 设置里经常能看到增强模式分为 <code>Fake-IP</code> 和 <code>Redir-Host</code>：</p>
+<ul><li><strong>Fake-IP</strong>：请求 <code>google.com</code> 时不等远程 DNS 返回真实 IP，瞬间塞给系统一个 <code>198.18.x.x</code> 段假 IP，立刻发包并把原始域名交给远端节点解析。优点是零本地 DNS 等待延迟且无视污染；缺点是 P2P 下载、局域网穿透或终端 <code>ping</code> 域名显示 <code>198.18.0.5</code> 时会受干扰，把对应域名放进 <code>fake-ip-filter</code> 排除名单即可。</li><li><strong>Redir-Host</strong>：老实先查真实 IP 再转发，遇到本地 DNS 不干净或慢时响应略逊一筹。日常桌面与手机端保持默认 Fake-IP 即可。</li></ul>
+<h3 id="sec-22">误区二：开着浏览器的“安全 DNS（DoH）”，暗中废掉了域名分流</h3>
+<p>Chrome、Edge 和 Firefox 在设置里都藏着一个「使用安全 DNS（DNS over HTTPS）」开关。如果你在浏览器里把它开成 Cloudflare 或阿里公共 DoH，请求还没走到代理软件之前，浏览器就已经自己把域名偷偷解成 IP 了！代理软件收到请求时只看到一串冷冰冰的 IP 地址，根本看不见原始域名，于是你精心编写的 <code>DOMAIN-SUFFIX</code> 规则全军覆没。<strong>用代理客户端分流时，建议关掉浏览器自带的安全 DNS，把解析权统一交还给代理内核。</strong></p>
+<h3 id="sec-23">误区三：以为开了系统代理，终端、Docker 和游戏也会跟着分流</h3>
+<p>再敲一遍黑板：Windows/macOS 的“系统代理”只对尊重环境变量或系统 API 的软件（浏览器、部分桌面客户端）有效。像 PowerShell、Git SSH、Docker 拉镜像、WSL 子系统、Python <code>pip</code>、游戏客户端，<strong>如果不开启 TUN 模式（虚拟网卡接管全局底层流量），它们根本不会经过你的代理规则表</strong>。做开发写代码，建议直接用管理员权限打开 TUN 模式。</p>
+<h3 id="sec-24">误区四：同时导入两家梯子订阅，以为节点能自动互相做主备</h3>
+<p>新手常问：“我买了两家梯子，都在 Clash 里点更新了，怎么点 A 梯子的配置里面看不到 B 梯子的节点？”因为每一份订阅都是独立完整的 Profile 文件，切换 Profile 就等于整套替换规则与节点池。想把多家梯子的节点拼在一起做双保险自动故障转移，需要用到客户端的「订阅合并/Sub-Store」功能，把节点集合统一引入同一套主规则模板里，而不是简单地交替点击两个订阅文件。</p>
+<h3 id="sec-25">误区五：给 AI 策略组配了自动测速（url-test），每五分钟换一次 IP</h3>
+<p>前面拆策略组时提过，ChatGPT、Claude、Cursor、Midjourney 对异常 IP 跳跃极其敏感。把 AI 组挂在每隔 300 秒重测一次延迟的 <code>url-test</code> 上，相当于你写一篇长提示词写到一半，后台偷偷把你从美国西雅图换到了圣何塞，下一轮对话直接弹出 403 或被迫重新过人机验证。<strong>AI 专组务必手动 <code>select</code> 锁死，或者用 <code>fallback</code> 故障转移。</strong></p>
+<hr>
+<h2 id="sec-26">结合分流体验与真实账单：2026 年 精选专线梯子选型对比</h2>
+<p>把分流规则搞明白之后，一个非常现实的好处立刻就能兑现：<strong>以前你以为每个月非得买 300GB 才够用，规则跑干净之后把国产剧、网盘、系统更新全部放进 <code>DIRECT</code>，很多纯办公/开发/查资料用户一个月实际走的海外流量其实只有 30GB–50GB。</strong> 省下来的钱，完全可以拿去买线路更稳的 IEPL/IPLC 专线，而不是去赌廉价中转节点的晚高峰丢包率。</p>
+<p>下面结合我们在梯子指南实测追踪的 <strong>光年梯、极连云、快狸、速界、边缘节点、可信云</strong> 精选专线梯子，专门从<strong>“客户端分流自由度 + 规则适配省心度 + 套餐单价真实账单”</strong>三个维度拉一张横向对照表，把每家的真本事和短板摆在明面上：</p>
+<div class="table-wrap"><table><thead><tr><th>排名</th><th>梯子名称</th><th>线路与协议底座</th><th>客户端与分流支持方式</th><th>代表套餐（打折前原价）</th><th>折算单价参考</th><th>专属优惠码</th><th>分流场景适配与核心短板</th></tr></thead><tbody><tr><td><strong>1</strong></td><td><strong>光年梯</strong></td><td>IEPL 专线 · VLESS</td><td>自研客户端 + Clash / 小火箭 / v2rayN / sing-box 全兼容</td><td><strong>年付小包 ¥89/年（50GB/月）</strong>&lt;br&gt;基础 ¥18/月（120GB/月）&lt;br&gt;晋级 ¥34/月（220GB）&lt;br&gt;专业 ¥68/月（450GB）&lt;br&gt;至尊 ¥130/月</td><td>年付折 ¥7.4/月&lt;br&gt;基础约 ¥0.15/GB（叠码 8 折后更低）</td><td><code>GNT80</code>（8折）</td><td>新手可用自研傻瓜端，老手可直接上 Clash/sing-box 精细分流，性价比全站最高；<strong>短板：无不限时按量包</strong></td></tr><tr><td><strong>2</strong></td><td><strong>极连云</strong></td><td>IPLC 专线 · 不限在线设备数</td><td>Clash / Shadowrocket / v2rayN 等主流通用客户端（无自研端）</td><td><strong>年付小包 ¥96/年（60GB/月）</strong>&lt;br&gt;基础 ¥18/月（100GB）&lt;br&gt;进阶 ¥32/月（200GB）&lt;br&gt;旗舰 ¥60/月（500GB）&lt;br&gt;尊享 ¥122/月（1TB）&lt;br&gt;<strong>不限时 ¥399（600GB）</strong></td><td>年付折 ¥8/月&lt;br&gt;大流量低至 ¥0.12/GB</td><td><code>JLY888</code></td><td>套餐形态最全，<strong>6 家唯一带不限时包且不限设备</strong>，大流量高性价比；<strong>短板：18元档比光年梯少 20GB，无自研客户端</strong></td></tr><tr><td><strong>3</strong></td><td><strong>快狸</strong></td><td>IEPL 专线 · VLESS · 2024 年开业</td><td>自研客户端 + Clash / Shadowrocket 通用订阅</td><td>基础 ¥15/月（50GB）&lt;br&gt;小狸 ¥22/月（100GB）&lt;br&gt;<strong>灵狸 ¥35/月（250GB，甜点档）</strong>&lt;br&gt;夜狸 ¥95/月（500GB）&lt;br&gt;天狸 ¥180/月（1TB）</td><td>灵狸甜点档约 ¥0.14/GB</td><td><code>kl888</code></td><td>¥15 低门槛试水友好，250GB 中档性价比亮眼，流媒体与日常均衡；<strong>短板：缺百元内年付小包与不限时包，高流量单价贵过前二</strong></td></tr><tr><td><strong>4</strong></td><td><strong>速界</strong></td><td>IEPL 专线 · VLESS · 2024 年开业</td><td>自研客户端 + Clash / Shadowrocket 通用订阅</td><td>基础 ¥15/月（50GB）&lt;br&gt;极速 ¥25/月（130GB）&lt;br&gt;超速 ¥50/月（260GB）&lt;br&gt;光速 ¥99/月（550GB）&lt;br&gt;跃迁 ¥200/月（1TB）</td><td>入门 ¥0.30/GB&lt;br&gt;260GB 约 ¥0.19/GB</td><td><code>sujie888</code></td><td>明确主打 ChatGPT / Claude / Gemini / Cursor 等 AI 生产力；<strong>短板：同流量段单价偏贵，流媒体不是重点</strong></td></tr><tr><td><strong>5</strong></td><td><strong>边缘节点</strong></td><td>全线 IEPL 专线（1 倍率）· VLESS · 60+ 节点</td><td><strong>仅支持官方客户端</strong>（不支持 Clash / 小火箭导入）</td><td>基础 ¥25/月（100GB/月）</td><td>约 ¥0.25/GB</td><td><code>xk808</code></td><td>1 倍率 IEPL 底子硬、含少见马来西亚节点、不限设备、官端零配置；<strong>短板：入门单价最高，无法用第三方客户端自定义分流</strong></td></tr><tr><td><strong>6</strong></td><td><strong>可信云</strong></td><td>IEPL 专线 · VLESS · 2024 年开业</td><td><strong>仅支持第三方客户端订阅导入</strong>（Clash / 小火箭等）</td><td>小包 ¥15/月（60GB）&lt;br&gt;基础 ¥25/月（150GB）&lt;br&gt;标准 ¥50/月（300GB）&lt;br&gt;专业 ¥100/月（600GB）&lt;br&gt;旗舰 ¥200/月（1.2TB）</td><td>标准/旗舰原价约 ¥0.167/GB（叠 8 折后约 ¥0.133/GB）</td><td><code>kxy80</code>（8折）</td><td>梯度工整、最高 1.2TB、叠 <code>kxy80</code> 划算；<strong>短板：无自研端、对 AI 与流媒体均不做统一解锁保证、设备上限未写明</strong></td></tr></tbody></table></div>
+<p>把本期精选品牌放到实际使用习惯里挑，选型思路其实非常清楚：</p>
+<h3 id="sec-27">1. 光年梯（综合首选 · 规则分流党与新手通吃）</h3>
+<p>如果你希望买一家既能用自研一键客户端省心上手、又随时能导出规范订阅进 Clash Verge Rev / 小火箭 / sing-box 自己写 <code>prepend-rules</code> 精细分流的主力梯子，<a href="/reviews/guangnianti/">光年梯深度测评</a> 的综合表现排第一当之无愧。</p>
+<ul><li><strong>算账细节</strong>：把规则模式跑干净之后，轻度用户直接冲它的<strong>限时年付小包 ¥89/年（每月 50GB，折合 ¥7.4/月）</strong>，再叠加 <strong>8 折优惠码 <code>GNT80</code></strong>，一年下来只需一杯多咖啡的成本，专门用来跑 AI 对话、查技术文档和刷网页绰绰有余；主力月付档 ¥18/月直接给到 120GB（原价约 ¥0.15/GB，比同为 ¥18 的极连云多出 20GB），追流媒体或日常办公也有 ¥34/220GB、¥68/450GB 和 ¥130 至尊版（超大流量档，以官网结算页实时标注为准）平滑承接。唯一需要提前知道的短板是它没有“不限时按量包”。可点击 <a href="/go/guangnianti/" rel="nofollow sponsored noopener" target="_blank">前往光年梯官网</a> 查看实时库存与节点列表。</li></ul>
+<h3 id="sec-28">2. 极连云（多设备家庭/开发团队 &amp; 备用不限时首选）</h3>
+<p>极连云（Hyper Link）是 当前收录中唯一同时把<strong>不限在线设备数</strong>、<strong>百元内年付小包</strong>和<strong>不限时按量包</strong>全部做齐的选手。如果你家里手机、平板、主力 PC、NAS 软路由加起来七八台设备都要挂着规则模式，或者你想找一条压箱底的长期备用线路防止主力梯子临时维护，<a href="/reviews/jilianyun/">极连云深度测评</a> 非常值得看。</p>
+<ul><li><strong>算账细节</strong>：日常轻量分流可选 ¥96/年（60GB/月，折合 ¥8/月）；大流量用户直接看旗舰 ¥60/500GB 或尊享 ¥122/1TB，单价压到每 GB 仅 ¥0.12；而 <strong>¥399 一次性 600GB 不限时套餐</strong> 配合分流规则拿来做低频备用线，用上一两年都不用操心续费。结账记得填优惠码 <strong><code>JLY888</code></strong>。它屈居第二纯粹是因为 ¥18 入门月付（100GB）流量少于光年梯，且没有自研傻瓜客户端，需要你自己用 Clash 或小火箭导入订阅（不过对于正在看这篇分流教程的你来说几乎不是门槛）。<a href="/go/jilianyun/" rel="nofollow sponsored noopener" target="_blank">前往极连云官网</a>。</li></ul>
+<h3 id="sec-29">3. 快狸（250GB 甜点档均衡之选）</h3>
+<p>2024 年开业的快狸（KuaiLi）在套餐节奏上踩得很有特点：既给了 ¥15/50GB 的低价月付试水门槛，又把 <strong>灵狸 ¥35/月（250GB/月，折合 ¥0.14/GB）</strong> 做成了非常亮眼的甜点档，同时提供自研端和 Clash/小火箭通用订阅，流媒体与日常分流表现均衡。如果你一个月的有效代理流量（看 4K YouTube、Netflix 外加日常查资料）刚好卡在 150GB–250GB 这个区间，它比买 100GB 怕超标、买 500GB 又用不完来得正好。短板在于缺少百元内年付小包和不限时套餐，且 ¥95/500GB、¥180/1TB 的高流量档单价贵过前两名。优惠码 <strong><code>kl888</code></strong>，详情见 <a href="/reviews/kuaili/">快狸深度测评</a> 与 <a href="/go/kuaili/" rel="nofollow sponsored noopener" target="_blank">前往快狸官网</a>。</p>
+<h3 id="sec-30">4. 速界（AI 生产力专精线）</h3>
+<p>速界（SpeedWorld）同样是 2024 年开业、支持自研 + Clash/小火箭双端，但它的产品定位和前面三家拉开了差异——专门针对 ChatGPT、Claude、Gemini、Cursor 这类 AI 生产力工具做线路和出口优化。如果你平常用代码编辑器跑大模型 API、不怎么在代理下刷重度 4K 长视频，选 ¥15/月（50GB）或极速版 ¥25/月（130GB），配合规则模式把 <code>AI</code> 域名组直接挂在它上面，稳妥省心。但它的短板也同样明显：到了中高流量档性价比不如前三家（超速版 260GB 要 ¥50，快狸 250GB 只要 ¥35；跃迁版 1TB 要 ¥200），且流媒体不是它的主攻方向。优惠码 <strong><code>sujie888</code></strong>，可参考 <a href="/reviews/sujie/">速界深度测评</a> 或 <a href="/go/sujie/" rel="nofollow sponsored noopener" target="_blank">前往速界官网</a>。</p>
+<h3 id="sec-31">5. 边缘节点（仅官端 · 零折腾强迫症备选）</h3>
+<p>边缘节点（EdgeNova）的线路底子其实非常硬：全线 1 倍率 IEPL 专线、VLESS 协议、60+ 节点里甚至包含很少见的马来西亚节点，而且不限设备数。但把它排在第 5 位有两个直接影响你分流玩法的硬伤：<strong>第一，它入门就是 ¥25/月（100GB，约 ¥0.25/GB），单价是 6 家中最高的；第二，它只允许使用官方客户端，完全不支持导入 Clash、Shadowrocket 或软路由。</strong> 换句话说，如果你彻底不想研究规则表、只求买回来装个官方客户端点“连接”就能自动分流（且需要不限设备或马来西亚节点），它很省心；但凡你习惯用 Clash Verge Rev、sing-box 自己写规则、开 TUN 接管 Terminal，那边缘节点直接劝退。优惠码 <strong><code>xk808</code></strong>，详情见 <a href="/reviews/edgenova/">边缘节点深度测评</a> 与 <a href="/go/edgenova/" rel="nofollow sponsored noopener" target="_blank">前往边缘节点官网</a>。</p>
+<h3 id="sec-32">6. 可信云（老手纯订阅备选 · 无统一解锁承诺）</h3>
+<p>2024 年开业的可信云（KeXinYun）走的是另一个极端——<strong>完全没有自研客户端，只提供第三方客户端订阅导入</strong>，套餐梯度工整（从 ¥15/60GB 小包一路铺到 ¥200/1.2TB 旗舰），叠加 <strong>8 折优惠码 <code>kxy80</code></strong> 之后单位流量价格相当有竞争力。但官方风格极其保守：对 AI 与流媒体均不做统一解锁保证，设备在线上限也没有在明面上写死。所以它不适合指望买来就自动帮你搞定 Netflix 或 Claude 解锁的新人，更适合自己懂客户端调试、会手工拆策略组、单纯需要一条大流量纯订阅 IEPL 备线的老手。详情见 <a href="/reviews/kexinyun/">可信云深度测评</a> 与 <a href="/go/kexinyun/" rel="nofollow sponsored noopener" target="_blank">前往可信云官网</a>。</p>
+<hr>
+<h2 id="sec-33">高频实战问答（Q&amp;A）</h2>
+<h3 id="sec-34">1. 日常挂着规则模式，手机和电脑电量、网速会有明显损耗吗？</h3>
+<p>只要不塞几十万行广告拦截或每分钟高频测速，现代内核（Mihomo / sing-box）在规则模式下内存仅几十 MB、CPU 占用几乎可忽略，直连国内站也能跑满本地宽带。手机端注意别留会疯狂后台重连的激进 <code>REJECT</code> 规则即可。</p>
+<h3 id="sec-35">2. 怎么确认某个网站当前到底走了直连还是走了哪个节点？</h3>
+<p>打开客户端的 <strong>「连接（Connections）」</strong> 实时面板，在搜索框输入目标域名（如 <code>github.com</code> 或 <code>taobao.com</code>）后刷新网页，每条连接都会明确显示命中的规则名称（如 <code>RuleSet(cn)</code> 或 <code>MATCH</code>）与最终出口链（<code>DIRECT</code> 或 <code>🚀 节点选择 -&gt; 🇭🇰 香港 01</code>）。</p>
+<h3 id="sec-36">3. 为什么明明开了「全局模式」，微信和 QQ 还是能正常收发国内消息？</h3>
+<p>微信、QQ 走加密长连接，只要节点没封端口，绕道香港或新加坡照样能连回国内机房（只是延迟变高、传图耗梯子流量且可能触发安全提示）；若只开了系统代理没开 TUN，部分桌面 IM 通道甚至根本没进代理。</p>
+<h3 id="sec-37">4. 客户端规则更新老是报错超时，订阅还能正常用吗？</h3>
+<p>能。节点订阅与远程规则集（<code>rule-providers</code>）是分开拉取的，规则集拉取失败时内核会自动沿用本地缓存的旧规则文件，不影响正常上网，有需要时再手动刷新或换规则镜像源即可。</p>
+<h3 id="sec-38">5. 看 B 站或打国服游戏时，需要先退出代理软件吗？</h3>
+<p>在规则模式下<strong>完全不用退出</strong>，国内音视频默认直连；国服端游若只开系统代理也不会吃代理。如果开启了 TUN 模式打游戏，建议把游戏进程用 <code>PROCESS-NAME</code> 置顶 <code>DIRECT</code>，或打游戏时临时切到「直连模式」免去虚拟网卡转发波动。</p>
+<h3 id="sec-39">6. 切回「规则模式」后，刚才全局能开的网页又打不开了怎么办？</h3>
+<p>这正说明节点没问题，纯属该域名被误判进了 <code>DIRECT</code> 或 <code>REJECT</code>。照第 2 题去「连接」面板搜出具体域名和命中规则，用 <code>prepend-rules</code> 置顶一条 <code>DOMAIN-SUFFIX,域名,🚀 节点选择</code> 即可根治。</p>
+<h3 id="sec-40">7. 公司内网 VPN 和梯子代理客户端同时开，为什么直接断网？</h3>
+<p>传统企业 VPN（AnyConnect、WireGuard、OpenVPN）和代理的「TUN 模式」会互相抢占虚拟网卡与默认路由表。<strong>关掉代理 TUN，只留“系统代理 + 规则模式”</strong>，并把公司内网域名和 <code>10.0.0.0/8</code>、<code>172.16.0.0/12</code>、<code>192.168.0.0/16</code> 加进 <code>DIRECT</code> 和系统代理忽略列表，即可各走各的互不打架。</p>
+<h3 id="sec-41">8. 担心刚买入门套餐手误开全局跑光流量，怎么选套餐更稳？</h3>
+<p>手机小火箭养成“开代理测完立刻切回配置”的习惯；选套餐时先靠规则模式把国内直连剥离干净，预算敏感可以先用 <a href="/go/guangnianti/" rel="nofollow sponsored noopener" target="_blank">光年梯</a> 的 ¥89/年（50GB/月，叠 <code>GNT80</code>）或 ¥18/月（120GB），既能自研一键又能通用分流；家里多设备怕月初跑爆，可再配一条 <a href="/go/jilianyun/" rel="nofollow sponsored noopener" target="_blank">极连云</a> 的 ¥399（600GB 不限时包，叠 <code>JLY888</code>）兜底，完全不怕月底断粮。</p></div>
+        <div class="inline-pick">
+    <div>
+      <div style="margin-bottom:4px"><span class="badge badge-top">2026 编辑部实测首推</span></div>
+      <strong>第 1 名 光年梯（¥89/年·50GB/月，码 <code>GNT80</code>）</strong> ·
+      <strong>第 2 名 极连云（¥96/年·60GB/月 + 不限时包，码 <code>JLY888</code>）</strong>
+      <div style="font-size:13.5px;color:var(--muted);margin-top:4px">均为 IEPL/IPLC 专线，支持主流客户端，新手闭眼选前两名基本不踩坑。</div>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <a class="btn btn-primary btn-sm" href="/go/guangnianti/" rel="nofollow sponsored noopener" target="_blank">直达光年梯 →</a>
+      <a class="btn btn-outline btn-sm" href="/go/jilianyun/" rel="nofollow sponsored noopener" target="_blank">直达极连云 →</a>
+    </div>
+  </div>
+        <section style="margin-top:32px;padding-top:20px;border-top:1px solid var(--border)">
+          <h3 style="margin:0 0 12px">延伸阅读</h3>
+          <div class="card-grid-3"><a class="card" href="/wiki/subscription/" style="padding:14px;display:block;text-decoration:none">
+            <strong style="color:var(--ink);font-size:14.5px;display:block;margin-bottom:4px">梯子订阅链接是什么：原理、格式与泄露后怎么办</strong>
+            <span style="font-size:12.5px;color:var(--muted)">约 12,578 字 →</span>
+          </a><a class="card" href="/wiki/nodes/" style="padding:14px;display:block;text-decoration:none">
+            <strong style="color:var(--ink);font-size:14.5px;display:block;margin-bottom:4px">梯子节点是什么：名称怎么读、延迟怎么看、该选哪个</strong>
+            <span style="font-size:12.5px;color:var(--muted)">约 20,249 字 →</span>
+          </a><a class="card" href="/wiki/traffic-multiplier/" style="padding:14px;display:block;text-decoration:none">
+            <strong style="color:var(--ink);font-size:14.5px;display:block;margin-bottom:4px">梯子流量倍率是什么意思：同样用 1GB，为什么有的节点扣 2GB</strong>
+            <span style="font-size:12.5px;color:var(--muted)">约 21,949 字 →</span>
+          </a><a class="card" href="/wiki/protocols/" style="padding:14px;display:block;text-decoration:none">
+            <strong style="color:var(--ink);font-size:14.5px;display:block;margin-bottom:4px">梯子协议对比：SS、VMess、Trojan、VLESS、Hysteria2、TUIC、AnyTLS</strong>
+            <span style="font-size:12.5px;color:var(--muted)">约 21,380 字 →</span>
+          </a><a class="card" href="/wiki/airport-vs-vpn/" style="padding:14px;display:block;text-decoration:none">
+            <strong style="color:var(--ink);font-size:14.5px;display:block;margin-bottom:4px">自建节点还是买梯子：三种方式怎么选</strong>
+            <span style="font-size:12.5px;color:var(--muted)">约 20,002 字 →</span>
+          </a><a class="card" href="/wiki/tun-mode/" style="padding:14px;display:block;text-decoration:none">
+            <strong style="color:var(--ink);font-size:14.5px;display:block;margin-bottom:4px">TUN 模式和系统代理有什么区别：为什么有的软件不走代理</strong>
+            <span style="font-size:12.5px;color:var(--muted)">约 23,941 字 →</span>
+          </a></div>
+        </section>
+      </article>
+      <aside class="article-sidebar">
+        <div class="toc-box"><h3>本页目录</h3><ul class="toc-list"><li class="toc-h2"><a href="#sec-1">一张表看清三种模式的区别：它们到底改变了什么</a></li><li class="toc-h2"><a href="#sec-2">分流是什么：一张“从上往下读、命中即停”的路由表</a></li><li class="toc-h2"><a href="#sec-3">常见的规则类型拆解：客户端到底在匹配什么特征</a></li><li class="toc-h2"><a href="#sec-4">策略组（Proxy Groups）是什么：规则只贴标签，策略组才挑节点</a></li><li class="toc-h2"><a href="#sec-5">为什么日常必须用规则模式：算一笔延迟与流量的真实账</a></li><li class="toc-h2"><a href="#sec-6">什么时候才需要临时切到全局模式（以及全局也救不了的 3 种情况）</a></li><li class="toc-h2"><a href="#sec-7">在常见客户端里切换模式：别在菜单里找错了开关</a></li><li class="toc-h3"><a href="#sec-8">1. Clash Verge Rev（Windows / macOS / Linux）</a></li><li class="toc-h3"><a href="#sec-9">2. Shadowrocket（iOS / iPadOS 小火箭）</a></li><li class="toc-h3"><a href="#sec-10">3. v2rayN（Windows / Linux）</a></li><li class="toc-h3"><a href="#sec-11">4. sing-box（全平台新一代通用内核）</a></li><li class="toc-h3"><a href="#sec-12">5. Stash（iOS / macOS）</a></li><li class="toc-h2"><a href="#sec-13">让某个网站固定走某个节点：3 种从顺手到硬核的做法</a></li><li class="toc-h3"><a href="#sec-14">做法一：直接利用梯子现成的专属策略组（零代码）</a></li><li class="toc-h3"><a href="#sec-15">做法二：在 Clash Verge Rev 里用“全局扩展配置（Merge）”把规则插到最顶部</a></li><li class="toc-h3"><a href="#sec-16">做法三：sing-box JSON 路由片段示范</a></li><li class="toc-h2"><a href="#sec-17">规则集更新与“去广告规则”的副作用：为什么规则不是越多越好</a></li><li class="toc-h3"><a href="#sec-18">规则集（Rule-Providers）与 MRS 二进制格式</a></li><li class="toc-h3"><a href="#sec-19">广告拦截规则（REJECT）的 4 个真实副作用</a></li><li class="toc-h2"><a href="#sec-20">最容易把人绕晕的 5 个分流误区</a></li><li class="toc-h3"><a href="#sec-21">误区一：分不清 Fake-IP 和 Redir-Host，看到 198.18.0.1 以为中病毒了</a></li><li class="toc-h3"><a href="#sec-22">误区二：开着浏览器的“安全 DNS（DoH）”，暗中废掉了域名分流</a></li><li class="toc-h3"><a href="#sec-23">误区三：以为开了系统代理，终端、Docker 和游戏也会跟着分流</a></li><li class="toc-h3"><a href="#sec-24">误区四：同时导入两家梯子订阅，以为节点能自动互相做主备</a></li><li class="toc-h3"><a href="#sec-25">误区五：给 AI 策略组配了自动测速（url-test），每五分钟换一次 IP</a></li><li class="toc-h2"><a href="#sec-26">结合分流体验与真实账单：2026 年 精选专线梯子选型对比</a></li><li class="toc-h3"><a href="#sec-27">1. 光年梯（综合首选 · 规则分流党与新手通吃）</a></li><li class="toc-h3"><a href="#sec-28">2. 极连云（多设备家庭/开发团队 &amp; 备用不限时首选）</a></li><li class="toc-h3"><a href="#sec-29">3. 快狸（250GB 甜点档均衡之选）</a></li><li class="toc-h3"><a href="#sec-30">4. 速界（AI 生产力专精线）</a></li><li class="toc-h3"><a href="#sec-31">5. 边缘节点（仅官端 · 零折腾强迫症备选）</a></li><li class="toc-h3"><a href="#sec-32">6. 可信云（老手纯订阅备选 · 无统一解锁承诺）</a></li><li class="toc-h2"><a href="#sec-33">高频实战问答（Q&amp;A）</a></li><li class="toc-h3"><a href="#sec-34">1. 日常挂着规则模式，手机和电脑电量、网速会有明显损耗吗？</a></li><li class="toc-h3"><a href="#sec-35">2. 怎么确认某个网站当前到底走了直连还是走了哪个节点？</a></li><li class="toc-h3"><a href="#sec-36">3. 为什么明明开了「全局模式」，微信和 QQ 还是能正常收发国内消息？</a></li><li class="toc-h3"><a href="#sec-37">4. 客户端规则更新老是报错超时，订阅还能正常用吗？</a></li><li class="toc-h3"><a href="#sec-38">5. 看 B 站或打国服游戏时，需要先退出代理软件吗？</a></li><li class="toc-h3"><a href="#sec-39">6. 切回「规则模式」后，刚才全局能开的网页又打不开了怎么办？</a></li><li class="toc-h3"><a href="#sec-40">7. 公司内网 VPN 和梯子代理客户端同时开，为什么直接断网？</a></li><li class="toc-h3"><a href="#sec-41">8. 担心刚买入门套餐手误开全局跑光流量，怎么选套餐更稳？</a></li></ul></div>
+        <div class="side-pick">
+      <h3>2026 前三名直达</h3>
+      <div style="display:grid;gap:10px;font-size:13.5px">
+        <div style="padding-bottom:10px;border-bottom:1px solid var(--border)">
+          <div><strong>#1 光年梯</strong> <span class="badge badge-accent">94分</span></div>
+          <div style="color:var(--muted);margin:3px 0">限时年付小包（首推） ¥89/年</div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px">
+            <a class="btn btn-primary btn-sm" href="/go/guangnianti/" rel="nofollow sponsored noopener" target="_blank">官网</a>
+            <button class="coupon-btn" type="button" data-copy="GNT80">GNT80</button>
+          </div>
+        </div><div style="padding-bottom:10px;border-bottom:1px solid var(--border)">
+          <div><strong>#2 极连云</strong> <span class="badge badge-accent">91分</span></div>
+          <div style="color:var(--muted);margin:3px 0">限时年付套餐（首推） ¥96/年</div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px">
+            <a class="btn btn-primary btn-sm" href="/go/jilianyun/" rel="nofollow sponsored noopener" target="_blank">官网</a>
+            <button class="coupon-btn" type="button" data-copy="JLY888">JLY888</button>
+          </div>
+        </div><div style="padding-bottom:10px;border-bottom:1px solid var(--border)">
+          <div><strong>#3 快狸</strong> <span class="badge badge-accent">87分</span></div>
+          <div style="color:var(--muted);margin:3px 0">灵狸套餐（甜点档） ¥35/月</div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px">
+            <a class="btn btn-primary btn-sm" href="/go/kuaili/" rel="nofollow sponsored noopener" target="_blank">官网</a>
+            <button class="coupon-btn" type="button" data-copy="kl888">kl888</button>
+          </div>
+        </div>
+      </div>
+    </div>
+      </aside>
+    </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h4>梯子指南 · 2026 精选专线梯子实测与网络配置手册</h4>
+        <p style="margin:0 0 10px">本站持续实测并精选真实可用的专线梯子（当前收录 6 家代表品牌，后续按实测表现持续扩充），拒绝大水漫灌式榜单，所有套餐价格与优惠码定期核对。</p>
+        <p style="margin:0;font-size:13px">最近更新：2026-12-09 · <a href="/rss.xml">RSS 订阅</a> · <a href="/sitemap.xml">网站地图</a></p>
+      </div>
+      <div>
+        <h4>精选榜单</h4>
+        <ul>
+          <li><a href="/ranking/">2026 梯子排行榜</a></li>
+          <li><a href="/tier-list/">梯子天梯榜</a></li>
+          <li><a href="/reviews/">精选深度测评</a></li>
+          <li><a href="/compare/">一对一深度对比</a></li>
+          <li><a href="/providers/">优惠码汇总</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>知识与教程</h4>
+        <ul>
+          <li><a href="/recommend/">18 类场景推荐</a></li>
+          <li><a href="/guides/">新手选购指南</a></li>
+          <li><a href="/clients/">客户端配置教程</a></li>
+          <li><a href="/ai/">AI 工具网络设置</a></li>
+          <li><a href="/issues/">故障排查大全</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>关于本站</h4>
+        <ul>
+          <li><a href="/methodology/">评分与排名方法</a></li>
+          <li><a href="/database/">2026 数据报告</a></li>
+          <li><a href="/changelog/">更新日志</a></li>
+          <li><a href="/about/">关于梯子指南</a></li>
+          <li><a href="/disclaimer/">免责声明</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 梯子指南 (tizizhinan.cc). 保留所有权利。</span>
+      <span>本站含推广返利链接，但不影响真实排名与优缺点披露。</span>
+    </div>
+  </div>
+</footer>
+<script src="/assets/app.js?v=20261209" defer></script>
+</body>
+</html>

@@ -1,0 +1,517 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Codex CLI 终端代理设置 2026：HTTPS_PROXY、ALL_PROXY 与 TUN 的用法 - 梯子指南</title>
+<meta name="description" content="2026 最新实战长文：围绕「Codex CLI 终端代理设置 2026：HTTPS_PROXY、ALL_PROXY 与 TUN 的用法」拆解核心原理、实操步骤与避坑细节，并结合光年梯、极连云、快狸、速界、边缘节点、可信云 6 家精选专线给出选型建议。">
+<meta name="keywords" content="codex,Codex CLI 终端代理设置 2026,梯子指南,梯子推荐 2026,梯子推荐,翻墙梯子推荐 2026,便宜梯子,IEPL专线梯子,IPLC梯子,光年梯">
+<link rel="canonical" href="https://tizizhinan.cc/ai/codex/">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name="theme-color" content="#0f766e">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="梯子指南">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="Codex CLI 终端代理设置 2026：HTTPS_PROXY、ALL_PROXY 与 TUN 的用法 - 梯子指南">
+<meta property="og:description" content="2026 最新实战长文：围绕「Codex CLI 终端代理设置 2026：HTTPS_PROXY、ALL_PROXY 与 TUN 的用法」拆解核心原理、实操步骤与避坑细节，并结合光年梯、极连云、快狸、速界、边缘节点、可信云 6 家精选专线给出选型建议。">
+<meta property="og:url" content="https://tizizhinan.cc/ai/codex/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Codex CLI 终端代理设置 2026：HTTPS_PROXY、ALL_PROXY 与 TUN 的用法 - 梯子指南">
+<meta name="twitter:description" content="2026 最新实战长文：围绕「Codex CLI 终端代理设置 2026：HTTPS_PROXY、ALL_PROXY 与 TUN 的用法」拆解核心原理、实操步骤与避坑细节，并结合光年梯、极连云、快狸、速界、边缘节点、可信云 6 家精选专线给出选型建议。">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="梯子指南" href="/rss.xml">
+<link rel="stylesheet" href="/assets/app.css?v=20261209">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://tizizhinan.cc/#org","name":"梯子指南","url":"https://tizizhinan.cc/"},{"@type":"WebSite","@id":"https://tizizhinan.cc/#site","url":"https://tizizhinan.cc/","name":"梯子指南","alternateName":"2026 精选专线梯子实测与网络配置手册","inLanguage":"zh-CN","publisher":{"@id":"https://tizizhinan.cc/#org"},"potentialAction":{"@type":"SearchAction","target":"https://tizizhinan.cc/search/?q={search_term_string}","query-input":"required name=search_term_string"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://tizizhinan.cc/"},{"@type":"ListItem","position":2,"name":"AI 网络指南","item":"https://tizizhinan.cc/ai/"},{"@type":"ListItem","position":3,"name":"Codex CLI 终端代理设置：在终端里怎么走代理","item":"https://tizizhinan.cc/ai/codex/"}]},{"@type":"Article","headline":"Codex CLI 终端代理设置：在终端里怎么走代理","description":"2026 最新实战长文：围绕「Codex CLI 终端代理设置 2026：HTTPS_PROXY、ALL_PROXY 与 TUN 的用法」拆解核心原理、实操步骤与避坑细节，并结合光年梯、极连云、快狸、速界、边缘节点、可信云 6 家精选专线给出选型建议。","datePublished":"2026-11-01","dateModified":"2026-12-09","author":{"@type":"Organization","name":"梯子指南编辑部"},"publisher":{"@id":"https://tizizhinan.cc/#org"},"mainEntityOfPage":"https://tizizhinan.cc/ai/codex/"}]}</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand-link" href="/">
+      <span class="brand-mark">梯</span>
+      <span>梯子指南<span class="brand-sub">tizizhinan.cc</span></span>
+    </a>
+    <nav class="main-nav" id="mainNav" aria-label="主导航">
+      <a href="/">首页</a><a href="/ranking/">排行榜</a><a href="/reviews/">梯子测评</a><a href="/recommend/">分类推荐</a><a href="/compare/">对比</a><a href="/ai/">AI 指南</a><a href="/clients/">客户端</a><a href="/issues/">故障排查</a>
+      <details class="nav-dropdown">
+        <summary>更多 ▾</summary>
+        <div class="nav-dropdown-menu"><a href="/tier-list/">天梯榜</a><a href="/guides/">选购指南</a><a href="/wiki/">百科词典</a><a href="/network/">线路与地区</a><a href="/providers/">品牌与优惠码</a><a href="/database/">数据报告</a><a href="/articles/">全部文章</a><a href="/methodology/">测评标准</a></div>
+      </details>
+    </nav>
+    <div class="header-actions">
+      <a class="icon-btn" href="/search/" aria-label="站内搜索">🔍 搜索</a>
+      <button class="icon-btn" id="themeToggle" type="button" aria-label="切换深浅色">☾ 深色</button>
+      <button class="icon-btn mobile-toggle" id="mobileToggle" type="button" aria-label="菜单">☰</button>
+    </div>
+  </div>
+</header>
+
+<main>
+<nav class="breadcrumb container" aria-label="面包屑"><a href="/">首页</a><span>/</span><a href="/ai/">AI 网络指南</a><span>/</span><span>Codex CLI 终端代理设置：在终端里怎么走代理</span></nav>
+    <div class="container article-layout">
+      <article class="article-main">
+        <header class="article-header">
+          <div><span class="badge badge-accent">AI 网络指南</span></div>
+          <h1>Codex CLI 终端代理设置：在终端里怎么走代理</h1>
+          <div class="article-meta">
+            <span>作者：梯子指南编辑部</span>
+            <span>更新于：2026-12-09</span>
+            <span>字数：约 29,294 字</span>
+          </div>
+        </header>
+        <div class="inline-pick">
+    <div>
+      <div style="margin-bottom:4px"><span class="badge badge-top">2026 编辑部实测首推</span></div>
+      <strong>第 1 名 光年梯（¥89/年·50GB/月，码 <code>GNT80</code>）</strong> ·
+      <strong>第 2 名 极连云（¥96/年·60GB/月 + 不限时包，码 <code>JLY888</code>）</strong>
+      <div style="font-size:13.5px;color:var(--muted);margin-top:4px">均为 IEPL/IPLC 专线，支持主流客户端，新手闭眼选前两名基本不踩坑。</div>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <a class="btn btn-primary btn-sm" href="/go/guangnianti/" rel="nofollow sponsored noopener" target="_blank">直达光年梯 →</a>
+      <a class="btn btn-outline btn-sm" href="/go/jilianyun/" rel="nofollow sponsored noopener" target="_blank">直达极连云 →</a>
+    </div>
+  </div>
+        <div class="prose"><h2 id="sec-1">先说结论：Codex CLI 和所有命令行工具一样，系统代理管不住它</h2>
+<p>前阵子帮团队里几个新来的后端配 OpenAI Codex CLI（<code>npm install -g @openai/codex</code>），几乎每个人一上来都会踩同一个坑：浏览器里 <code>chatgpt.com</code> 秒开，GPT-5 / o3 对话丝滑得很，可一回到终端敲 <code>codex</code>，屏幕上立刻甩出一行红字 <code>Connection error</code>、<code>stream disconnected before completion</code>，或者干脆卡在 OAuth 登录回调上一直转圈。</p>
+<p>你问他挂梯子没，他肯定把客户端截图甩给你：“开了啊，规则模式，系统代理开关是绿的！”</p>
+<p>问题恰恰出在这里。<strong>浏览器乖乖听操作系统“系统代理（System Proxy）”的招呼，但绝大多数命令行工具天生不理这一套。</strong>不管你用 macOS 的 Terminal / iTerm2，还是 Windows 上的 PowerShell / CMD / Git Bash，抑或是 Linux 和 WSL2，Codex CLI 本质上是一个跑在终端进程里的 HTTP/WebSocket 客户端——官方新版早已从早期 Node.js 逐步转向 Rust 原生二进制发行，它底层发请求时只认两样东西：</p>
+<ol><li><strong>当前终端会话里的环境变量</strong>：也就是 <code>HTTPS_PROXY</code>、<code>HTTP_PROXY</code>、<code>ALL_PROXY</code> 和 <code>NO_PROXY</code>；</li><li><strong>操作系统内核级的虚拟网卡流量接管</strong>：也就是代理客户端里的 <strong><a href="/wiki/tun-mode/">TUN 虚拟网卡模式</a></strong>（以前叫 Enhanced Mode / 增强模式）。</li></ol>
+<p>先把一句话结论拍在这儿，省得你看到一半迷糊：</p>
+<ul><li><strong>临时测试、轻度跑一两个仓库、平时需要精细区分国内/国外终端流量</strong>：在当前终端里 export 一次 <code>HTTPS_PROXY</code> 和 <code>ALL_PROXY</code>（或者在 Shell 配置文件里写好 <code>proxy_on</code> / <code>proxy_off</code> 开关函数），用完就关，干净利落。</li><li><strong>重度使用 Codex CLI 连续改代码、还要连带跑 <code>npm</code>/<code>pip</code>/<code>cargo</code>/<code>git</code> 拉依赖、或者人在 WSL2 / Docker / 编辑器集成终端里</strong>：<strong>直接开 Clash Verge Rev、Sing-box 或 v2rayN 的 TUN 模式</strong>，比到处贴环境变量省心十倍，也少踩八成玄学报错。</li><li><strong>无论你用环境变量还是 TUN，出口地区必须避开中国香港和澳门</strong>：OpenAI 对 API 与 ChatGPT OAuth 地区的风控卡得很死，香港节点延迟再低也会吃 <code>403 unsupported_country_territory</code>。美西、日本、新加坡、台湾才是正道。</li></ul>
+<p>如果你手头还没有一条专门应付海外 AI 终端的工具线路，可以先记住几个经过长期实测、不乱跳 IP 的备选：预算极低只想给终端挂个长驻专车，<a href="/reviews/guangnianti/">光年梯</a>（年付小包 ¥89/年·50GB/月，叠优惠码 <code>GNT80</code>）和<a href="/reviews/jilianyun/">极连云</a>（¥96/年·60GB/月，或 ¥399 一次性 600GB 不限时按量包）性价比最顶；想花 15 块钱按月试试，<a href="/reviews/kuaili/">快狸</a> 和主打 AI 场景的<a href="/reviews/sujie/">速界</a> 都可以直接开月付 50GB。后面第六部分我会把本期精选品牌专线和终端工具的适配细节掰开揉碎了讲。</p>
+<hr>
+<h2 id="sec-2">四个代理环境变量各管什么：别再闭眼复制导出命令</h2>
+<p>上网搜终端代理教程，十篇里有九篇直接给你甩四行代码让你复制粘贴，却不告诉你为什么有时候写了反而报错，或者写了 <code>ALL_PROXY</code> 后本地数据库连不上。先把这四个变量的分工拆明白，以后遇到任何 CLI 工具都能自己排错。</p>
+<h3 id="sec-3">1. <code>HTTP_PROXY</code> 与 <code>HTTPS_PROXY</code>：90% 场景的主力</h3>
+<ul><li><strong><code>HTTP_PROXY</code></strong>：只管明文 <code>http://</code> 协议的请求。说实话，2026 年绝大多数正经 API 和 Git 仓库早就全站 HTTPS 了，这个变量主要是兜底一些内网旧服务或本地测试接口。</li><li><strong><code>HTTPS_PROXY</code></strong>：<strong>Codex CLI 最核心的代理变量。</strong> 无论是连接 <code>api.openai.com</code>、ChatGPT 账号登录鉴权域名 <code>auth.openai.com</code>，还是底层流式输出（SSE / WebSocket over TLS），全部走这个变量。</li></ul>
+<p>这里有个很多人写错的细节：<strong>变量值里的协议前缀 <code>http://</code>，指的是“你的本地代理客户端提供的是 HTTP 代理服务”，而不是“它只代理 HTTP 流量”。</strong></p>
+<p>举个例子，<a href="/clients/clash-verge-rev/">Clash Verge Rev</a> 默认混合端口是 <code>7897</code>（既支持 HTTP 也支持 SOCKS5），<a href="/clients/v2rayn/">v2rayN</a> 默认 HTTP 端口是 <code>10809</code>、SOCKS5 端口是 <code>10808</code>。所以你写：</p>
+<pre><code class="lang-bash">export HTTPS_PROXY=&quot;http://127.0.0.1:7897&quot;</code></pre>
+<p>含义是：终端遇到所有 <code>https://</code> 目标请求时，先通过本地 <code>7897</code> 端口发起 <code>HTTP CONNECT</code> 隧道握手，再由代理内核转发到远程节点。<strong>哪怕目标网站是 HTTPS，本地客户端端口用的是 HTTP 代理协议时，这里照样写 <code>http://127.0.0.1:端口</code>，绝对不要手滑写成 <code>https://127.0.0.1:7897</code>！</strong> 一旦写成 <code>https://</code>，客户端尝试跟本地 <code>7897</code> 端口做 TLS 握手，当场就会报 SSL 错误。</p>
+<h3 id="sec-4">2. <code>ALL_PROXY</code>：兜底 SOCKS5 和非标准 HTTP 流量</h3>
+<p><code>ALL_PROXY</code> 像一个大漏斗：当某个命令行程序没有读到 <code>HTTPS_PROXY</code>，或者需要走非纯 HTTP/HTTPS 的传输协议（例如部分 SSH over proxy、特定 gRPC、某些工具偏爱的 SOCKS5 通道）时，就会回头抓 <code>ALL_PROXY</code>。</p>
+<p>平时习惯给 <code>ALL_PROXY</code> 配上 <code>socks5://</code> 或 <code>socks5h://</code>：</p>
+<pre><code class="lang-bash">export ALL_PROXY=&quot;socks5h://127.0.0.1:7897&quot;</code></pre>
+<p><strong>重点看那个字母 <code>h</code>：<code>socks5://</code> 和 <code>socks5h://</code> 差一个字母，区别非常大。</strong></p>
+<ul><li>写 <code>socks5://127.0.0.1:7897</code>：你的本机先做 DNS 解析，把 <code>api.openai.com</code> 解析出一个 IP，再丢给代理。国内运营商 DNS 经常污染或抢答海外 AI 域名，结果就是本机解析出一个假 IP 或者超时 IP，代理软件拿到错的 IP 也无力回天。</li><li>写 <code>socks5h://127.0.0.1:7897</code>（<code>h</code> 代表 Hostname）：终端直接把域名字符串原封不动丢给本地代理内核，由远端海外节点去做干净的 DNS 解析（详情可配合阅读 <a href="/wiki/dns-leak/">DNS 泄露与污染原理</a>）。</li></ul>
+<p>不过踩过 Rust（<code>reqwest</code> 库）和 Go 编译程序的坑的人都知道：<strong>并不是所有 CLI 工具都认 <code>socks5h://</code></strong>，有些老版本库看到 <code>socks5h</code> 会直接报错 <code>invalid proxy scheme</code>，甚至部分 Rust 编译的二进制对带认证或特定格式的 <code>ALL_PROXY</code> 解析不如 <code>HTTPS_PROXY=http://...</code> 稳定。所以实战中最稳妥的组合反而是：</p>
+<ul><li><strong><code>HTTPS_PROXY</code> 和 <code>HTTP_PROXY</code> 指到本地 HTTP/混合端口（<code>http://127.0.0.1:7897</code>）</strong>——让 <code>reqwest</code> / Node <code>undici</code> / <code>curl</code> 优先走这条兼容性最高的通路；</li><li><strong><code>ALL_PROXY</code> 视客户端支持情况写 <code>socks5://127.0.0.1:7897</code> 或同样写 <code>http://127.0.0.1:7897</code></strong>；遇到不支持的提示立刻去掉 <code>h</code> 或统一用 <code>http://</code>。</li></ul>
+<h3 id="sec-5">3. <code>NO_PROXY</code>：最容易被忽略、也最容易把 Codex 弄卡的变量</h3>
+<p>配了前三个变量却忘写 <code>NO_PROXY</code>，是我在同事电脑上见过最搞笑也最折磨人的故障。</p>
+<p>你想想 Codex CLI 平时在本地干什么？</p>
+<ul><li><strong>OAuth 登录回调</strong>：你选 <code>Sign in with ChatGPT</code> 时，Codex 会在本机起一个临时 HTTP 服务器（常见是 <code>http://localhost:1455/auth/callback</code>），浏览器登录完跳回 <code>localhost</code> 交接 Token；</li><li><strong>本地 MCP Server / 本地 Ollama 模型 / 内网 GitLab / 公司私有 npm 仓库</strong>：这些请求的目标全都在 <code>127.0.0.1</code>、<code>localhost</code> 或者 <code>192.168.x.x</code>、<code>10.x.x.x</code> 网段。</li></ul>
+<p>如果你没设 <code>NO_PROXY</code>，一些严格遵守环境变量的 HTTP 库<strong>连访问 <code>http://127.0.0.1:1455</code> 都会先绕一圈发给代理端口</strong>，代理再转回本机或直接按规则拦截，轻则卡住几十秒超时，重则 OAuth 回调失败、连公司的私有代码库都打不开。</p>
+<p>所以只要设代理，<strong>下面这行 <code>NO_PROXY</code> 必须捆绑带着走</strong>：</p>
+<pre><code class="lang-bash">export NO_PROXY=&quot;localhost,127.0.0.1,::1,.local,10.0.0.0/8,172.16.0.0/12,192.168.0.0/16&quot;</code></pre>
+<p>再补充一个冷知识：<strong>大小写问题</strong>。Linux/macOS 世界里，<code>curl</code>、<code>git</code>、Python <code>requests</code>、<code>pip</code>、Rust <code>reqwest</code> 对大小写的脾气各不相同——绝大多数优先读小写 <code>https_proxy</code>，但也有些只认大写 <code>HTTPS_PROXY</code>，而 <code>ALL_PROXY</code> 很多老工具习惯读大写，<code>NO_PROXY</code> 也有工具只认小写 <code>no_proxy</code>。为了杜绝玄学，脚本里最稳的做法是<strong>大小写成对导出</strong>（在 Windows CMD/PowerShell 里环境变量本身不区分大小写，只需写一遍）。</p>
+<h3 id="sec-6">4. 常见代理客户端默认端口速查表</h3>
+<p>别照抄别人的 <code>7890</code> 端口！2026 年各家主流客户端的默认端口早就变过几轮了，先看一眼你电脑上软件的实际监听端口：</p>
+<div class="table-wrap"><table><thead><tr><th>客户端 / 内核</th><th>默认 HTTP / 混合端口</th><th>默认 SOCKS5 端口</th><th>说明与注意事项</th></tr></thead><tbody><tr><td><strong><a href="/clients/clash-verge-rev/">Clash Verge Rev</a></strong>（Mihomo）</td><td><code>7897</code>（混合 Mixed）</td><td><code>7897</code>（混合 Mixed）</td><td>新版普遍用 <code>7897</code>，老版本 Clash for Windows 才是 <code>7890</code></td></tr><tr><td><strong><a href="/clients/v2rayn/">v2rayN</a></strong>（Windows/macOS/Linux）</td><td><code>10809</code>（早期为 <code>10809</code>，新版混合多为 <code>10808</code>）</td><td><code>10808</code></td><td>看软件左下角状态栏显示的 <code>HTTP</code> 和 <code>SOCKS</code> 实际数字为准</td></tr><tr><td><strong><a href="/clients/sing-box/">Sing-box</a></strong> 桌面/命令行端</td><td>视 <code>inbounds</code> 配置（常见 <code>2080</code> / <code>7890</code>）</td><td>视 <code>inbounds</code> 配置</td><td>无固定默认值，打开自己的 <code>config.json</code> 核对 <code>listen_port</code></td></tr><tr><td><strong>自研客户端（光年梯 / 快狸 / 速界 / 边缘节点）</strong></td><td>常见 <code>7890</code>、<code>10809</code> 或随机端口</td><td>部分不直接暴露</td><td>在软件“设置 -&gt; 本地端口/代理端口”查看；若只提供 TUN 则无需填环境变量</td></tr></tbody></table></div>
+<hr>
+<h2 id="sec-7">三种 Shell 与 WSL2 的正确写法（别把协议头写反）</h2>
+<p>不同系统、不同终端的语法完全不一样。最常见的新手事故，就是把 Linux 的 <code>export</code> 敲进 Windows PowerShell，或者在 Windows CMD 里加了双引号结果把引号本身也当成了代理地址的一部分。</p>
+<p>下面按日常主力环境分成四块，确认好你的客户端端口（下面统一以 Clash Verge Rev 默认的 <code>7897</code> 为例，用 v2rayN 的请自行替换成 <code>10809</code> / <code>10808</code>）。</p>
+<h3 id="sec-8">1. macOS / Linux（zsh / bash）</h3>
+<p>macOS 从 Catalina 之后默认就是 <code>zsh</code>，Ubuntu / Debian 等主流 Linux 发行版默认多为 <code>bash</code>，这两种 Shell 的代理导出语法完全一样：</p>
+<pre><code class="lang-bash">export http_proxy=&quot;http://127.0.0.1:7897&quot;
+export https_proxy=&quot;http://127.0.0.1:7897&quot;
+export all_proxy=&quot;socks5://127.0.0.1:7897&quot;
+export no_proxy=&quot;localhost,127.0.0.1,::1,.local,10.0.0.0/8,172.16.0.0/12,192.168.0.0/16&quot;
+
+export HTTP_PROXY=&quot;$http_proxy&quot;
+export HTTPS_PROXY=&quot;$https_proxy&quot;
+export ALL_PROXY=&quot;$all_proxy&quot;
+export NO_PROXY=&quot;$no_proxy&quot;</code></pre>
+<p>如果你用的是比较小众的 <code>fish</code> shell，语法不是 <code>export</code>，得用 <code>set -gx</code>：</p>
+<pre><code class="lang-fish">set -gx HTTP_PROXY &quot;http://127.0.0.1:7897&quot;
+set -gx HTTPS_PROXY &quot;http://127.0.0.1:7897&quot;
+set -gx ALL_PROXY &quot;socks5://127.0.0.1:7897&quot;
+set -gx NO_PROXY &quot;localhost,127.0.0.1,::1,.local&quot;</code></pre>
+<h3 id="sec-9">2. Windows PowerShell（Win10 / Win11 默认蓝框或 Windows Terminal）</h3>
+<p>PowerShell 里设置临时环境变量用的是 <code>$env:</code>，注意<strong>只对当前这个标签页生效</strong>，关闭窗口自动失效：</p>
+<pre><code class="lang-powershell">$env:HTTP_PROXY=&quot;http://127.0.0.1:7897&quot;
+$env:HTTPS_PROXY=&quot;http://127.0.0.1:7897&quot;
+$env:ALL_PROXY=&quot;socks5://127.0.0.1:7897&quot;
+$env:NO_PROXY=&quot;localhost,127.0.0.1,::1,10.0.0.0/8,172.16.0.0/12,192.168.0.0/16&quot;</code></pre>
+<p>如果你临时不想走了，想在当前窗口清空它们，别写 <code>=&quot;&quot;</code>，在 PowerShell 里最干净的删法是移除环境变量项：</p>
+<pre><code class="lang-powershell">Remove-Item Env:HTTP_PROXY, Env:HTTPS_PROXY, Env:ALL_PROXY, Env:NO_PROXY -ErrorAction SilentlyContinue</code></pre>
+<h3 id="sec-10">3. Windows CMD（传统命令提示符黑框）</h3>
+<p>CMD 里用的是 <code>set</code>，这里有一个<strong>巨坑</strong>：<strong><code>set</code> 命令等号两边不能有空格，而且千万不要给 URL 加双引号！</strong> 在 CMD 里如果你写了 <code>set HTTPS_PROXY=&quot;http://127.0.0.1:7897&quot;</code>，很多程序读到的地址首尾会真的多出两个 <code>&quot;</code> 字符，然后直接报错退回。</p>
+<p>正确写法是裸写：</p>
+<pre><code class="lang-bat">set HTTP_PROXY=http://127.0.0.1:7897
+set HTTPS_PROXY=http://127.0.0.1:7897
+set ALL_PROXY=socks5://127.0.0.1:7897
+set NO_PROXY=localhost,127.0.0.1,::1,10.0.0.0/8,172.16.0.0/12,192.168.0.0/16</code></pre>
+<p>在 CMD 里取消当前会话的代理也很简单，等号右边留空就行：</p>
+<pre><code class="lang-bat">set HTTP_PROXY=
+set HTTPS_PROXY=
+set ALL_PROXY=
+set NO_PROXY=</code></pre>
+<h3 id="sec-11">4. Windows WSL2（Ubuntu 子系统跑 Codex CLI 的重灾区）</h3>
+<p>很多 Windows 开发者更习惯在 WSL2（Ubuntu）里跑 Codex CLI，毕竟 Linux 下的工具链、沙盒权限（Landlock/Seatbelt 机制替代）和文件监控更顺手。但只要你一在 WSL2 里照抄 <code>127.0.0.1:7897</code>，十有八九立刻报错 <code>Connection refused</code>。</p>
+<p>原因很简单：<strong>WSL2 默认是 NAT 网络模式</strong>，它有自己独立的一块虚拟网卡。WSL2 里的 <code>127.0.0.1</code> 指的是 Linux 子系统自己，而你的 Clash Verge Rev 或 v2rayN 跑在 Windows 宿主机上！</p>
+<p>解决 WSL2 代理有两条路，挑一条走通就行：</p>
+<ul><li><strong>路子 A（NAT 模式下动态抓取 Windows 宿主机 IP）</strong>：</li></ul>
+<ol><li>先去 Windows 代理客户端里把 <strong>“允许局域网连接（Allow LAN）”</strong> 打开；</li><li>去 Windows 防火墙放行代理客户端的入站流量（很多人的 Allow LAN 开了还是连不上，十有八九被 Windows Defender 防火墙拦截了公用网络入站）；</li><li>在 WSL2 终端里通过网关读取 Windows 宿主机的 IP 并导出：</li></ol>
+<pre><code class="lang-bash"># 获取宿主机默认网关 IP（比读 /etc/resolv.conf 在部分版本上更稳定，也可两者对照）
+HOST_IP=$(ip route show | grep -i default | awk '{ print $3}')
+export HTTP_PROXY=&quot;http://${HOST_IP}:7897&quot;
+export HTTPS_PROXY=&quot;http://${HOST_IP}:7897&quot;
+export ALL_PROXY=&quot;socks5://${HOST_IP}:7897&quot;
+export NO_PROXY=&quot;localhost,127.0.0.1,::1,10.0.0.0/8,172.16.0.0/12,192.168.0.0/16&quot;</code></pre>
+<ul><li><strong>路子 B（Win11 22H2+ 用户最爽的解法：开 WSL2 镜像网络 <code>mirrored</code>）</strong>：</li></ul>
+<p>直接打开 Windows 用户目录 <code>C:\Users\&lt;你的用户名&gt;\.wslconfig</code>，写入下面这几行，然后 PowerShell 运行 <code>wsl --shutdown</code> 重启子系统：</p>
+<pre><code class="lang-ini">[wsl2]
+networkingMode=mirrored
+dnsTunneling=true
+autoProxy=true</code></pre>
+<p>开了 <code>mirrored</code> 之后，WSL2 和 Windows 共享回环地址。此时你不仅在 WSL2 里可以直接用 <code>127.0.0.1:7897</code>，甚至开启 Windows 客户端的 <strong>TUN 模式</strong> 后，WSL2 流量也能跟着一并被系统底层虚拟网卡直接接管，彻底告别每次重启电脑 IP 变来变去的烦恼。</p>
+<hr>
+<h2 id="sec-12">写进 Shell 配置，做到随时开关不污染全局</h2>
+<p>每次开新终端都要敲一遍七八行 <code>export</code>，正常人三天就会烦。但反过来，如果直接把 <code>export HTTPS_PROXY=...</code> 裸写死在 <code>~/.zshrc</code> 或 <code>~/.bashrc</code> 最末尾，又会带来新麻烦：哪天你忘了开代理客户端，打开终端连 <code>git pull</code> 公司内网或者 <code>pip install</code> 清华源全都会卡死报错 <code>Failed to connect to 127.0.0.1 port 7897</code>。</p>
+<p>老手通常用两种更优雅的姿势解决：<strong>快速开关函数</strong>，或者 <strong>单命令前缀封装</strong>。</p>
+<h3 id="sec-13">姿势一：写进 <code>~/.zshrc</code> / <code>~/.bashrc</code> 的 <code>proxy_on</code> 与 <code>proxy_off</code></h3>
+<p>把下面这段代码塞到你的 <code>~/.zshrc</code>（macOS）或 <code>~/.bashrc</code>（Linux/WSL2）末尾。端口按你实际用的改好，保存后执行 <code>source ~/.zshrc</code> 生效：</p>
+<pre><code class="lang-bash"># === 终端代理快捷开关（默认端口 7897，按需修改） ===
+PROXY_PORT=7897
+# 如果是 WSL2 NAT 模式，可把 127.0.0.1 换成动态获取的 HOST_IP
+PROXY_HOST=&quot;127.0.0.1&quot;
+
+proxy_on() {
+    export http_proxy=&quot;http://${PROXY_HOST}:${PROXY_PORT}&quot;
+    export https_proxy=&quot;http://${PROXY_HOST}:${PROXY_PORT}&quot;
+    export all_proxy=&quot;socks5://${PROXY_HOST}:${PROXY_PORT}&quot;
+    export no_proxy=&quot;localhost,127.0.0.1,::1,.local,10.0.0.0/8,172.16.0.0/12,192.168.0.0/16&quot;
+    export HTTP_PROXY=&quot;$http_proxy&quot;
+    export HTTPS_PROXY=&quot;$https_proxy&quot;
+    export ALL_PROXY=&quot;$all_proxy&quot;
+    export NO_PROXY=&quot;$no_proxy&quot;
+    echo &quot;✅ 终端代理已开启 -&gt; ${PROXY_HOST}:${PROXY_PORT}&quot;
+}
+
+proxy_off() {
+    unset http_proxy https_proxy all_proxy no_proxy HTTP_PROXY HTTPS_PROXY ALL_PROXY NO_PROXY
+    echo &quot;⭕ 终端代理已关闭&quot;
+}
+
+proxy_status() {
+    echo &quot;HTTP_PROXY  = ${HTTP_PROXY:-未设置}&quot;
+    echo &quot;HTTPS_PROXY = ${HTTPS_PROXY:-未设置}&quot;
+    echo &quot;ALL_PROXY   = ${ALL_PROXY:-未设置}&quot;
+    echo &quot;NO_PROXY    = ${NO_PROXY:-未设置}&quot;
+}</code></pre>
+<p>这套配好之后，平时进终端什么都不动，国内源飞快；准备用 Codex 干活时顺手敲一句 <code>proxy_on</code>，想看出口状态敲 <code>proxy_status</code>，干完活或者准备切回纯直连环境敲 <code>proxy_off</code>。</p>
+<h3 id="sec-14">姿势二：PowerShell 用户把它放进 <code>$PROFILE</code></h3>
+<p>Windows 上每天用 PowerShell 的朋友一样可以这么玩。先检查并创建配置脚本：</p>
+<pre><code class="lang-powershell">if (!(Test-Path -Path $PROFILE)) { New-Item -ItemType File -Path $PROFILE -Force }
+notepad $PROFILE</code></pre>
+<p>在弹出的记事本里贴入这段：</p>
+<pre><code class="lang-powershell">function proxy_on {
+    param([int]$Port = 7897)
+    $env:HTTP_PROXY=&quot;http://127.0.0.1:$Port&quot;
+    $env:HTTPS_PROXY=&quot;http://127.0.0.1:$Port&quot;
+    $env:ALL_PROXY=&quot;socks5://127.0.0.1:$Port&quot;
+    $env:NO_PROXY=&quot;localhost,127.0.0.1,::1,10.0.0.0/8,172.16.0.0/12,192.168.0.0/16&quot;
+    Write-Host &quot;终端代理已开启 -&gt; 127.0.0.1:$Port&quot; -ForegroundColor Green
+}
+
+function proxy_off {
+    Remove-Item Env:HTTP_PROXY, Env:HTTPS_PROXY, Env:ALL_PROXY, Env:NO_PROXY -ErrorAction SilentlyContinue
+    Write-Host &quot;终端代理已关闭&quot; -ForegroundColor Yellow
+}</code></pre>
+<p>保存后重启一下 PowerShell（如果提示禁止运行脚本，用管理员权限跑一次 <code>Set-ExecutionPolicy RemoteSigned -Scope CurrentUser</code>）。以后甚至可以敲 <code>proxy_on 10809</code> 临时切别的端口。</p>
+<h3 id="sec-15">姿势三：我只想让 <code>codex</code> 自己走代理，不想影响当前终端</h3>
+<p>如果你嫌每次手动开关还是多余，干脆只给 <code>codex</code> 建一个局部包装函数（alias / function）。原理很简单：在启动 <code>codex</code> 的那一瞬把环境变量塞进它自己的子进程里，当前终端里的 <code>npm</code>、<code>git</code> 除非被 <code>codex</code> 作为子进程唤醒，否则完全保持原状：</p>
+<pre><code class="lang-bash"># 放到 ~/.zshrc 或 ~/.bashrc 里
+codex-p() {
+    HTTPS_PROXY=&quot;http://127.0.0.1:7897&quot; \
+    HTTP_PROXY=&quot;http://127.0.0.1:7897&quot; \
+    ALL_PROXY=&quot;socks5://127.0.0.1:7897&quot; \
+    NO_PROXY=&quot;localhost,127.0.0.1,::1,.local&quot; \
+    command codex &quot;$@&quot;
+}</code></pre>
+<p>敲 <code>codex-p</code> 就自动带代理跑，敲 <code>codex</code> 就按默认环境跑，互相不打架。</p>
+<hr>
+<h2 id="sec-16">怎么验证终端已经真的走了代理（4 步验明正身）</h2>
+<p>千万别拿 <code>ping api.openai.com</code> 来测试代理通不通！这是初学者最常犯的错误。</p>
+<p><code>ping</code> 走的是 <strong>ICMP 协议</strong>，根本不走你的 <code>HTTP_PROXY</code> 和 <code>HTTPS_PROXY</code> 环境变量，哪怕你浏览器能上、终端变量也配对了，国内直接 <code>ping</code> 照样显示超时或者返回被污染的虚假 IP；而就算你开了 TUN 模式，很多代理内核也只是伪造了一个本地虚假应答来敷衍 <code>ping</code>。</p>
+<p>想真正确认终端流量已经钻进代理隧道并且出口地区合规，按下面 4 步测，两分钟搞定：</p>
+<h3 id="sec-17">第一步：先看本地监听端口活没活着</h3>
+<p>在终端确认你的代理软件真的在对应端口监听：</p>
+<ul><li><strong>macOS / Linux</strong>：</li></ul>
+<pre><code class="lang-bash">  lsof -i :7897
+  # 或者用 ss / netstat
+  ss -tunlp | grep 7897</code></pre>
+<ul><li><strong>Windows PowerShell</strong>：</li></ul>
+<pre><code class="lang-powershell">  Test-NetConnection 127.0.0.1 -Port 7897
+  # 看到 TcpTestSucceeded : True 才算通；如果报错 False，说明端口填错了或客户端根本没开</code></pre>
+<h3 id="sec-18">第二步：查终端当前的真实出口 IP 和国家代码（<code>loc</code>）</h3>
+<p>直接用 <code>curl</code> 访问带 Cloudflare 诊断头的接口或者专门查出口的接口。我最推荐测试 <code>https://chatgpt.com/cdn-cgi/trace</code> 或 <code>https://api.openai.com</code> 的 TLS 握手，因为这最接近 Codex CLI 真实的链路：</p>
+<pre><code class="lang-bash">curl -s https://chatgpt.com/cdn-cgi/trace</code></pre>
+<p>盯紧返回里的这几行：</p>
+<pre><code class="lang-text">ip=203.0.113.45     # 你当前出口 IP（先对比是不是国内宽带 IP）
+loc=US              # 极其关键！必须是 US / JP / SG / TW 等 OpenAI 支持地区
+colo=LAX            # Cloudflare 接入机房，和节点地区基本一致</code></pre>
+<p>如果返回的是空白、卡死不动、或者 <code>loc=CN</code> / <code>loc=HK</code>，<strong>立刻停手</strong>！</p>
+<ul><li>返回空白或 <code>Connection refused</code>：你的终端根本没吃到代理环境变量，或者端口写错了；</li><li>返回 <code>loc=CN</code>：说明代理客户端在“规则模式”下把流量漏进 <code>DIRECT</code>（直连）了，或者干脆没生效；</li><li>返回 <code>loc=HK</code>：说明你连着香港节点！赶紧去代理软件里把节点切去美国、日本、新加坡或台湾，不然下一步跑 Codex 必吃地区封锁报错。</li></ul>
+<h3 id="sec-19">第三步：测试直连 <code>api.openai.com</code> 的 HTTP 状态码</h3>
+<p>接着测试 API 网关的真实连通性与 TLS 握手速度：</p>
+<pre><code class="lang-bash">curl -I -m 10 https://api.openai.com/v1/models</code></pre>
+<p>注意看输出的结果：<strong>只要返回 <code>HTTP/2 401</code>（因为没带 API Key，OpenAI 网关礼貌地告诉你未授权）或者 <code>403/404</code> JSON 错误，就已经 100% 证明网络通道、DNS 解析、TLS 加密和节点连通性全部打通！</strong> 反过来，如果卡在 <code>Trying ...</code>、<code>SSL_ERROR_SYSCALL</code> 或者 <code>Recv failure: Connection reset by peer</code>，才需要回头查节点或代理配置。</p>
+<h3 id="sec-20">第四步：打开代理软件“连接（Connections）”面板抓现行</h3>
+<p>最后做个闭环确认：打开 Clash Verge Rev 或 v2rayN 的实时连接日志/监控面板，输入关键词 <code>openai</code> 或 <code>chatgpt</code> 过滤，然后在终端里敲一次 <code>codex</code>（哪怕只是登录或发个简单的 <code>hello</code>）。</p>
+<p>如果在连接面板里能亲眼看到发向 <code>api.openai.com:443</code> 或 <code>chatgpt.com:443</code> 的实时连接记录，且右侧“策略/节点”列显示的是你选定的美国或日本专线节点（而不是 <code>DIRECT</code>），那这套通道才算彻底验明正身。</p>
+<hr>
+<h2 id="sec-21">什么时候别折腾环境变量，直接改用 TUN 模式</h2>
+<p>环境变量很轻量，但它不是万能的。折腾过几个月 Codex CLI 你就会发现，有些场景下无论你怎么认真敲 <code>export HTTPS_PROXY</code>，请求还是像没长眼睛一样往外直冲或者报错。</p>
+<p>当你遇到下面这 <strong>5 种典型情况</strong> 时，别再跟环境变量死磕了，直接去代理客户端里打开 <strong><a href="/wiki/tun-mode/">TUN 虚拟网卡模式</a></strong>（macOS 上可能需要授一次系统管理员密码装虚拟网卡服务，Windows 上需要勾选“服务模式 / Service Mode”或用管理员权限跑客户端）：</p>
+<ol><li><strong>客户端根本不暴露本地 HTTP/SOCKS 端口，或者你嫌多端环境来回配太麻烦</strong>：例如部分精简版自研客户端（比如<a href="/reviews/edgenova/">边缘节点</a>的官方客户端）就主打一键开全局/TUN 零配置，不开 TUN 终端就是吃不到流量。</li><li><strong>Codex CLI 启动的某些底层子进程故意剥离或忽略代理环境变量</strong>：写过脚本的人都知道，有些安全沙盒或编译工具链（比如部分版本的 <code>cargo</code>、Go 程序、Docker 构建环境、或者某些自带隔离沙盒的 Python 脚本）在拉起子进程时会清空环境上下文（<code>env_clear</code>），只靠 <code>HTTPS_PROXY</code> 很容易半路掉链子。TUN 模式直接在系统网络栈（L3/L4 层）拦截 IP 数据包，<strong>不管上层进程认不认环境变量，只要发向公网 IP 就会被强行捞进代理内核</strong>。</li><li><strong>OAuth 登录跳转和浏览器/终端接力老是断</strong>：用 ChatGPT Plus/Pro 账号登录 Codex 时，终端拉起默认浏览器去 <code>auth.openai.com</code> 登录，然后浏览器回传到本机端口，终端再去换 Token。如果浏览器走系统代理节点 A、终端走环境变量节点 B（或者一个有代理一个直连），经常出现状态校验失败。开 TUN 并固定同一个节点，浏览器与终端天生同出口。</li><li><strong>你在 Docker 容器或复杂网络命名空间里运行 Codex</strong>：容器内部根本访问不到宿主机的 <code>127.0.0.1</code>，每次启动容器都得手动改 <code>host.docker.internal</code> 还要开宿主局域网权限。宿主机开了 TUN（加上合理的 DNS 劫持与路由设置）后，大多数桥接容器的外网请求顺着宿主机路由表就自然走出去。</li><li><strong>需要配合域名嗅探（Sniffer）实现精准分流</strong>：有时候终端里跑的任务同时要下 <code>npm</code> 国内镜像包、又要请求 <code>api.openai.com</code>。如果开 TUN 再配合 Clash Verge Rev（Mihomo 内核）或 Sing-box 的 <code>sniffer</code> 嗅探，配合下面这种分流规则，就能实现<strong>“OpenAI 和 GitHub 走专线，国内源和内网 IP 自动直连”</strong>，既不需要天天 <code>proxy_on</code>/<code>proxy_off</code>，也不会误伤内网：</li></ol>
+<pre><code class="lang-yaml"># Clash Verge Rev (Mihomo) 进阶规则片段示例（可加进 Merge 配置）
+tun:
+  enable: true
+  stack: mixed # Windows/macOS 兼顾性能与兼容性的首选模式
+  auto-route: true
+  auto-detect-interface: true
+  dns-hijack:
+    - &quot;any:53&quot;
+
+sniffer:
+  enable: true
+  parse-pure-ip: true # 把终端工具发出的纯 IP 请求还原成域名再匹配规则
+
+rules:
+  # 1. 优先放行所有内网和本地回环，保证 Codex OAuth 回调与公司 OA 不死
+  - IP-CIDR,127.0.0.0/8,DIRECT,no-resolve
+  - IP-CIDR,10.0.0.0/8,DIRECT,no-resolve
+  - IP-CIDR,172.16.0.0/12,DIRECT,no-resolve
+  - IP-CIDR,192.168.0.0/16,DIRECT,no-resolve
+  # 2. 把 Codex / OpenAI 相关域名锁死在专线手动选择组（切记该组只放美/日/新/台节点）
+  - DOMAIN-SUFFIX,openai.com,OpenAI专线
+  - DOMAIN-SUFFIX,chatgpt.com,OpenAI专线
+  - DOMAIN-SUFFIX,oaistatic.com,OpenAI专线
+  - DOMAIN-SUFFIX,oaiusercontent.com,OpenAI专线
+  - DOMAIN-SUFFIX,auth0.com,OpenAI专线</code></pre>
+<p>把这套规则垫在 Clash 的规则列表最顶部，再把 <code>OpenAI专线</code> 策略组手动点死在一条稳当的美国或日本节点上（关于如何避免自动测速乱跳导致封号，可以对照看 <a href="/wiki/proxy-modes/">代理模式与分流原理</a>），以后打开电脑就能直接敲 <code>codex</code>，再也不用操心哪个窗口忘了 export。</p>
+<hr>
+<h2 id="sec-22">Codex 调用的子命令怎么办：npm、git、pip 与沙盒网络隔离</h2>
+<p>用过 Codex CLI 几天后，你很快会发现第二个坑：明明 <code>codex</code> 自己能跟 OpenAI 聊得火热，可只要让它顺手在项目里跑一句 <code>git fetch</code>、<code>npm install</code> 或者 <code>pip install</code>，命令立马卡死或报超时；或者反过来，你用国内镜像拉依赖，挂了终端代理后下载速度反而掉到几十 KB/s。</p>
+<p>这里面有两层机制得拆开看。</p>
+<h3 id="sec-23">先搞清 Codex 的沙盒模式：很多“连不上网”根本不是代理的锅</h3>
+<p>Codex CLI 默认对执行本地 Shell 命令是有沙盒保护的（常见分 <code>read-only</code>、<code>workspace-write</code> 和 <code>danger-full-access</code> 几档）。在标准沙盒策略下，<strong>为了防止模型误删文件或把本地敏感信息偷偷发到外网，Codex 拉起的子命令默认会被限制出网权限</strong>。</p>
+<p>也就是说，哪怕你外层的 <code>codex</code> 进程吃满了 <code>HTTPS_PROXY</code>，只要你在沙盒里让它直接执行 <code>curl</code> 或 <code>pip install</code>，系统内核级沙盒可能会直接拦截子进程的 Socket，报错通常长这样：<code>Operation not permitted</code> 或 <code>Temporary failure in name resolution</code>。遇到这种报错，先确认是不是 Codex 当前处于禁止网络的沙盒权限下，而不是盲目怀疑梯子坏了——正经做法是先在本地自己的终端里跑完装包命令，或者在确认仓库安全的前提下切到允许网络的审批模式，别拿外网权限全放开去硬扛不可信仓库。</p>
+<h3 id="sec-24"><code>git</code>、<code>npm</code>、<code>pip</code> / <code>uv</code> 的代理遗传与镜像冲突</h3>
+<p>如果子命令获得了出网许可，它会如何继承你的终端代理？</p>
+<ol><li><strong><code>git</code> 的两副面孔（HTTPS vs SSH）</strong>：</li></ol>
+<ul><li>当仓库远程地址是 <code>https://github.com/...</code> 时，<code>git</code> 会乖乖读取环境变量里的 <code>HTTPS_PROXY</code>。你也可以给它单独固化一份（比如只想让 GitHub 走代理而不折腾全局 Shell）：</li></ul>
+<pre><code class="lang-bash">     git config --global http.https://github.com.proxy http://127.0.0.1:7897
+     # 随时撤销：git config --global --unset http.https://github.com.proxy</code></pre>
+<ul><li><strong>真正的坑在 <code>git@github.com:user/repo.git</code>（SSH 协议）！</strong> SSH 协议完全无视 <code>HTTP_PROXY</code> 和 <code>HTTPS_PROXY</code>。如果你公司屏蔽了 22 端口，或者本地梯子规则没接管 22 端口，直接开环境变量照样超时。最稳的解法是把 SSH 改走 443 端口并挂上代理隧道，打开 <code>~/.ssh/config</code> 加入：</li></ul>
+<pre><code class="lang-text">     Host github.com
+       Hostname ssh.github.com
+       Port 443
+       User git
+       # macOS / Linux 用 nc 走 HTTP 代理隧道（Clash 混合端口 7897）
+       ProxyCommand nc -X connect -x 127.0.0.1:7897 %h %p</code></pre>
+<p>（Windows Git Bash 里没有 <code>nc</code>，可以把最后一行换成 Git 自带的 <code>connect.exe</code>：<code>ProxyCommand connect -H 127.0.0.1:7897 %h %p</code>。）</p>
+<ol><li><strong><code>npm</code> / <code>pnpm</code> / <code>yarn</code> 与国内镜像打架</strong>：</li></ol>
+<p>现代版本的 <code>npm</code> 都能直接识别环境变量 <code>HTTP_PROXY</code> / <code>HTTPS_PROXY</code>。麻烦在于很多国内开发者的 <code>~/.npmrc</code> 里早就配了阿里源（<code>registry=https://registry.npmmirror.com/</code>）。 当你为了跑 Codex 敲了 <code>proxy_on</code> 后，如果在同一个终端让 Codex 顺带跑 <code>npm install</code>，<strong><code>npm</code> 会把请求先送去美国代理节点，再从美国绕回国内的 npmmirror 服务器下载几百 MB 的 <code>node_modules</code></strong>！不仅慢得像蜗牛，还白白消耗你宝贵的专线流量。 解决思路很简单：<strong>把 <code>registry.npmmirror.com</code>、<code>mirrors.tuna.tsinghua.edu.cn</code>、<code>pypi.tuna.tsinghua.edu.cn</code> 这类常用国内镜像域名也塞进 <code>NO_PROXY</code> 里</strong>，或者日常就开 TUN + 分流规则（国内域名直连，OpenAI 与 GitHub 走代理）。</p>
+<ol><li><strong><code>pip</code> 与 <code>uv</code>（Python 生态）</strong>：</li></ol>
+<p><code>pip</code> 会直接读 <code>HTTPS_PROXY</code> 和 <code>HTTP_PROXY</code>，但如果你用上了近两年普及度极高的 Rust 包管理器 <code>uv</code>，要留神两点：一是 <code>uv</code> 对环境变量格式比较挑剔，优先喂给它标准的 <code>http://127.0.0.1:7897</code>；二是部分老梯子节点或公司内网抓包工具如果做过自签名证书替换，Rustls 会直接拒绝握手，此时需要加 <code>--native-tls</code> 或让 <code>uv</code> 读取系统证书库。</p>
+<hr>
+<h2 id="sec-25">在编辑器和远程 SSH 里跑 Codex 时怎么配置</h2>
+<p>现在很少有人单独开一个黑框孤零零跑 Codex，更多人是把它嵌在 VS Code、Cursor、JetBrains IDE 的内置终端里，或者通过 Remote-SSH 连到公司测试机、云主机上运行。这几种嵌套环境最容易出现“系统代理开了、普通终端通了，一进编辑器就失灵”的灵异现象。</p>
+<h3 id="sec-26">1. VS Code / Cursor 集成终端</h3>
+<p>VS Code 和 Cursor 都是 Electron 套壳应用，它们自身设置里有一个 <code>http.proxy</code>（在 Settings 搜索 <code>proxy</code> 就能看到），但<strong>很多人不知道：设置里的 <code>http.proxy</code> 默认只管编辑器自己装插件和自动更新，并不一定会顺滑同步给底下的集成终端</strong>——尤其是当你以前手贱点过“继承环境变量”或装了某些终端管理插件时，内置终端经常保留着你半天前打开编辑器那一瞬间的旧环境变量。</p>
+<p>实用经验：</p>
+<ul><li>打开代理软件并确认 <code>proxy_on</code> 写进 <code>~/.zshrc</code> / <code>$PROFILE</code> 后，<strong>如果改了全局环境变量，务必彻底重启整个 VS Code / Cursor 进程（Cmd+Q 或任务管理器杀干净）</strong>，不能只点右上角新建终端标签页。</li><li>如果你想让编辑器内的终端默认就带代理（不影响外面的系统终端），可以在 <code>settings.json</code> 里按平台单独注入：</li></ul>
+<pre><code class="lang-json">  &quot;terminal.integrated.env.osx&quot;: {
+    &quot;HTTPS_PROXY&quot;: &quot;http://127.0.0.1:7897&quot;,
+    &quot;HTTP_PROXY&quot;: &quot;http://127.0.0.1:7897&quot;,
+    &quot;NO_PROXY&quot;: &quot;localhost,127.0.0.1,::1,.local&quot;
+  }</code></pre>
+<p>（Windows 下把 <code>osx</code> 改成 <code>windows</code>，Linux 改成 <code>linux</code>。）</p>
+<ul><li>顺带一提，如果你装的是 OpenAI 官方的 Codex IDE 扩展插件而不是纯 CLI，那么它还会吃 VS Code 自身的 <code>http.proxy</code> 和 Electron 网络栈——<strong>此时开 TUN 模式是最省力的做法</strong>，扩展和集成终端一起被虚拟网卡接管，不用两头对齐。</li></ul>
+<h3 id="sec-27">2. JetBrains 系列（IntelliJ IDEA / PyCharm / GoLand）</h3>
+<p>JetBrains 的设置 <code>Appearance &amp; Behavior -&gt; System Settings -&gt; HTTP Proxy</code> <strong>完全不管内嵌 Terminal</strong>。它内嵌的 Terminal 就是把你系统的 PowerShell 或 zsh 套了个壳搬进 IDE 下半截。所以用 IDEA 时别去翻 IDE 菜单里的代理设置，老老实实要么在终端敲 <code>proxy_on</code>，要么开客户端 TUN 模式。</p>
+<h3 id="sec-28">3. Remote-SSH 连远程 Linux 服务器跑 Codex</h3>
+<p>这是后台工程师高频翻车点：<strong>你在本地 MacBook 或 Windows 上开了 Clash，然后 <code>ssh root@你的云服务器</code> 登上去敲 <code>codex</code>，当然连不上！</strong> 因为远端服务器在国内机房（比如阿里云/腾讯云杭州节点），你本地的 <code>127.0.0.1:7897</code> 对远程服务器来说根本不存在。</p>
+<p>如果只是一台临时干活的测试机，不想在服务器上折腾部署代理客户端，<strong>用 SSH 反向端口转发（Reverse Tunnel）是全网最优雅的零侵入方案</strong>：</p>
+<pre><code class="lang-bash"># 在你本地电脑的终端运行（把远端服务器的 7897 端口，通过加密 SSH 隧道映射回你本地电脑的 7897）
+ssh -R 7897:127.0.0.1:7897 user@your-server-ip</code></pre>
+<p>连上服务器之后，你在远端服务器上只需要像在本机一样执行：</p>
+<pre><code class="lang-bash">export HTTP_PROXY=&quot;http://127.0.0.1:7897&quot;
+export HTTPS_PROXY=&quot;http://127.0.0.1:7897&quot;
+export ALL_PROXY=&quot;socks5://127.0.0.1:7897&quot;
+export NO_PROXY=&quot;localhost,127.0.0.1,::1&quot;
+codex</code></pre>
+<p>服务器上的 <code>codex</code> 发出的所有 OpenAI API 请求，都会顺着已经建立好的 SSH 加密隧道倒流回你本地电脑的 Clash，再通过你的 IEPL/IPLC 专线出国。干完活断开 SSH，服务器上不留任何代理软件或配置文件。如果你用 VS Code Remote-SSH，也可以在本地 <code>~/.ssh/config</code> 对应的 Host 块里加上一行 <code>RemoteForward 7897 127.0.0.1:7897</code>，每次点开远程工程自动打通。</p>
+<hr>
+<h2 id="sec-29">常见报错按这个顺序查（从本地端口到账号风控）</h2>
+<p>终端里出现网络报错时，最忌讳病急乱投医，一会儿删配置文件一会儿换 API Key。按下面这 <strong>5 步排错漏斗</strong> 从近到远逐层往下查，95% 的问题三分钟内都能定位到根因：</p>
+<div class="table-wrap"><table><thead><tr><th>排查顺位</th><th>典型报错特征</th><th>真实病根</th><th>一句话解决动作</th></tr></thead><tbody><tr><td><strong>第 1 步：查本地代理入口</strong></td><td><code>Connection refused (os error 61 / 10061)</code>、<code>Failed to connect to 127.0.0.1 port 7897</code></td><td>客户端没开、端口填成旧的 <code>7890</code>、或者 WSL2 没连上宿主机 IP</td><td>跑 <code>Test-NetConnection</code> / <code>lsof -i :端口号</code> 核对真实端口；WSL2 开 <code>Allow LAN</code> 并用宿主机网关 IP 或切 <code>mirrored</code></td></tr><tr><td><strong>第 2 步：查协议头与语法</strong></td><td><code>Proxy tunneling failed</code>、<code>invalid proxy scheme</code>、<code>wrong version number</code></td><td>把 HTTP 端口前缀错写成 <code>https://</code>、在 CMD 里加了双引号、或者某些库不认 <code>socks5h://</code></td><td>全部统一先试 <code>HTTPS_PROXY=http://127.0.0.1:端口</code>，去掉 CMD 引号，去掉 <code>socks5h</code> 的 <code>h</code></td></tr><tr><td><strong>第 3 步：查真实出口地区</strong></td><td><code>403 unsupported_country_territory</code>、卡在 Cloudflare 验证、<code>Access denied</code></td><td>节点选了香港/澳门/俄罗斯，或者开了 <code>url-test</code> 自动切换把你送去了香港</td><td>跑 <code>curl -s https://chatgpt.com/cdn-cgi/trace</code> 看 <code>loc=</code>，切到 <strong>US / JP / SG / TW</strong> 并在策略组手动锁死</td></tr><tr><td><strong>第 4 步：查 TLS 与系统时间</strong></td><td><code>certificate verify failed</code>、<code>SSL_ERROR_SYSCALL</code>、<code>handshake failure</code></td><td>系统时间偏差超过几分钟、本地装了抓包软件（Charles/Fiddler）未清、或梯子老节点证书异常</td><td>校准系统时间；关闭其他抓包或安全卫士网络防护；确认没有误配 <code>NODE_EXTRA_CA_CERTS</code></td></tr><tr><td><strong>第 5 步：查长连接与账号状态</strong></td><td><code>stream disconnected before completion</code>、<code>429 Too Many Requests</code>、<code>OAuth callback failed</code></td><td>节点晚高峰丢包断流、<code>NO_PROXY</code> 漏写 <code>localhost</code> 导致 OAuth 回调失败、或者共享 IP 被刷爆触发 OpenAI 限流</td><td>换一条低丢包的 IEPL/IPLC 冷门节点；补齐 <code>NO_PROXY=localhost,127.0.0.1</code>；若持续 <code>429</code> 核对账号额度或换干净 IP 节点</td></tr></tbody></table></div>
+<p>特别拎出来说一句 <code>stream disconnected before completion</code>：用 Codex 写大段重构代码时，OpenAI 后端可能要推理思考几十秒才开始吐补丁，一旦你的梯子线路晚高峰丢包或者底层做了激进的空闲断连，流式连接就会半路掐断。这种报错往往<strong>本地端口和环境变量都没错，纯粹是节点质量扛不住长连接，或者客户端开了自动切换把 IP 切了</strong>——老老实实换一条人少稳定的专线并关掉自动测速，立马药到病除。</p>
+<hr>
+<h2 id="sec-30">几个强烈不建议做的危险操作</h2>
+<p>帮人修过这么多次终端环境，比“不知道怎么配”更可怕的，是在网上看了野路子教程后做的一些后患无穷的操作：</p>
+<ol><li><strong>不要把 <code>HTTP_PROXY</code> / <code>HTTPS_PROXY</code> 永久写死进 Windows“系统环境变量”界面</strong>：很多新手去“我的电脑 -&gt; 属性 -&gt; 高级系统设置 -&gt; 环境变量”里直接新建全局 <code>HTTPS_PROXY</code>。这么干的后果是：<strong>只要你哪天忘了先开梯子，或者梯子崩溃了，电脑上所有 Python 脚本、Git、Node、甚至某些读取系统环境变量的桌面开发工具全都会当场瘫痪</strong>。乖乖写进 Shell 的按需函数，或者用客户端 TUN 模式才是正解。</li><li><strong>不要一边开着 TUN 模式，一边又在终端留着过期的代理环境变量</strong>：见过有人半年前在 <code>.zshrc</code> 里写了 <code>export HTTPS_PROXY=&quot;http://127.0.0.1:7890&quot;</code>，后来换成了 Clash Verge Rev（端口改 <code>7897</code>）并且已经开了 TUN 模式，结果一敲 <code>codex</code> 还是报错。原因就是进程优先读了写错端口的环境变量，死磕根本没在监听的 <code>7890</code> 端口，流量根本走不到 TUN 层！<strong>切到 TUN 模式后，请务必 <code>unset</code> 或删掉旧的代理环境变量。</strong></li><li><strong>不要在终端环境变量里填来路不明的免费公共代理或野生 API 中转站</strong>：Codex CLI 跑起来时，会把你的业务代码片段、报错日志甚至环境上下文往外传。普通正规梯子哪怕跑在公共专线节点上，你和 OpenAI 官方服务器之间走的也是端到端 HTTPS/TLS 加密，梯子节点只能看到你连了 <code>api.openai.com</code>，看不到明文代码；但如果你为了省事去填了来历不明的明文 HTTP 代理或第三方“免翻墙镜像中转 URL”，你的源码和 API Key 在中转服务器上就是彻底裸奔。</li><li><strong>不要图省事去设 <code>NODE_TLS_REJECT_UNAUTHORIZED=0</code> 或 <code>git config http.sslVerify false</code></strong>：遇到证书报错就关校验，等于拆掉防盗门锁，任何中间人都能篡改你拉下来的依赖包。</li><li><strong>不要拿香港节点当日常主力顺手跑 Codex</strong>：即便个别香港家宽或广播 IP 偶尔能打开网页版 ChatGPT，OpenAI 对 API 和 OAuth 鉴权的地区清洗一直在收紧，香港节点随时可能从“勉强能连”变成“账号连带被风控标灰”，没必要省这几十毫秒的延迟去赌账号安全。</li></ol>
+<hr>
+<h2 id="sec-31">跑 Codex CLI 选梯子看什么：2026 年 6 家精选专线横评与算账</h2>
+<p>工具配置配得再漂亮，如果底下那根管子本身晚高峰丢包、节点三天两头换 IP，或者客户端根本不支持导入分流，跑 Codex 照样血压拉满。</p>
+<p>站在天天泡在终端里的开发者视角，挑一条给 Codex CLI 和其他海外 CLI 工具铺路的梯子，其实就看三条硬指标：</p>
+<ol><li><strong>客户端自由度（能不能接 Clash Verge Rev / Sing-box / v2rayN）</strong>：能导出通用订阅给开源第三方客户端，你才做得到开 TUN + <code>sniffer</code> 嗅探、写 <code>NO_PROXY</code> 和 <code>Merge YAML</code> 分流规则、把 OpenAI 锁死在单独手动策略组里。<strong>只允许装官方定制端且不支持通用订阅的梯子，极客可控性会打折扣。</strong></li><li><strong>专线质量与地区纯度（IEPL/IPLC + 稳定的美/日/新/台节点）</strong>：便宜公网直连或普通中转节点到了晚上九十点钟容易丢包，直接引发 Codex 长输出时的 <code>stream disconnected</code>；选过境稳定、有美西/日本/新加坡/台湾多节点的 <a href="/network/iepl/">IEPL 专线</a> 或 <a href="/network/iplc/">IPLC 专线</a> 是基本盘。</li><li><strong>真实流量消耗与价格算账</strong>：很多人高估了写代码本身的流量，又低估了连带拉包的流量——<strong>纯跑 Codex CLI 跟模型来回对话改代码，哪怕全天高强度干活，一个月也就吃 2GB ~ 8GB 流量</strong>（纯文本和 JSON 压缩率极高，详参 <a href="/guides/data-usage/">梯子流量用量对照表</a>）；<strong>真正吃流量的，是你挂着终端代理顺手跑 <code>npm install</code>、<code>docker pull</code>、<code>pip install</code> 或拉几十 GB 的 HuggingFace 权重。</strong> 所以算清自己要不要把包管理流量也放进代理里，直接决定了你是买几十块的百元小年付，还是上大流量月付。</li></ol>
+<p>下面把全站实测精选的 <strong>6 家专线梯子</strong>（严格按综合表现 1→6 排序）放在终端与 Codex CLI 场景下做一次硬核横评，价格全部按打折前官网原价列出并附上对应优惠码：</p>
+<h3 id="sec-32">2026 年 Codex CLI 适用专线梯子对比总览</h3>
+<div class="table-wrap"><table><thead><tr><th>排名</th><th>梯子名称</th><th>核心线路与协议</th><th>入门 / 招牌套餐原价</th><th>优惠码</th><th>客户端支持（终端适配度）</th><th>适合哪种开发者</th></tr></thead><tbody><tr><td><strong>1</strong></td><td><strong><a href="/reviews/guangnianti/">光年梯</a></strong></td><td>IEPL 专线 · VLESS</td><td>¥89/年(50GB/月) · ¥18/月(120GB)</td><td><code>GNT80</code>（8折）</td><td>自研端 + Clash/小火箭/v2rayN/Sing-box（<strong>满分适配</strong>）</td><td>绝大多数人闭眼首推，兼顾极低成本专车与主力日常</td></tr><tr><td><strong>2</strong></td><td><strong><a href="/reviews/jilianyun/">极连云</a></strong></td><td>IPLC 专线 · 不限设备</td><td>¥96/年(60GB/月) · ¥399不限时(600GB)</td><td><code>JLY888</code></td><td>仅通用客户端 Clash/小火箭/v2rayN（<strong>老手极友好</strong>）</td><td>多台电脑/服务器并发、或想囤个永不过期流量池专门跑 CLI</td></tr><tr><td><strong>3</strong></td><td><strong><a href="/reviews/kuaili/">快狸</a></strong></td><td>IEPL 专线 · VLESS</td><td>¥15/月(50GB) · 灵狸 ¥35/月(250GB)</td><td><code>kl888</code></td><td>自研端 + Clash/Shadowrocket 通用订阅</td><td>想先月付低成本试水、或写代码+看 4K 视频均衡兼顾</td></tr><tr><td><strong>4</strong></td><td><strong><a href="/reviews/sujie/">速界</a></strong></td><td>IEPL 专线 · VLESS</td><td>¥15/月(50GB) · 极速 ¥25/月(130GB)</td><td><code>sujie888</code></td><td>自研端 + Clash/Shadowrocket 通用订阅</td><td>专攻 ChatGPT/Claude/Gemini/Cursor/Codex 等 AI 工具链</td></tr><tr><td><strong>5</strong></td><td><strong><a href="/reviews/edgenova/">边缘节点</a></strong></td><td>全线 1 倍率 IEPL · VLESS</td><td>¥25/月(100GB) · 不限设备</td><td><code>xk808</code></td><td><strong>仅官方客户端（不支持 Clash/小火箭）</strong></td><td>不想学任何配置文件、只想点开官端手动锁美/日/马节点开全局</td></tr><tr><td><strong>6</strong></td><td><strong><a href="/reviews/kexinyun/">可信云</a></strong></td><td>IEPL 专线 · VLESS</td><td>¥15/月(60GB) · 旗舰 ¥200/月(1.2TB)</td><td><code>kxy80</code>（8折）</td><td>仅第三方通用订阅（Clash/小火箭等）</td><td>懂自己写分流规则与测节点、需要低价大流量备用池的折腾党</td></tr></tbody></table></div>
+<hr>
+<h3 id="sec-33">1. 第 1 名：光年梯（GuangNianTi）—— 终端与日常全场景的性价比天花板</h3>
+<ul><li><strong>传送门</strong>：<a href="/go/guangnianti/" rel="nofollow sponsored noopener" target="_blank">前往光年梯官网</a> ｜ <a href="/reviews/guangnianti/">光年梯深度测评</a></li><li><strong>线路协议</strong>：IEPL 专线 · VLESS · 自研客户端 + Clash/Shadowrocket/v2rayN/Sing-box 通用订阅</li><li><strong>原价套餐梯度（叠优惠码 <code>GNT80</code> 享 8 折档优惠）</strong>：</li><li><strong>限时年付小包（首推）</strong>：¥89/年，每月 50GB 流量（折合 ¥7.4/月）</li><li><strong>基础套餐</strong>：¥18/月，120GB/月（约 ¥0.15/GB）</li><li><strong>晋级版</strong>：¥34/月，220GB/月</li><li><strong>专业版</strong>：¥68/月，450GB/月</li><li><strong>至尊版</strong>：¥130/月（超大流量档，以官网结算页实时标注为准）</li><li><strong>实测点评</strong>：光年梯排在第一的原因很实在——<strong>它同时把“极低门槛年付专车”和“主力高性价比月付”两头都占全了</strong>。如果你就想给终端里的 Codex CLI、Git 和日常查文档买个省心车位，¥89/年的限时年付小包每个月给 50GB，叠完 <code>GNT80</code> 8 折一年只要七十出头，平均一个月五块多，哪怕天天开着 <code>codex</code> 改项目根本用不完这 50GB；而如果你电脑上还要同时拿它看技术视频、拉海外 Docker 镜像，¥18/月 120GB 比第 2 名同价位足足多出 20GB。更关键的是它既照顾新手有自研一键端，又对程序员完全开放 <strong>Clash Verge Rev / v2rayN / Sing-box 通用订阅</strong>，上文写的那套 TUN + 域名分流规则拿来就能直接套。</li><li><strong>真实短板</strong>：没有不限时按量包，如果你属于一个月只用一两次终端、讨厌流量每月清零的人群，往下看第 2 名。</li></ul>
+<h3 id="sec-34">2. 第 2 名：极连云（Hyper Link）—— 不限设备 + 唯一不限时按量包的多端利器</h3>
+<ul><li><strong>传送门</strong>：<a href="/go/jilianyun/" rel="nofollow sponsored noopener" target="_blank">前往极连云官网</a> ｜ <a href="/reviews/jilianyun/">极连云深度测评</a></li><li><strong>线路协议</strong>：IPLC 专线 · 不限在线设备数 · 支持 Clash/Shadowrocket/v2rayN 等主流通用客户端</li><li><strong>原价套餐梯度（优惠码 <code>JLY888</code>）</strong>：</li><li><strong>限时年付套餐（首推）</strong>：¥96/年，每月 60GB 流量（折合 ¥8/月）</li><li><strong>基础套餐</strong>：¥18/月，100GB/月</li><li><strong>进阶套餐</strong>：¥32/月，200GB/月</li><li><strong>旗舰套餐</strong>：¥60/月，500GB/月（¥0.12/GB）</li><li><strong>尊享套餐</strong>：¥122/月，1TB/月（¥0.12/GB）</li><li><strong>不限时套餐</strong>：¥399 一次性，600GB 用完为止（当前收录中唯一不限时按量包）</li><li><strong>实测点评</strong>：极连云是很多多设备开发者（台式机 + MacBook + 公司测试机 + 手机全挂着同一条线）的心头好。它最戳中终端痛点的有三件事：<strong>第一是不限在线设备数</strong>，你的家里电脑、公司电脑、云主机通过代理同时连同一个日本或美西 IPLC 节点不会互踢；<strong>第二是全站唯一带 ¥399 一次性 600GB 不限时套餐</strong>，如果只拿来跑 Codex、Claude、Git 和纯文本查资料，这 600GB 用完为止能稳稳陪你干两三年，平均算下来几乎零心理负担；<strong>第三是大流量单价狠</strong>，旗舰 500GB 和尊享 1TB 摊下来只要 ¥0.12/GB，经常在终端拉海外大镜像或跑大量数据的重度玩家极其划算。入门也有 ¥96/年（60GB/月）小包兜底。</li><li><strong>真实短板</strong>：¥18 基础月付只有 100GB，比光年梯同价位少 20GB；另外没有自研傻瓜客户端，需要你自己会装 Clash Verge Rev 或 v2rayN 导入订阅（对能折腾 Codex CLI 的用户来说倒不算门槛）。</li></ul>
+<h3 id="sec-35">3. 第 3 名：快狸（KuaiLi）—— 15 元低成本试错与 250GB 均衡甜点</h3>
+<ul><li><strong>传送门</strong>：<a href="/go/kuaili/" rel="nofollow sponsored noopener" target="_blank">前往快狸官网</a> ｜ <a href="/reviews/kuaili/">快狸深度测评</a></li><li><strong>线路协议</strong>：IEPL 专线 · VLESS · 自研客户端 + Clash/Shadowrocket 通用订阅 · 2024 年开业</li><li><strong>原价套餐梯度（优惠码 <code>kl888</code>）</strong>：</li><li><strong>基础套餐</strong>：¥15/月，50GB/月</li><li><strong>小狸</strong>：¥22/月，100GB/月</li><li><strong>灵狸（甜点档）</strong>：¥35/月，250GB/月（¥0.14/GB）</li><li><strong>夜狸</strong>：¥95/月，500GB/月</li><li><strong>天狸</strong>：¥180/月，1TB/月</li><li><strong>实测点评</strong>：有些同学对新配环境比较谨慎，不想一上来就交八九十块钱买年付，只想花十来块钱先按月试一试自己宽带连过去的晚高峰延迟。快狸 ¥15/月 50GB 就是很好的敲门砖；而如果你不仅写代码用 Codex，下班还喜欢拿同一条梯子看 Netflix、YouTube 4K，<strong>¥35/月 250GB 的“灵狸”档（合 ¥0.14/GB）非常甜</strong>，比很多动辄五十起步的中档流量包便宜一大截，同样支持导出给 Clash 写分流规则。</li><li><strong>真实短板</strong>：没有百元内的年付小包，也没有不限时流量包；另外到了 500GB（¥95）和 1TB（¥180）高流量段，单价明显被光年梯和极连云甩开。</li></ul>
+<h3 id="sec-36">4. 第 4 名：速界（SpeedWorld）—— 专为 AI 生产力人群微调的专线</h3>
+<ul><li><strong>传送门</strong>：<a href="/go/sujie/" rel="nofollow sponsored noopener" target="_blank">前往速界官网</a> ｜ <a href="/reviews/sujie/">速界深度测评</a></li><li><strong>线路协议</strong>：IEPL 专线 · VLESS · 自研客户端 + Clash/Shadowrocket 通用订阅 · 2024 年开业 · 侧重 ChatGPT/Claude/Gemini/Cursor 等 AI 生产力场景</li><li><strong>原价套餐梯度（优惠码 <code>sujie888</code>）</strong>：</li><li><strong>基础套餐</strong>：¥15/月，50GB/月</li><li><strong>极速版</strong>：¥25/月，130GB/月</li><li><strong>超速版</strong>：¥50/月，260GB/月</li><li><strong>光速版</strong>：¥99/月，550GB/月</li><li><strong>跃迁版</strong>：¥200/月，1TB/月</li><li><strong>实测点评</strong>：速界的定位一点都不藏着掖着——就是专门冲着 ChatGPT、Claude、Gemini、Cursor 和终端 AI 工具这波生产力需求做的 IEPL 专线，节点维护上对 AI 平台的可用性和出口稳定性倾注了更多精力。如果你只想买个月付 ¥15/50GB 或 ¥25/130GB 专心写代码、问模型，用着非常顺手，同样支持把订阅塞进 Clash / Shadowrocket 做精细分流。</li><li><strong>真实短板</strong>：中大流量段的账面性价比不如前三名。举个直观对比：同样 250GB~260GB 左右，快狸灵狸只要 ¥35，速界超速版要 ¥50；到了 1TB 档，速界 ¥200 而极连云只要 ¥122；同时它在流媒体解锁上不是主打强项。</li></ul>
+<h3 id="sec-37">5. 第 5 名：边缘节点（EdgeNova）—— 全线 1 倍率硬核 IEPL，但被“仅官端”卡住</h3>
+<ul><li><strong>传送门</strong>：<a href="/go/edgenova/" rel="nofollow sponsored noopener" target="_blank">前往边缘节点官网</a> ｜ <a href="/reviews/edgenova/">边缘节点深度测评</a></li><li><strong>线路协议</strong>：全线 IEPL 专线（1 倍率）· VLESS · 60+ 节点覆盖港/台/新/日/美/马来西亚 · 不限设备 · <strong>仅支持官方客户端（不支持 Clash/小火箭导入）</strong></li><li><strong>原价套餐梯度（优惠码 <code>xk808</code>）</strong>：</li><li><strong>基础套餐</strong>：¥25/月，100GB/月（约 ¥0.25/GB）</li><li><strong>实测点评</strong>：如果单看底层传输质量，边缘节点其实挺有诚意：全线 1 倍率不搞虚标倍率套路，60 多个 IEPL 节点里甚至包含很少见的<strong>马来西亚节点</strong>（在 OpenAI 和 Anthropic 官方支持区里属于相当冷门干净的出口），还不限设备数，官端装上点一下就能直接连。</li><li><strong>真实短板（针对终端用户的核心劝退点）</strong>：排到第 5 名有两个非常硬的局限。第一，<strong>不支持导入 Clash、Shadowrocket、v2rayN 或 Sing-box</strong>，意味着你写不了自定义的 <code>Merge YAML</code> 分流规则，没法把 Clash 放进软路由或 Linux 无头服务器上做精细控制，跑终端很多时候只能依赖官端的全局/TUN 模式硬上（国内源和内网分流就得额外靠软件自身规则兜底）；第二，¥25/月 100GB 折合 ¥0.25/GB，入门单价在 6 家里面最高。适合不想碰任何第三方配置、平时习惯直接开官方客户端全球直切美/日/马节点跑终端的懒人玩家。</li></ul>
+<h3 id="sec-38">6. 第 6 名：可信云（KeXinYun）—— 梯次规整但一切靠自己动手的务实备选</h3>
+<ul><li><strong>传送门</strong>：<a href="/go/kexinyun/" rel="nofollow sponsored noopener" target="_blank">前往可信云官网</a> ｜ <a href="/reviews/kexinyun/">可信云深度测评</a></li><li><strong>线路协议</strong>：IEPL 专线 · VLESS · 仅第三方客户端订阅导入（Clash/Shadowrocket 等）· 2024 年开业</li><li><strong>原价套餐梯度（优惠码 <code>kxy80</code> 为 8 折档优惠码）</strong>：</li><li><strong>月付小包</strong>：¥15/月，60GB/月</li><li><strong>基础版</strong>：¥25/月，150GB/月</li><li><strong>标准版</strong>：¥50/月，300GB/月</li><li><strong>专业版</strong>：¥100/月，600GB/月</li><li><strong>旗舰版</strong>：¥200/月，1.2TB/月</li><li><strong>实测点评</strong>：可信云也是 2024 年起来的 IEPL 专线，套餐梯次排得非常齐整，60GB 到 1.2TB 一档不落，叠上 8 折优惠码 <code>kxy80</code> 之后，¥15 的小包折后只要 ¥12 就能拿 60GB 专线，而且因为纯走 Clash/小火箭第三方订阅，老手拿到手就能直接无缝接入本地已经写好的分流策略。</li><li><strong>真实短板</strong>：官方极其克制保守——没有自研客户端，<strong>对 AI 工具与流媒体都不提供统一的官方解锁保障</strong>，官网也未明写同时在线设备上限。拿它直接当 Codex CLI 唯一主力的话，你得自己动手用 <code>curl https://chatgpt.com/cdn-cgi/trace</code> 把节点逐个筛一遍，挑出当前干净不弹风控的美/日/新/台节点手动绑进策略组，更适合已经身经百战、想低成本备一个第二订阅池的老司机。</li></ul>
+<h3 id="sec-39">分场景直接拍板：不用纠结，照着抄就行</h3>
+<ul><li><strong>只想花几十块钱给 Codex / Claude / Git 配一条专用长驻通道</strong>：直接上 <strong><a href="/go/guangnianti/" rel="nofollow sponsored noopener" target="_blank">光年梯</a> ¥89/年（50GB/月）</strong> 叠 <code>GNT80</code>，或者 <strong><a href="/go/jilianyun/" rel="nofollow sponsored noopener" target="_blank">极连云</a> ¥96/年（60GB/月）</strong> 叠 <code>JLY888</code>。一年不到一百块，够纯代码终端烧一整年。</li><li><strong>手头多台电脑 + 远端测试机 + 不想受“月底流量清零”约束</strong>：买 <strong><a href="/go/jilianyun/" rel="nofollow sponsored noopener" target="_blank">极连云</a> ¥399 一次性 600GB 不限时套餐</strong> 叠 <code>JLY888</code>，不限设备同时在线，写代码用到天荒地老。</li><li><strong>预算按月走、追求主力全能（终端 + 4K 视频 + 日常浏览）</strong>：首选 <strong><a href="/go/guangnianti/" rel="nofollow sponsored noopener" target="_blank">光年梯</a> ¥18/月 120GB</strong>（叠 <code>GNT80</code> 约 ¥14.4）；月均流量在 200GB~250GB 左右看 <strong><a href="/go/kuaili/" rel="nofollow sponsored noopener" target="_blank">快狸</a> 灵狸 ¥35/月 250GB</strong>（<code>kl888</code>）或光年梯晋级版 ¥34/月 220GB；只想先花 15 块钱测试当地宽带稳不稳，快狸和 <strong><a href="/go/sujie/" rel="nofollow sponsored noopener" target="_blank">速界</a></strong> 的 ¥15/50GB 月付最合适。</li></ul>
+<hr>
+<h2 id="sec-40">Codex CLI 终端代理高频 Q&amp;A（9 个实操问答）</h2>
+<h3 id="sec-41">1. Codex CLI 有专门配置代理的 <code>config.toml</code> 字段吗，还是只能靠环境变量？</h3>
+<p>目前主流版本沿用标准系统网络栈，核心依然读取 <code>HTTPS_PROXY</code>、<code>HTTP_PROXY</code>、<code>ALL_PROXY</code> 和 <code>NO_PROXY</code>（或系统的 TUN 路由）。把环境变量开关函数或 TUN 配好，也是连带 <code>git</code>/<code>npm</code>/<code>pip</code> 一并解决的通用解法。</p>
+<h3 id="sec-42">2. 用 ChatGPT 账号浏览器 OAuth 登录时，跳回 <code>localhost:1455</code> 报错怎么办？</h3>
+<p><strong>九成是因为漏配了 <code>NO_PROXY</code>，或者浏览器与终端不在同一出口节点。</strong> 确认 <code>NO_PROXY</code> 包含 <code>localhost,127.0.0.1,::1</code>；仍失败就开 TUN 模式并锁死单条美/日节点重跑 <code>codex login</code>，无头服务器直接用 <code>OPENAI_API_KEY</code> 或端口转发鉴权。</p>
+<h3 id="sec-43">3. 跑 Codex 一个月到底费多少流量？¥89/年的 50GB 够用吗？</h3>
+<p><strong>纯跑 Codex 对话和改代码极其省流量。</strong> 发收的都是压缩文本与 JSON，<strong>重度开发者一个月纯交互也就 3GB ~ 10GB</strong>。真正烧流量的是在同一终端挂代理拉 Docker 镜像或依赖包——把国内镜像写进 <code>NO_PROXY</code>（或用 TUN 分流），50GB/月绰绰有余。</p>
+<h3 id="sec-44">4. <code>ALL_PROXY=socks5://</code> 和 <code>HTTPS_PROXY=http://</code> 两个同时写会打架吗？</h3>
+<p>一般不会打架，绝大多数 HTTP 客户端库的优先级都是：<code>HTTPS_PROXY</code>（针对 <code>https://</code> 请求）高于 <code>ALL_PROXY</code>。但要注意两者的<strong>端口号必须对应各自正确的协议</strong>：如果你连的是 Clash Verge Rev 的 <code>7897</code> 混合端口，两边都能同时吃 HTTP 和 SOCKS5；但如果你用的是老版 v2rayN，HTTP 端口是 <code>10809</code>、SOCKS5 端口是 <code>10808</code>，千万别把协议和端口张冠李戴。</p>
+<h3 id="sec-45">5. macOS 打开终端 <code>proxy_on</code> 后 <code>curl</code> 能通，为什么 <code>codex</code> 还是报超时？</h3>
+<p>重点排查两件事：第一，确认你是不是只设置了小写的 <code>https_proxy</code> 或只设置了大写（按本文成对导出的写法双保险）；第二，<strong>检查你当前的 macOS 终端是不是运行在某种特殊封装或旧进程里</strong>，或者把 <code>ALL_PROXY=&quot;socks5h://...&quot;</code> 改回 <code>&quot;socks5://...&quot;</code> 或 <code>&quot;http://...&quot;</code> 试试——因为某些基于 Rust <code>reqwest</code> 构建的二进制包对 <code>socks5h://</code> 解析行为存在版本差异，先只保留 <code>HTTPS_PROXY=&quot;http://127.0.0.1:7897&quot;</code> 单独测试最容易定位。</p>
+<h3 id="sec-46">6. Windows 上打开 Clash Verge Rev 的 TUN 模式提示权限不足或无法开启怎么办？</h3>
+<p>Windows 下接管系统底层虚拟网卡必须依赖管理员权限或服务组件。在 Clash Verge Rev 的“设置”里找到 <strong>Service Mode（服务模式）</strong> 点安装并启用绿色小盾牌，之后重启软件再点开 TUN 开关即可，不用每次都手动右键“以管理员身份运行”。</p>
+<h3 id="sec-47">7. 公司电脑装了安全软件或内网代理（如内部 PAC），开 TUN 后内网打不开怎么破？</h3>
+<p>和跑其他 AI 终端一样：第一，把内网 IP 段（<code>10.0.0.0/8</code>、<code>172.16.0.0/12</code>、<code>192.168.0.0/16</code>）和公司内网域名后缀全置顶设为 <code>DIRECT</code>；第二，如果使用了 Clash Fake-IP 模式，<strong>务必把公司私有域名加入 <code>dns.fake-ip-filter</code> 列表里</strong>，防止内网域名被映射成 <code>198.18.x.x</code> 假 IP 导致内网服务器认不出。</p>
+<h3 id="sec-48">8. 可以用“边缘节点（EdgeNova）”的官方客户端来跑本文这套终端方案吗？</h3>
+<p><strong>可以跑通，但没法用本文的 <code>Merge YAML</code> 精细分流。</strong> 因为边缘节点仅限官方客户端、不开放 Clash/Sing-box 订阅导出，用它跑 Codex 的正确操作是：在官端里手动选定一条美国、日本或马来西亚（避开香港）节点固定别动，开启官端的全局/TUN 接管模式，这样终端就能稳定连上 OpenAI；代价是遇到国内 <code>npm</code>/<code>pip</code> 镜像源时得手动临时切换官端模式或靠官方内置规则绕行。</p>
+<h3 id="sec-49">9. 除了 Codex CLI，我还同时用 Claude Code、Gemini CLI、Cursor，这套终端代理能通用吗？</h3>
+<p><strong>100% 通用。</strong> 无论是 OpenAI Codex CLI、Anthropic Claude Code 还是 Google Gemini CLI，底层的命令行网络机制完全一致——全靠这四个环境变量或者系统的 TUN 虚拟网卡。唯一的区别在于地区白名单敏感度（例如 Claude 对香港 IP 比 OpenAI 更敏感，且对跨国跳 IP 极易风控）。如果想一步到位把全部 AI 工具的规则和节点组配齐，可以顺手对照看本站的 <a href="/recommend/ai/">AI 梯子总指南与分流专题</a> 与 <a href="/ai/claude/">Claude 网络设置实战</a>。</p>
+<hr>
+<h2 id="sec-50">参考来源</h2>
+<ul><li>OpenAI Codex CLI 官方开源仓库与网络/沙盒配置说明：<code>https://github.com/openai/codex</code></li><li>OpenAI API 官方支持国家与地区文档：<code>https://platform.openai.com/docs/supported-countries</code></li><li>curl 官方环境变量与代理协议规范（<code>HTTP_PROXY</code> / <code>HTTPS_PROXY</code> / <code>ALL_PROXY</code> / <code>NO_PROXY</code> / <code>socks5h</code>）：<code>https://curl.se/docs/manpage.html</code></li><li>Mihomo（Clash Meta）官方配置文档（TUN、Sniffer 与 Fake-IP 过滤机制）：<code>https://wiki.metacubex.one/</code></li><li>微软官方 WSL2 网络模式文档（NAT vs Mirrored Networking）：<code>https://learn.microsoft.com/en-us/windows/wsl/networking</code></li><li>本站相关基础教程与专题延伸：<a href="/wiki/tun-mode/">TUN 虚拟网卡模式详解</a> ｜ <a href="/wiki/dns-leak/">DNS 泄露与污染排查</a> ｜ <a href="/wiki/proxy-modes/">代理模式与分流原理</a> ｜ <a href="/recommend/ai/">AI 工具专线梯子总指南</a></li></ul></div>
+        <div class="inline-pick">
+    <div>
+      <div style="margin-bottom:4px"><span class="badge badge-top">2026 编辑部实测首推</span></div>
+      <strong>第 1 名 光年梯（¥89/年·50GB/月，码 <code>GNT80</code>）</strong> ·
+      <strong>第 2 名 极连云（¥96/年·60GB/月 + 不限时包，码 <code>JLY888</code>）</strong>
+      <div style="font-size:13.5px;color:var(--muted);margin-top:4px">均为 IEPL/IPLC 专线，支持主流客户端，新手闭眼选前两名基本不踩坑。</div>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <a class="btn btn-primary btn-sm" href="/go/guangnianti/" rel="nofollow sponsored noopener" target="_blank">直达光年梯 →</a>
+      <a class="btn btn-outline btn-sm" href="/go/jilianyun/" rel="nofollow sponsored noopener" target="_blank">直达极连云 →</a>
+    </div>
+  </div>
+        <section style="margin-top:32px;padding-top:20px;border-top:1px solid var(--border)">
+          <h3 style="margin:0 0 12px">延伸阅读</h3>
+          <div class="card-grid-3"><a class="card" href="/ai/chatgpt/" style="padding:14px;display:block;text-decoration:none">
+            <strong style="color:var(--ink);font-size:14.5px;display:block;margin-bottom:4px">ChatGPT 网络设置：地区、固定出口与分流</strong>
+            <span style="font-size:12.5px;color:var(--muted)">约 21,980 字 →</span>
+          </a><a class="card" href="/ai/claude/" style="padding:14px;display:block;text-decoration:none">
+            <strong style="color:var(--ink);font-size:14.5px;display:block;margin-bottom:4px">Claude 网络设置：连接稳定和出口一致</strong>
+            <span style="font-size:12.5px;color:var(--muted)">约 25,342 字 →</span>
+          </a><a class="card" href="/ai/gemini/" style="padding:14px;display:block;text-decoration:none">
+            <strong style="color:var(--ink);font-size:14.5px;display:block;margin-bottom:4px">Gemini 网络设置：Gemini 与 Google AI Studio 怎么连得稳</strong>
+            <span style="font-size:12.5px;color:var(--muted)">约 26,962 字 →</span>
+          </a><a class="card" href="/ai/claude-code/" style="padding:14px;display:block;text-decoration:none">
+            <strong style="color:var(--ink);font-size:14.5px;display:block;margin-bottom:4px">Claude Code 终端代理设置：在终端里怎么走代理</strong>
+            <span style="font-size:12.5px;color:var(--muted)">约 27,364 字 →</span>
+          </a><a class="card" href="/ai/cursor/" style="padding:14px;display:block;text-decoration:none">
+            <strong style="color:var(--ink);font-size:14.5px;display:block;margin-bottom:4px">Cursor 网络设置：三种做法和断连排查</strong>
+            <span style="font-size:12.5px;color:var(--muted)">约 25,098 字 →</span>
+          </a><a class="card" href="/ai/copilot/" style="padding:14px;display:block;text-decoration:none">
+            <strong style="color:var(--ink);font-size:14.5px;display:block;margin-bottom:4px">GitHub Copilot 网络设置：编辑器设置、证书与排查</strong>
+            <span style="font-size:12.5px;color:var(--muted)">约 27,130 字 →</span>
+          </a></div>
+        </section>
+      </article>
+      <aside class="article-sidebar">
+        <div class="toc-box"><h3>本页目录</h3><ul class="toc-list"><li class="toc-h2"><a href="#sec-1">先说结论：Codex CLI 和所有命令行工具一样，系统代理管不住它</a></li><li class="toc-h2"><a href="#sec-2">四个代理环境变量各管什么：别再闭眼复制导出命令</a></li><li class="toc-h3"><a href="#sec-3">1. HTTPPROXY 与 HTTPSPROXY：90% 场景的主力</a></li><li class="toc-h3"><a href="#sec-4">2. ALLPROXY：兜底 SOCKS5 和非标准 HTTP 流量</a></li><li class="toc-h3"><a href="#sec-5">3. NOPROXY：最容易被忽略、也最容易把 Codex 弄卡的变量</a></li><li class="toc-h3"><a href="#sec-6">4. 常见代理客户端默认端口速查表</a></li><li class="toc-h2"><a href="#sec-7">三种 Shell 与 WSL2 的正确写法（别把协议头写反）</a></li><li class="toc-h3"><a href="#sec-8">1. macOS / Linux（zsh / bash）</a></li><li class="toc-h3"><a href="#sec-9">2. Windows PowerShell（Win10 / Win11 默认蓝框或 Windows Terminal）</a></li><li class="toc-h3"><a href="#sec-10">3. Windows CMD（传统命令提示符黑框）</a></li><li class="toc-h3"><a href="#sec-11">4. Windows WSL2（Ubuntu 子系统跑 Codex CLI 的重灾区）</a></li><li class="toc-h2"><a href="#sec-12">写进 Shell 配置，做到随时开关不污染全局</a></li><li class="toc-h3"><a href="#sec-13">姿势一：写进 ~/.zshrc / ~/.bashrc 的 proxyon 与 proxyoff</a></li><li class="toc-h3"><a href="#sec-14">姿势二：PowerShell 用户把它放进 $PROFILE</a></li><li class="toc-h3"><a href="#sec-15">姿势三：我只想让 codex 自己走代理，不想影响当前终端</a></li><li class="toc-h2"><a href="#sec-16">怎么验证终端已经真的走了代理（4 步验明正身）</a></li><li class="toc-h3"><a href="#sec-17">第一步：先看本地监听端口活没活着</a></li><li class="toc-h3"><a href="#sec-18">第二步：查终端当前的真实出口 IP 和国家代码（loc）</a></li><li class="toc-h3"><a href="#sec-19">第三步：测试直连 api.openai.com 的 HTTP 状态码</a></li><li class="toc-h3"><a href="#sec-20">第四步：打开代理软件“连接（Connections）”面板抓现行</a></li><li class="toc-h2"><a href="#sec-21">什么时候别折腾环境变量，直接改用 TUN 模式</a></li><li class="toc-h2"><a href="#sec-22">Codex 调用的子命令怎么办：npm、git、pip 与沙盒网络隔离</a></li><li class="toc-h3"><a href="#sec-23">先搞清 Codex 的沙盒模式：很多“连不上网”根本不是代理的锅</a></li><li class="toc-h3"><a href="#sec-24">git、npm、pip / uv 的代理遗传与镜像冲突</a></li><li class="toc-h2"><a href="#sec-25">在编辑器和远程 SSH 里跑 Codex 时怎么配置</a></li><li class="toc-h3"><a href="#sec-26">1. VS Code / Cursor 集成终端</a></li><li class="toc-h3"><a href="#sec-27">2. JetBrains 系列（IntelliJ IDEA / PyCharm / GoLand）</a></li><li class="toc-h3"><a href="#sec-28">3. Remote-SSH 连远程 Linux 服务器跑 Codex</a></li><li class="toc-h2"><a href="#sec-29">常见报错按这个顺序查（从本地端口到账号风控）</a></li><li class="toc-h2"><a href="#sec-30">几个强烈不建议做的危险操作</a></li><li class="toc-h2"><a href="#sec-31">跑 Codex CLI 选梯子看什么：2026 年 6 家精选专线横评与算账</a></li><li class="toc-h3"><a href="#sec-32">2026 年 Codex CLI 适用专线梯子对比总览</a></li><li class="toc-h3"><a href="#sec-33">1. 第 1 名：光年梯（GuangNianTi）—— 终端与日常全场景的性价比天花板</a></li><li class="toc-h3"><a href="#sec-34">2. 第 2 名：极连云（Hyper Link）—— 不限设备 + 唯一不限时按量包的多端利器</a></li><li class="toc-h3"><a href="#sec-35">3. 第 3 名：快狸（KuaiLi）—— 15 元低成本试错与 250GB 均衡甜点</a></li><li class="toc-h3"><a href="#sec-36">4. 第 4 名：速界（SpeedWorld）—— 专为 AI 生产力人群微调的专线</a></li><li class="toc-h3"><a href="#sec-37">5. 第 5 名：边缘节点（EdgeNova）—— 全线 1 倍率硬核 IEPL，但被“仅官端”卡住</a></li><li class="toc-h3"><a href="#sec-38">6. 第 6 名：可信云（KeXinYun）—— 梯次规整但一切靠自己动手的务实备选</a></li><li class="toc-h3"><a href="#sec-39">分场景直接拍板：不用纠结，照着抄就行</a></li><li class="toc-h2"><a href="#sec-40">Codex CLI 终端代理高频 Q&amp;A（9 个实操问答）</a></li><li class="toc-h3"><a href="#sec-41">1. Codex CLI 有专门配置代理的 config.toml 字段吗，还是只能靠环境变量？</a></li><li class="toc-h3"><a href="#sec-42">2. 用 ChatGPT 账号浏览器 OAuth 登录时，跳回 localhost:1455 报错怎么办？</a></li><li class="toc-h3"><a href="#sec-43">3. 跑 Codex 一个月到底费多少流量？¥89/年的 50GB 够用吗？</a></li><li class="toc-h3"><a href="#sec-44">4. ALLPROXY=socks5:// 和 HTTPSPROXY=http:// 两个同时写会打架吗？</a></li><li class="toc-h3"><a href="#sec-45">5. macOS 打开终端 proxyon 后 curl 能通，为什么 codex 还是报超时？</a></li><li class="toc-h3"><a href="#sec-46">6. Windows 上打开 Clash Verge Rev 的 TUN 模式提示权限不足或无法开启怎么办？</a></li><li class="toc-h3"><a href="#sec-47">7. 公司电脑装了安全软件或内网代理（如内部 PAC），开 TUN 后内网打不开怎么破？</a></li><li class="toc-h3"><a href="#sec-48">8. 可以用“边缘节点（EdgeNova）”的官方客户端来跑本文这套终端方案吗？</a></li><li class="toc-h3"><a href="#sec-49">9. 除了 Codex CLI，我还同时用 Claude Code、Gemini CLI、Cursor，这套终端代理能通用吗？</a></li><li class="toc-h2"><a href="#sec-50">参考来源</a></li></ul></div>
+        <div class="side-pick">
+      <h3>2026 前三名直达</h3>
+      <div style="display:grid;gap:10px;font-size:13.5px">
+        <div style="padding-bottom:10px;border-bottom:1px solid var(--border)">
+          <div><strong>#1 光年梯</strong> <span class="badge badge-accent">94分</span></div>
+          <div style="color:var(--muted);margin:3px 0">限时年付小包（首推） ¥89/年</div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px">
+            <a class="btn btn-primary btn-sm" href="/go/guangnianti/" rel="nofollow sponsored noopener" target="_blank">官网</a>
+            <button class="coupon-btn" type="button" data-copy="GNT80">GNT80</button>
+          </div>
+        </div><div style="padding-bottom:10px;border-bottom:1px solid var(--border)">
+          <div><strong>#2 极连云</strong> <span class="badge badge-accent">91分</span></div>
+          <div style="color:var(--muted);margin:3px 0">限时年付套餐（首推） ¥96/年</div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px">
+            <a class="btn btn-primary btn-sm" href="/go/jilianyun/" rel="nofollow sponsored noopener" target="_blank">官网</a>
+            <button class="coupon-btn" type="button" data-copy="JLY888">JLY888</button>
+          </div>
+        </div><div style="padding-bottom:10px;border-bottom:1px solid var(--border)">
+          <div><strong>#3 快狸</strong> <span class="badge badge-accent">87分</span></div>
+          <div style="color:var(--muted);margin:3px 0">灵狸套餐（甜点档） ¥35/月</div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px">
+            <a class="btn btn-primary btn-sm" href="/go/kuaili/" rel="nofollow sponsored noopener" target="_blank">官网</a>
+            <button class="coupon-btn" type="button" data-copy="kl888">kl888</button>
+          </div>
+        </div>
+      </div>
+    </div>
+      </aside>
+    </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h4>梯子指南 · 2026 精选专线梯子实测与网络配置手册</h4>
+        <p style="margin:0 0 10px">本站持续实测并精选真实可用的专线梯子（当前收录 6 家代表品牌，后续按实测表现持续扩充），拒绝大水漫灌式榜单，所有套餐价格与优惠码定期核对。</p>
+        <p style="margin:0;font-size:13px">最近更新：2026-12-09 · <a href="/rss.xml">RSS 订阅</a> · <a href="/sitemap.xml">网站地图</a></p>
+      </div>
+      <div>
+        <h4>精选榜单</h4>
+        <ul>
+          <li><a href="/ranking/">2026 梯子排行榜</a></li>
+          <li><a href="/tier-list/">梯子天梯榜</a></li>
+          <li><a href="/reviews/">精选深度测评</a></li>
+          <li><a href="/compare/">一对一深度对比</a></li>
+          <li><a href="/providers/">优惠码汇总</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>知识与教程</h4>
+        <ul>
+          <li><a href="/recommend/">18 类场景推荐</a></li>
+          <li><a href="/guides/">新手选购指南</a></li>
+          <li><a href="/clients/">客户端配置教程</a></li>
+          <li><a href="/ai/">AI 工具网络设置</a></li>
+          <li><a href="/issues/">故障排查大全</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>关于本站</h4>
+        <ul>
+          <li><a href="/methodology/">评分与排名方法</a></li>
+          <li><a href="/database/">2026 数据报告</a></li>
+          <li><a href="/changelog/">更新日志</a></li>
+          <li><a href="/about/">关于梯子指南</a></li>
+          <li><a href="/disclaimer/">免责声明</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 梯子指南 (tizizhinan.cc). 保留所有权利。</span>
+      <span>本站含推广返利链接，但不影响真实排名与优缺点披露。</span>
+    </div>
+  </div>
+</footer>
+<script src="/assets/app.js?v=20261209" defer></script>
+</body>
+</html>

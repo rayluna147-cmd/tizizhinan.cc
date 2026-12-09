@@ -1,0 +1,47 @@
+{
+  "name": "梯子指南",
+  "tagline": "2026 精选专线梯子实测与网络配置手册",
+  "domain": "https://tizizhinan.cc",
+  "author": "梯子指南编辑部",
+  "locale": "zh_CN",
+  "lang": "zh-CN",
+  "updatedDate": "2026-12-09",
+  "publishedDate": "2026-11-01",
+  "description": "梯子指南（tizizhinan.cc）持续实测并收录高性价比专线翻墙梯子，当前收录光年梯、极连云、快狸、速界、边缘节点与可信云等精选品牌。提供真实套餐比价、优惠码、年付小包与不限时流量包推荐，以及 Clash、小火箭、AI 工具与网络排错长文教程。",
+  "keywords": [
+    "梯子推荐",
+    "翻墙梯子推荐 2026",
+    "便宜梯子",
+    "IEPL专线梯子",
+    "IPLC梯子",
+    "光年梯",
+    "极连云",
+    "快狸梯子",
+    "速界梯子",
+    "边缘节点",
+    "可信云",
+    "Clash教程",
+    "小火箭教程",
+    "ChatGPT节点"
+  ],
+  "nav": [
+    { "label": "首页", "href": "/" },
+    { "label": "排行榜", "href": "/ranking/" },
+    { "label": "梯子测评", "href": "/reviews/" },
+    { "label": "分类推荐", "href": "/recommend/" },
+    { "label": "对比", "href": "/compare/" },
+    { "label": "AI 指南", "href": "/ai/" },
+    { "label": "客户端", "href": "/clients/" },
+    { "label": "故障排查", "href": "/issues/" }
+  ],
+  "moreNav": [
+    { "label": "天梯榜", "href": "/tier-list/" },
+    { "label": "选购指南", "href": "/guides/" },
+    { "label": "百科词典", "href": "/wiki/" },
+    { "label": "线路与地区", "href": "/network/" },
+    { "label": "品牌与优惠码", "href": "/providers/" },
+    { "label": "数据报告", "href": "/database/" },
+    { "label": "全部文章", "href": "/articles/" },
+    { "label": "测评标准", "href": "/methodology/" }
+  ]
+}
